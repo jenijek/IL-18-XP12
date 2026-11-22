@@ -1,0 +1,5875 @@
+{
+ "objects": {
+  "objects/int_vk_bt22_t.obj": {
+   "tris": 484,
+   "verts": 533,
+   "texture": "vk_bt22_t.png",
+   "lit": "vk_bt22_l.png"
+  },
+  "objects/int_vk_kozir.obj": {
+   "tris": 158,
+   "verts": 273,
+   "texture": "vk_kozir.png",
+   "lit": null
+  },
+  "objects/int_vk_over22_t.obj": {
+   "tris": 135,
+   "verts": 167,
+   "texture": "vk_over22_t.png",
+   "lit": "vk_over22_l.png"
+  },
+  "objects/int_vk_verh.obj": {
+   "tris": 5520,
+   "verts": 5500,
+   "texture": "vk_verh.png",
+   "lit": null
+  },
+  "objects/int_vk_vern1.obj": {
+   "tris": 184,
+   "verts": 217,
+   "texture": "vk_vern1.png",
+   "lit": null
+  },
+  "objects/int_vk_vern22_t.obj": {
+   "tris": 997,
+   "verts": 1282,
+   "texture": "vk_vern22_t.png",
+   "lit": "vk_vern22_l.png"
+  },
+  "objects/int_vk_vtoray1_t.obj": {
+   "tris": 95,
+   "verts": 84,
+   "texture": "vk_vtoray1_t.png",
+   "lit": null
+  },
+  "objects/int_vk_vtoraya_mesta.obj": {
+   "tris": 126,
+   "verts": 99,
+   "texture": "vk_vtoraya_mesta.png",
+   "lit": "vk_vtoraya_mesta_l.png"
+  },
+  "objects/int_vk_vtoraya_mesta_t.obj": {
+   "tris": 960,
+   "verts": 879,
+   "texture": "vk_vtoraya_mesta_t.png",
+   "lit": "vk_vtoraya_mesta_l.png"
+  },
+  "objects/int_vk22_kozir.obj": {
+   "tris": 86,
+   "verts": 174,
+   "texture": "vk22_kozir.png",
+   "lit": null
+  },
+  "objects/int_vk22_t.obj": {
+   "tris": 13,
+   "verts": 21,
+   "texture": "vk22_t.png",
+   "lit": "vk22_l.png"
+  },
+  "objects/int_vk22st_rt_t.obj": {
+   "tris": 41,
+   "verts": 97,
+   "texture": "vk22st_rt_t.png",
+   "lit": "vk22st_rt_l.png"
+  },
+  "objects/int_none.obj": {
+   "tris": 1123,
+   "verts": 1299,
+   "texture": "fs_colors.png",
+   "lit": null
+  },
+  "objects/vcx_il_188_t_glass.obj": {
+   "tris": 98,
+   "verts": 130,
+   "texture": "il_188_t_a.png",
+   "lit": null
+  },
+  "il-18_cockpit.obj": {
+   "tris": 5706,
+   "verts": 8010,
+   "texture": "objects/panel_blank.png",
+   "lit": null
+  },
+  "objects/int_none_glass.obj": {
+   "tris": 32,
+   "verts": 68,
+   "texture": "fs_colors.png",
+   "lit": null
+  },
+  "objects/vcx_prop_18s_glass.obj": {
+   "tris": 248,
+   "verts": 264,
+   "texture": "prop_18s_a.png",
+   "lit": null
+  },
+  "objects/int_vk_22rd.obj": {
+   "tris": 2298,
+   "verts": 2730,
+   "texture": "vk_22rd.png",
+   "lit": null
+  },
+  "objects/int_vk_2218_t.obj": {
+   "tris": 9725,
+   "verts": 8163,
+   "texture": "vk_2218_t.png",
+   "lit": "vk_2218_l.png"
+  },
+  "objects/int_vk_22_prav_t.obj": {
+   "tris": 1123,
+   "verts": 1519,
+   "texture": "vk_22_prav_t.png",
+   "lit": "vk_22_prav_l.png"
+  },
+  "objects/vcx_vc_dvigateli.obj": {
+   "tris": 14783,
+   "verts": 11663,
+   "texture": "vc_dvigateli.png",
+   "lit": null
+  },
+  "objects/int_texture_vc_22_salon_gener_t.obj": {
+   "tris": 470,
+   "verts": 591,
+   "texture": "texture_vc_22_salon_gener_t.png",
+   "lit": "texture_vc_22_salon_gener_l.png"
+  },
+  "objects/int_texture_vc_22_saion_t.obj": {
+   "tris": 8326,
+   "verts": 11224,
+   "texture": "texture_vc_22_saion_t.png",
+   "lit": "texture_vc_22_saion_l.png"
+  },
+  "objects/int_sturval.obj": {
+   "tris": 3308,
+   "verts": 2629,
+   "texture": "sturval.png",
+   "lit": null
+  },
+  "objects/int_st_rt_t.obj": {
+   "tris": 561,
+   "verts": 637,
+   "texture": "st_rt_t.png",
+   "lit": "st_rt_l.png"
+  },
+  "objects/int_rainsector.obj": {
+   "tris": 13,
+   "verts": 15,
+   "texture": "rainsector.png",
+   "lit": null
+  },
+  "objects/int_pereplet_t.obj": {
+   "tris": 868,
+   "verts": 913,
+   "texture": "pereplet_t.png",
+   "lit": null
+  },
+  "objects/int_pereplet1_t.obj": {
+   "tris": 1067,
+   "verts": 1563,
+   "texture": "pereplet1_t.png",
+   "lit": null
+  },
+  "objects/vcx_il_38_krilo_t.obj": {
+   "tris": 1191,
+   "verts": 1868,
+   "texture": "il_38_krilo_t.png",
+   "lit": null
+  },
+  "objects/vcx_il_22_krilo.obj": {
+   "tris": 651,
+   "verts": 861,
+   "texture": "il_22_krilo.png",
+   "lit": null
+  },
+  "objects/int_il_18_over_t.obj": {
+   "tris": 1081,
+   "verts": 1361,
+   "texture": "il_18_over_t.png",
+   "lit": "il_18_over_l.png"
+  },
+  "objects/vcx_fyzz_1.obj": {
+   "tris": 180,
+   "verts": 182,
+   "texture": "fyzz_1.png",
+   "lit": null
+  },
+  "objects/vcx_fyz22_1.obj": {
+   "tris": 94,
+   "verts": 67,
+   "texture": "fyz22_1.png",
+   "lit": null
+  },
+  "objects/vcx_fyz22_3.obj": {
+   "tris": 4,
+   "verts": 8,
+   "texture": "fyz22_3.png",
+   "lit": null
+  },
+  "objects/ext_il_18_t_glass.obj": {
+   "tris": 96,
+   "verts": 128,
+   "texture": "il_18_t_a.png",
+   "lit": "il_18_l.png"
+  },
+  "objects/ext_none.obj": {
+   "tris": 4411,
+   "verts": 4552,
+   "texture": "fs_colors.png",
+   "lit": null
+  },
+  "objects/ext_vk22_prav_t.obj": {
+   "tris": 7,
+   "verts": 9,
+   "texture": "vk22_prav_t.png",
+   "lit": null
+  },
+  "objects/ext_vk_kozir.obj": {
+   "tris": 84,
+   "verts": 98,
+   "texture": "vk_kozir.png",
+   "lit": null
+  },
+  "objects/ext_vk_22rd.obj": {
+   "tris": 862,
+   "verts": 1088,
+   "texture": "vk_22rd.png",
+   "lit": null
+  },
+  "objects/ext_texture_vc_22_saion_t.obj": {
+   "tris": 707,
+   "verts": 860,
+   "texture": "texture_vc_22_saion_t.png",
+   "lit": "texture_vc_22_saion_l.png"
+  },
+  "objects/ext_texture.obj": {
+   "tris": 5255,
+   "verts": 4723,
+   "texture": "texture.png",
+   "lit": null
+  },
+  "objects/ext_texture_kil_38_t.obj": {
+   "tris": 66,
+   "verts": 111,
+   "texture": "texture_kil_38_t.png",
+   "lit": null
+  },
+  "objects/ext_texture_kil_22_t.obj": {
+   "tris": 633,
+   "verts": 731,
+   "texture": "texture_kil_22_t.png",
+   "lit": null
+  },
+  "objects/ext_stoiki.obj": {
+   "tris": 1296,
+   "verts": 1986,
+   "texture": "stoiki.png",
+   "lit": null
+  },
+  "objects/ext_gears_stoiki.obj": {
+   "tris": 10255,
+   "verts": 13414,
+   "texture": "stoiki.png",
+   "lit": null
+  },
+  "objects/ext_gears_texture_kil_38_t.obj": {
+   "tris": 36,
+   "verts": 42,
+   "texture": "texture_kil_38_t.png",
+   "lit": null
+  },
+  "objects/ext_gears_texture_kil_22_t.obj": {
+   "tris": 6372,
+   "verts": 5701,
+   "texture": "texture_kil_22_t.png",
+   "lit": null
+  },
+  "objects/ext_il_38_krilo_t.obj": {
+   "tris": 834,
+   "verts": 1242,
+   "texture": "il_38_krilo_t.png",
+   "lit": null
+  },
+  "objects/ext_il_22_krilo.obj": {
+   "tris": 4748,
+   "verts": 6019,
+   "texture": "il_22_krilo.png",
+   "lit": null
+  },
+  "objects/ext_fyzz_4.obj": {
+   "tris": 335,
+   "verts": 538,
+   "texture": "fyzz_4.png",
+   "lit": null
+  },
+  "objects/ext_fyzz_1.obj": {
+   "tris": 1754,
+   "verts": 2269,
+   "texture": "fyzz_1.png",
+   "lit": null
+  },
+  "objects/ext_fyz22_3.obj": {
+   "tris": 537,
+   "verts": 554,
+   "texture": "fyz22_3.png",
+   "lit": null
+  },
+  "objects/ext_fyz22_4.obj": {
+   "tris": 818,
+   "verts": 576,
+   "texture": "fyz22_4.png",
+   "lit": null
+  },
+  "objects/ext_fyz22_1.obj": {
+   "tris": 2991,
+   "verts": 2545,
+   "texture": "fyz22_1.png",
+   "lit": null
+  },
+  "objects/ext_fyz22_2.obj": {
+   "tris": 76,
+   "verts": 84,
+   "texture": "fyz22_2.png",
+   "lit": null
+  },
+  "objects/ext_dvigateli.obj": {
+   "tris": 8311,
+   "verts": 6392,
+   "texture": "dvigateli.png",
+   "lit": null
+  },
+  "objects/ext_gears_dvigateli.obj": {
+   "tris": 172,
+   "verts": 210,
+   "texture": "dvigateli.png",
+   "lit": null
+  },
+  "objects/ext_props.obj": {
+   "tris": 6384,
+   "verts": 4702,
+   "texture": "dvigateli.png",
+   "lit": null
+  }
+ },
+ "skipped": [
+  {
+   "group": "0x236a88",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x236904",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x236780",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x2365fc",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x236478",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x2362f4",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x236170",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x235fec",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x2115b4",
+   "tex": "DVIGATELI.BMP",
+   "tris": 306,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x20e098",
+   "tex": "DVIGATELI.BMP",
+   "tris": 306,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x204c0c",
+   "tex": "DVIGATELI.BMP",
+   "tris": 306,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x1fb578",
+   "tex": "DVIGATELI.BMP",
+   "tris": 306,
+   "why": "fs prop blur/else variant"
+  }
+ ],
+ "props": [
+  {
+   "group": "0x2126bc",
+   "tex": "DVIGATELI.BMP",
+   "tris": 658,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x21383c",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x213e06",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x2143d0",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x21499a",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x211f80",
+   "tex": "DVIGATELI.BMP",
+   "tris": 306,
+   "var": "0xf2",
+   "slow": false,
+   "pivot": [
+    4.477,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x20ef10",
+   "tex": "DVIGATELI.BMP",
+   "tris": 658,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.477,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x210090",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.477,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x21065a",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.477,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x210c24",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.477,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x2111ee",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.477,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x20e7d4",
+   "tex": "DVIGATELI.BMP",
+   "tris": 306,
+   "var": "0xee",
+   "slow": false,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x20b66c",
+   "tex": "DVIGATELI.BMP",
+   "tris": 658,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x20c7ec",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x20cdb6",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x20d380",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x20d94a",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x20af30",
+   "tex": "DVIGATELI.BMP",
+   "tris": 306,
+   "var": "0xf6",
+   "slow": false,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x1fbcb4",
+   "tex": "DVIGATELI.BMP",
+   "tris": 306,
+   "var": "0xfa",
+   "slow": false,
+   "pivot": [
+    9.009,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x1ea66e",
+   "tex": "DVIGATELI.BMP",
+   "tris": 658,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.009,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x1eb7ee",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.009,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x1ebdb8",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.009,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x1ec382",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.009,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x1ec94c",
+   "tex": "DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.009,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ ],
+ "gear": [
+  {
+   "group": "0x22918c",
+   "tex": "STOIKI.BMP",
+   "tris": 175,
+   "var": "0xb4"
+  },
+  {
+   "group": "0x22966a",
+   "tex": "STOIKI.BMP",
+   "tris": 60,
+   "var": "0xb4"
+  },
+  {
+   "group": "0x229bc8",
+   "tex": "STOIKI.BMP",
+   "tris": 308,
+   "var": "0xb4"
+  },
+  {
+   "group": "0x22a30e",
+   "tex": "TEXTURE KIL 38_T.BMP",
+   "tris": 36,
+   "var": "0xb4"
+  },
+  {
+   "group": "0x23f56a",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 644,
+   "var": "0xb4"
+  },
+  {
+   "group": "0x1fc3f0",
+   "tex": "DVIGATELI.BMP",
+   "tris": 86,
+   "var": "0x156"
+  },
+  {
+   "group": "0x1fc8bc",
+   "tex": "STOIKI.BMP",
+   "tris": 564,
+   "var": "0x156"
+  },
+  {
+   "group": "0x1fd7b8",
+   "tex": "STOIKI.BMP",
+   "tris": 1394,
+   "var": "0x156"
+  },
+  {
+   "group": "0x1ffdfc",
+   "tex": "STOIKI.BMP",
+   "tris": 372,
+   "var": "0x156"
+  },
+  {
+   "group": "0x2007ac",
+   "tex": "STOIKI.BMP",
+   "tris": 522,
+   "var": "0x156"
+  },
+  {
+   "group": "0x2017f0",
+   "tex": "STOIKI.BMP",
+   "tris": 408,
+   "var": "0x156"
+  },
+  {
+   "group": "0x2022e2",
+   "tex": "STOIKI.BMP",
+   "tris": 308,
+   "var": "0x156"
+  },
+  {
+   "group": "0x202b7c",
+   "tex": "STOIKI.BMP",
+   "tris": 120,
+   "var": "0x156"
+  },
+  {
+   "group": "0x202fc2",
+   "tex": "STOIKI.BMP",
+   "tris": 1168,
+   "var": "0x156"
+  },
+  {
+   "group": "0x23b17c",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 1432,
+   "var": "0x156"
+  },
+  {
+   "group": "0x23d31c",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 1432,
+   "var": "0x156"
+  },
+  {
+   "group": "0x1ecd12",
+   "tex": "DVIGATELI.BMP",
+   "tris": 86,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x1ed1de",
+   "tex": "STOIKI.BMP",
+   "tris": 564,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x1ee0da",
+   "tex": "STOIKI.BMP",
+   "tris": 1394,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x1f071e",
+   "tex": "STOIKI.BMP",
+   "tris": 372,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x1f10ce",
+   "tex": "STOIKI.BMP",
+   "tris": 522,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x1f2112",
+   "tex": "STOIKI.BMP",
+   "tris": 408,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x1f2c04",
+   "tex": "STOIKI.BMP",
+   "tris": 120,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x1f3036",
+   "tex": "STOIKI.BMP",
+   "tris": 308,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x1f38e4",
+   "tex": "STOIKI.BMP",
+   "tris": 1168,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x236e3c",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 1432,
+   "var": "0xbc"
+  },
+  {
+   "group": "0x238fdc",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 1432,
+   "var": "0xbc"
+  }
+ ],
+ "textures": {
+  "vk_bt22_t.png": {
+   "source": "vk Bt22_t.bmp",
+   "alpha": false
+  },
+  "vk_bt22_l.png": {
+   "source": "vk Bt22_L.bmp",
+   "alpha": false
+  },
+  "vk_kozir.png": {
+   "source": "vk kozir.bmp",
+   "alpha": false
+  },
+  "vk_over22_t.png": {
+   "source": "vk over22_t.bmp",
+   "alpha": false
+  },
+  "vk_over22_l.png": {
+   "source": "vk over22_L.bmp",
+   "alpha": false
+  },
+  "vk_verh.png": {
+   "source": "vk verh.bmp",
+   "alpha": false
+  },
+  "vk_vern1.png": {
+   "source": "vk vern1.bmp",
+   "alpha": false
+  },
+  "vk_vern22_t.png": {
+   "source": "vk vern22_t.bmp",
+   "alpha": false
+  },
+  "vk_vern22_l.png": {
+   "source": "vk vern22_L.bmp",
+   "alpha": false
+  },
+  "vk_vtoray1_t.png": {
+   "source": "vk vtoray1_t.bmp",
+   "alpha": false
+  },
+  "vk_vtoraya_mesta.png": {
+   "source": "vk vtoraya mesta.bmp",
+   "alpha": false
+  },
+  "vk_vtoraya_mesta_l.png": {
+   "source": "vk vtoraya mesta_L.bmp",
+   "alpha": false
+  },
+  "vk_vtoraya_mesta_t.png": {
+   "source": "vk vtoraya mesta_t.bmp",
+   "alpha": false
+  },
+  "vk22_kozir.png": {
+   "source": "vk22 kozir.bmp",
+   "alpha": false
+  },
+  "vk22_t.png": {
+   "source": "VK22_t.bmp",
+   "alpha": false
+  },
+  "vk22_l.png": {
+   "source": "VK22_L.bmp",
+   "alpha": false
+  },
+  "vk22st_rt_t.png": {
+   "source": "vk22st rt_t.bmp",
+   "alpha": false
+  },
+  "vk22st_rt_l.png": {
+   "source": "vk22st rt_L.bmp",
+   "alpha": false
+  },
+  "il_188_t_a.png": {
+   "source": "IL-188_t.bmp",
+   "alpha": true
+  },
+  "prop_18s_a.png": {
+   "source": "prop_18s.bmp",
+   "alpha": true
+  },
+  "vk_22rd.png": {
+   "source": "vk 22rd.bmp",
+   "alpha": false
+  },
+  "vk_2218_t.png": {
+   "source": "vk 2218_t.bmp",
+   "alpha": false
+  },
+  "vk_2218_l.png": {
+   "source": "vk 2218_L.bmp",
+   "alpha": false
+  },
+  "vk_22_prav_t.png": {
+   "source": "vk 22 prav_t.bmp",
+   "alpha": false
+  },
+  "vk_22_prav_l.png": {
+   "source": "vk 22 prav_L.bmp",
+   "alpha": false
+  },
+  "vc_dvigateli.png": {
+   "source": "VC_dvigateli.bmp",
+   "alpha": false
+  },
+  "texture_vc_22_salon_gener_t.png": {
+   "source": "Texture_VC_22 salon gener_T.bmp",
+   "alpha": false
+  },
+  "texture_vc_22_salon_gener_l.png": {
+   "source": "Texture_VC_22 salon gener_L.bmp",
+   "alpha": false
+  },
+  "texture_vc_22_saion_t.png": {
+   "source": "Texture_VC_22 saion_T.bmp",
+   "alpha": false
+  },
+  "texture_vc_22_saion_l.png": {
+   "source": "Texture_VC_22 saion_L.bmp",
+   "alpha": false
+  },
+  "sturval.png": {
+   "source": "sturval.bmp",
+   "alpha": false
+  },
+  "st_rt_t.png": {
+   "source": "st rt_t.bmp",
+   "alpha": false
+  },
+  "st_rt_l.png": {
+   "source": "st rt_L.bmp",
+   "alpha": false
+  },
+  "rainsector.png": {
+   "source": "RAINSECTOR.bmp",
+   "alpha": false
+  },
+  "pereplet_t.png": {
+   "source": "pereplet_t.bmp",
+   "alpha": false
+  },
+  "pereplet1_t.png": {
+   "source": "pereplet1_t.bmp",
+   "alpha": false
+  },
+  "il_38_krilo_t.png": {
+   "source": "IL-38_krilo_t.bmp",
+   "alpha": false
+  },
+  "il_22_krilo.png": {
+   "source": "IL-22 krilo.bmp",
+   "alpha": false
+  },
+  "il_18_over_t.png": {
+   "source": "IL-18 Over_t.bmp",
+   "alpha": false
+  },
+  "il_18_over_l.png": {
+   "source": "IL-18 Over_L.bmp",
+   "alpha": false
+  },
+  "fyzz_1.png": {
+   "source": "Fyzz_1.bmp",
+   "alpha": false
+  },
+  "fyz22_1.png": {
+   "source": "Fyz22_1.bmp",
+   "alpha": false
+  },
+  "fyz22_3.png": {
+   "source": "Fyz22_3.bmp",
+   "alpha": false
+  },
+  "il_18_t_a.png": {
+   "source": "IL-18_t.bmp",
+   "alpha": true
+  },
+  "il_18_l.png": {
+   "source": "IL-18_L.bmp",
+   "alpha": false
+  },
+  "vk22_prav_t.png": {
+   "source": "vk22 prav_t.bmp",
+   "alpha": false
+  },
+  "texture.png": {
+   "source": "Texture.bmp",
+   "alpha": false
+  },
+  "texture_kil_38_t.png": {
+   "source": "Texture kil 38_T.bmp",
+   "alpha": false
+  },
+  "texture_kil_22_t.png": {
+   "source": "Texture kil 22_T.bmp",
+   "alpha": false
+  },
+  "stoiki.png": {
+   "source": "stoiki.bmp",
+   "alpha": false
+  },
+  "fyzz_4.png": {
+   "source": "Fyzz_4.bmp",
+   "alpha": false
+  },
+  "fyz22_4.png": {
+   "source": "Fyz22_4.bmp",
+   "alpha": false
+  },
+  "fyz22_2.png": {
+   "source": "Fyz22_2.bmp",
+   "alpha": false
+  },
+  "dvigateli.png": {
+   "source": "dvigateli.bmp",
+   "alpha": false
+  }
+ },
+ "gauges": [
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!Strelki_PP_Key",
+   "fs_rect": [
+    635,
+    285,
+    19,
+    42
+   ],
+   "sasl_pos": [
+    635,
+    1721,
+    19,
+    42
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!pan_ap_p",
+   "fs_rect": [
+    672,
+    291,
+    40,
+    30
+   ],
+   "sasl_pos": [
+    672,
+    1727,
+    40,
+    30
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!NAS_1_skor_snos",
+   "fs_rect": [
+    555,
+    515,
+    107,
+    109
+   ],
+   "sasl_pos": [
+    555,
+    1424,
+    107,
+    109
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!FlapsInd",
+   "fs_rect": [
+    6,
+    662,
+    107,
+    109
+   ],
+   "sasl_pos": [
+    6,
+    1277,
+    107,
+    109
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!pan_ap_p",
+   "fs_rect": [
+    794,
+    7,
+    40,
+    30
+   ],
+   "sasl_pos": [
+    794,
+    2011,
+    40,
+    30
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!AZS_Probl",
+   "fs_rect": [
+    741,
+    5,
+    22,
+    35
+   ],
+   "sasl_pos": [
+    741,
+    2008,
+    22,
+    35
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!AZS_PVD",
+   "fs_rect": [
+    763,
+    5,
+    22,
+    35
+   ],
+   "sasl_pos": [
+    763,
+    2008,
+    22,
+    35
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!Tablo10",
+   "fs_rect": [
+    905,
+    148,
+    90,
+    110
+   ],
+   "sasl_pos": [
+    905,
+    1790,
+    90,
+    110
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!Tablo6",
+   "fs_rect": [
+    905,
+    59,
+    90,
+    85
+   ],
+   "sasl_pos": [
+    905,
+    1904,
+    90,
+    85
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V1_31!AZS_ADF_1",
+   "fs_rect": [
+    740,
+    41,
+    22,
+    35
+   ],
+   "sasl_pos": [
+    740,
+    1972,
+    22,
+    35
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V1_31!AZS_ADF_2",
+   "fs_rect": [
+    763,
+    41,
+    22,
+    35
+   ],
+   "sasl_pos": [
+    763,
+    1972,
+    22,
+    35
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!SPU_Pult",
+   "fs_rect": [
+    0,
+    10,
+    153,
+    163
+   ],
+   "sasl_pos": [
+    0,
+    1875,
+    153,
+    163
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!RSBN_NKP_4",
+   "fs_rect": [
+    745,
+    194,
+    152,
+    152
+   ],
+   "sasl_pos": [
+    745,
+    1702,
+    152,
+    152
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_Baro_2_V1_0!Altimeter",
+   "fs_rect": [
+    314,
+    329,
+    115,
+    135
+   ],
+   "sasl_pos": [
+    314,
+    1584,
+    115,
+    135
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_Baro_2_V1_0!VAR_30",
+   "fs_rect": [
+    312,
+    470,
+    118,
+    118
+   ],
+   "sasl_pos": [
+    312,
+    1460,
+    118,
+    118
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL62_N_V1_03!KUS_700_1100",
+   "fs_rect": [
+    434,
+    329,
+    118,
+    113
+   ],
+   "sasl_pos": [
+    434,
+    1606,
+    118,
+    113
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!PP_1_PM",
+   "fs_rect": [
+    557,
+    329,
+    176,
+    176
+   ],
+   "sasl_pos": [
+    557,
+    1543,
+    176,
+    176
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!EUP_R",
+   "fs_rect": [
+    436,
+    449,
+    107,
+    109
+   ],
+   "sasl_pos": [
+    436,
+    1490,
+    107,
+    109
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!ATT_AGD_1",
+   "fs_rect": [
+    859,
+    391,
+    160,
+    160
+   ],
+   "sasl_pos": [
+    859,
+    1497,
+    160,
+    160
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!RV_UM",
+   "fs_rect": [
+    740,
+    353,
+    113,
+    113
+   ],
+   "sasl_pos": [
+    740,
+    1582,
+    113,
+    113
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!MACH_Indicator",
+   "fs_rect": [
+    3,
+    552,
+    107,
+    103
+   ],
+   "sasl_pos": [
+    3,
+    1393,
+    107,
+    103
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "ICON!tablo_omi",
+   "fs_rect": [
+    900,
+    263,
+    86,
+    122
+   ],
+   "sasl_pos": [
+    900,
+    1663,
+    86,
+    122
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL62_V1_39!BrakeMan_L",
+   "fs_rect": [
+    115,
+    437,
+    60,
+    60
+   ],
+   "sasl_pos": [
+    115,
+    1551,
+    60,
+    60
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL62_V1_39!BrakeMan_S",
+   "fs_rect": [
+    113,
+    501,
+    60,
+    60
+   ],
+   "sasl_pos": [
+    113,
+    1487,
+    60,
+    60
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL62_V1_39!BrakeMan_P",
+   "fs_rect": [
+    113,
+    564,
+    60,
+    60
+   ],
+   "sasl_pos": [
+    113,
+    1424,
+    60,
+    60
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!DME",
+   "fs_rect": [
+    668,
+    512,
+    96,
+    95
+   ],
+   "sasl_pos": [
+    668,
+    1441,
+    96,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "an12!ite12",
+   "fs_rect": [
+    316,
+    10,
+    155,
+    155
+   ],
+   "sasl_pos": [
+    316,
+    1883,
+    155,
+    155
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!Tablo_P",
+   "fs_rect": [
+    792,
+    46,
+    105,
+    39
+   ],
+   "sasl_pos": [
+    792,
+    1963,
+    105,
+    39
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "An12zh!APU_4",
+   "fs_rect": [
+    635,
+    184,
+    99,
+    95
+   ],
+   "sasl_pos": [
+    635,
+    1769,
+    99,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "An12zh!APU_3",
+   "fs_rect": [
+    782,
+    91,
+    99,
+    95
+   ],
+   "sasl_pos": [
+    782,
+    1862,
+    99,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "An12zh!APU_1",
+   "fs_rect": [
+    574,
+    50,
+    99,
+    95
+   ],
+   "sasl_pos": [
+    574,
+    1903,
+    99,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "An12zh!APU_2",
+   "fs_rect": [
+    677,
+    82,
+    99,
+    95
+   ],
+   "sasl_pos": [
+    677,
+    1871,
+    99,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Fuel_Selector",
+   "fs_rect": [
+    471,
+    11,
+    99,
+    95
+   ],
+   "sasl_pos": [
+    471,
+    1942,
+    99,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Fuelmeter_Left",
+   "fs_rect": [
+    316,
+    169,
+    155,
+    155
+   ],
+   "sasl_pos": [
+    316,
+    1724,
+    155,
+    155
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Fuelmeter_Right",
+   "fs_rect": [
+    472,
+    169,
+    155,
+    155
+   ],
+   "sasl_pos": [
+    472,
+    1724,
+    155,
+    155
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Fuel_Manager",
+   "fs_rect": [
+    709,
+    54,
+    16,
+    15
+   ],
+   "sasl_pos": [
+    709,
+    1979,
+    16,
+    15
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "NN_TC_154m_25!KLN_icon",
+   "fs_rect": [
+    832,
+    6,
+    190,
+    31
+   ],
+   "sasl_pos": [
+    832,
+    2011,
+    190,
+    31
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Middle_tablo",
+   "fs_rect": [
+    254,
+    632,
+    760,
+    179
+   ],
+   "sasl_pos": [
+    254,
+    1237,
+    760,
+    179
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!UPRT_2_34",
+   "fs_rect": [
+    157,
+    10,
+    155,
+    155
+   ],
+   "sasl_pos": [
+    157,
+    1883,
+    155,
+    155
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!UPRT_2_12",
+   "fs_rect": [
+    2,
+    177,
+    155,
+    155
+   ],
+   "sasl_pos": [
+    2,
+    1716,
+    155,
+    155
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "il-38!ev1",
+   "fs_rect": [
+    5,
+    430,
+    99,
+    95
+   ],
+   "sasl_pos": [
+    5,
+    1523,
+    99,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "il-38!ev2",
+   "fs_rect": [
+    2,
+    335,
+    99,
+    95
+   ],
+   "sasl_pos": [
+    2,
+    1618,
+    99,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "il-38!ev3",
+   "fs_rect": [
+    106,
+    336,
+    99,
+    95
+   ],
+   "sasl_pos": [
+    106,
+    1617,
+    99,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "il-38!ev4",
+   "fs_rect": [
+    208,
+    330,
+    99,
+    95
+   ],
+   "sasl_pos": [
+    208,
+    1623,
+    99,
+    95
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "an12!ite34",
+   "fs_rect": [
+    158,
+    168,
+    155,
+    155
+   ],
+   "sasl_pos": [
+    158,
+    1725,
+    155,
+    155
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!GearInd",
+   "fs_rect": [
+    139,
+    631,
+    109,
+    62
+   ],
+   "sasl_pos": [
+    139,
+    1355,
+    109,
+    62
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!EMI_3R_Eng1",
+   "fs_rect": [
+    130,
+    700,
+    105,
+    107
+   ],
+   "sasl_pos": [
+    130,
+    1241,
+    105,
+    107
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!EMI_3R_Eng2",
+   "fs_rect": [
+    9,
+    776,
+    104,
+    105
+   ],
+   "sasl_pos": [
+    9,
+    1167,
+    104,
+    105
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!EMI_3R_Eng3",
+   "fs_rect": [
+    130,
+    813,
+    107,
+    107
+   ],
+   "sasl_pos": [
+    130,
+    1128,
+    107,
+    107
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!EMI_3R_Eng4",
+   "fs_rect": [
+    8,
+    887,
+    106,
+    107
+   ],
+   "sasl_pos": [
+    8,
+    1054,
+    106,
+    107
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!IKM_Ind_12",
+   "fs_rect": [
+    241,
+    818,
+    113,
+    126
+   ],
+   "sasl_pos": [
+    241,
+    1104,
+    113,
+    126
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!IKM_Ind_2",
+   "fs_rect": [
+    370,
+    819,
+    112,
+    125
+   ],
+   "sasl_pos": [
+    370,
+    1104,
+    112,
+    125
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!RTMS_1",
+   "fs_rect": [
+    500,
+    818,
+    123,
+    134
+   ],
+   "sasl_pos": [
+    500,
+    1096,
+    123,
+    134
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!RTMS_2",
+   "fs_rect": [
+    628,
+    818,
+    123,
+    134
+   ],
+   "sasl_pos": [
+    628,
+    1096,
+    123,
+    134
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!RTMS_3",
+   "fs_rect": [
+    755,
+    818,
+    123,
+    134
+   ],
+   "sasl_pos": [
+    755,
+    1096,
+    123,
+    134
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!RTMS_4",
+   "fs_rect": [
+    882,
+    818,
+    123,
+    134
+   ],
+   "sasl_pos": [
+    882,
+    1096,
+    123,
+    134
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_Clock_IL_V1_0!Clock",
+   "fs_rect": [
+    128,
+    927,
+    94,
+    87
+   ],
+   "sasl_pos": [
+    128,
+    1034,
+    94,
+    87
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!Tablo_V1",
+   "fs_rect": [
+    770,
+    558,
+    161,
+    72
+   ],
+   "sasl_pos": [
+    770,
+    1418,
+    161,
+    72
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!Tablo_V2",
+   "fs_rect": [
+    406,
+    571,
+    144,
+    55
+   ],
+   "sasl_pos": [
+    406,
+    1422,
+    144,
+    55
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!Tablo_V3",
+   "fs_rect": [
+    240,
+    956,
+    144,
+    50
+   ],
+   "sasl_pos": [
+    240,
+    1042,
+    144,
+    50
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Lamp_eng1_generator",
+   "fs_rect": [
+    932,
+    954,
+    18,
+    18
+   ],
+   "sasl_pos": [
+    932,
+    1076,
+    18,
+    18
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Lamp_eng2_generator",
+   "fs_rect": [
+    951,
+    954,
+    18,
+    18
+   ],
+   "sasl_pos": [
+    951,
+    1076,
+    18,
+    18
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Lamp_eng3_generator",
+   "fs_rect": [
+    970,
+    954,
+    18,
+    18
+   ],
+   "sasl_pos": [
+    970,
+    1076,
+    18,
+    18
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Lamp_eng4_generator",
+   "fs_rect": [
+    990,
+    954,
+    18,
+    18
+   ],
+   "sasl_pos": [
+    990,
+    1076,
+    18,
+    18
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Tumbler_eng1_generator",
+   "fs_rect": [
+    724,
+    952,
+    45,
+    69
+   ],
+   "sasl_pos": [
+    724,
+    1027,
+    45,
+    69
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Tumbler_eng2_generator",
+   "fs_rect": [
+    777,
+    952,
+    45,
+    69
+   ],
+   "sasl_pos": [
+    777,
+    1027,
+    45,
+    69
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Tumbler_eng3_generator",
+   "fs_rect": [
+    829,
+    952,
+    45,
+    69
+   ],
+   "sasl_pos": [
+    829,
+    1027,
+    45,
+    69
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!Tumbler_eng4_generator",
+   "fs_rect": [
+    882,
+    952,
+    45,
+    69
+   ],
+   "sasl_pos": [
+    882,
+    1027,
+    45,
+    69
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!A_Engine1_generator",
+   "fs_rect": [
+    408,
+    954,
+    66,
+    68
+   ],
+   "sasl_pos": [
+    408,
+    1026,
+    66,
+    68
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!A_Engine2_generator",
+   "fs_rect": [
+    484,
+    954,
+    66,
+    68
+   ],
+   "sasl_pos": [
+    484,
+    1026,
+    66,
+    68
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!A_Engine3_generator",
+   "fs_rect": [
+    560,
+    954,
+    66,
+    68
+   ],
+   "sasl_pos": [
+    560,
+    1026,
+    66,
+    68
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "IL18!A_Engine4_generator",
+   "fs_rect": [
+    632,
+    954,
+    66,
+    68
+   ],
+   "sasl_pos": [
+    632,
+    1026,
+    66,
+    68
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!CGV_key",
+   "fs_rect": [
+    697,
+    41,
+    22,
+    35
+   ],
+   "sasl_pos": [
+    697,
+    1972,
+    22,
+    35
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!Strelki_PP_Key",
+   "fs_rect": [
+    718,
+    40,
+    22,
+    35
+   ],
+   "sasl_pos": [
+    718,
+    1973,
+    22,
+    35
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "STT_IL18_V2_1!pan_ap_p",
+   "fs_rect": [
+    451,
+    638,
+    359,
+    30
+   ],
+   "sasl_pos": [
+    451,
+    1380,
+    359,
+    30
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "18Copilot!Copilot",
+   "fs_rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sasl_pos": [
+    0,
+    2047,
+    1,
+    1
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "tu-124!ppda-s",
+   "fs_rect": [
+    183,
+    448,
+    116,
+    116
+   ],
+   "sasl_pos": [
+    183,
+    1484,
+    116,
+    116
+   ]
+  },
+  {
+   "section": "vcockpit01",
+   "texture": "$_GAU1",
+   "gauge": "104A!UP-4G_force",
+   "fs_rect": [
+    763,
+    471,
+    88,
+    86
+   ],
+   "sasl_pos": [
+    763,
+    1491,
+    88,
+    86
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!TG_oborot",
+   "fs_rect": [
+    164,
+    173,
+    104,
+    103
+   ],
+   "sasl_pos": [
+    1188,
+    1772,
+    104,
+    103
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!TG_temper",
+   "fs_rect": [
+    272,
+    172,
+    87,
+    84
+   ],
+   "sasl_pos": [
+    1296,
+    1792,
+    87,
+    84
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!Bort_bus",
+   "fs_rect": [
+    63,
+    170,
+    97,
+    70
+   ],
+   "sasl_pos": [
+    1087,
+    1808,
+    97,
+    70
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!TG_toplivomer",
+   "fs_rect": [
+    363,
+    173,
+    70,
+    70
+   ],
+   "sasl_pos": [
+    1387,
+    1805,
+    70,
+    70
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!TG_panel",
+   "fs_rect": [
+    64,
+    0,
+    412,
+    167
+   ],
+   "sasl_pos": [
+    1088,
+    1881,
+    412,
+    167
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!Engines_zapusk",
+   "fs_rect": [
+    477,
+    0,
+    547,
+    330
+   ],
+   "sasl_pos": [
+    1501,
+    1718,
+    547,
+    330
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!A_GS24",
+   "fs_rect": [
+    401,
+    247,
+    70,
+    70
+   ],
+   "sasl_pos": [
+    1425,
+    1731,
+    70,
+    70
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!Tumbler_GS24A",
+   "fs_rect": [
+    441,
+    172,
+    20,
+    27
+   ],
+   "sasl_pos": [
+    1465,
+    1849,
+    20,
+    27
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!KS6_Pult",
+   "fs_rect": [
+    676,
+    462,
+    100,
+    313
+   ],
+   "sasl_pos": [
+    1700,
+    1273,
+    100,
+    313
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!NAS_1_LBU",
+   "fs_rect": [
+    552,
+    480,
+    120,
+    119
+   ],
+   "sasl_pos": [
+    1576,
+    1449,
+    120,
+    119
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!NAS_1_V_koordinat",
+   "fs_rect": [
+    130,
+    343,
+    150,
+    142
+   ],
+   "sasl_pos": [
+    1154,
+    1563,
+    150,
+    142
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!NAS_1_S_V_koordinat",
+   "fs_rect": [
+    3,
+    599,
+    140,
+    134
+   ],
+   "sasl_pos": [
+    1027,
+    1315,
+    140,
+    134
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!NAS_1_skor_snos",
+   "fs_rect": [
+    9,
+    352,
+    120,
+    119
+   ],
+   "sasl_pos": [
+    1033,
+    1577,
+    120,
+    119
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!NAS_1_Ugol_Karty",
+   "fs_rect": [
+    5,
+    476,
+    120,
+    119
+   ],
+   "sasl_pos": [
+    1029,
+    1453,
+    120,
+    119
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!NAS_SK_Key",
+   "fs_rect": [
+    193,
+    281,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    1217,
+    1742,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!UGA_1U",
+   "fs_rect": [
+    428,
+    480,
+    120,
+    119
+   ],
+   "sasl_pos": [
+    1452,
+    1449,
+    120,
+    119
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_baro_2_V1_0!KUS_1200",
+   "fs_rect": [
+    405,
+    343,
+    120,
+    119
+   ],
+   "sasl_pos": [
+    1429,
+    1586,
+    120,
+    119
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_Baro_2_V1_0!Altimeter_2",
+   "fs_rect": [
+    282,
+    343,
+    120,
+    146
+   ],
+   "sasl_pos": [
+    1306,
+    1559,
+    120,
+    146
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_Baro_2_V1_0!VAR_30",
+   "fs_rect": [
+    526,
+    343,
+    120,
+    120
+   ],
+   "sasl_pos": [
+    1550,
+    1585,
+    120,
+    120
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!USH",
+   "fs_rect": [
+    145,
+    488,
+    284,
+    283
+   ],
+   "sasl_pos": [
+    1169,
+    1277,
+    284,
+    283
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!USH_key_1",
+   "fs_rect": [
+    208,
+    281,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    1232,
+    1742,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!USH_key_2",
+   "fs_rect": [
+    228,
+    281,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    1252,
+    1742,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_Clock_IL_V1_0!Clock",
+   "fs_rect": [
+    645,
+    342,
+    130,
+    120
+   ],
+   "sasl_pos": [
+    1669,
+    1586,
+    130,
+    120
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!KPPM_Key",
+   "fs_rect": [
+    783,
+    335,
+    150,
+    147
+   ],
+   "sasl_pos": [
+    1807,
+    1566,
+    150,
+    147
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!AdfInd_1",
+   "fs_rect": [
+    321,
+    267,
+    70,
+    70
+   ],
+   "sasl_pos": [
+    1345,
+    1711,
+    70,
+    70
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!AmbTemp",
+   "fs_rect": [
+    563,
+    615,
+    100,
+    100
+   ],
+   "sasl_pos": [
+    1587,
+    1333,
+    100,
+    100
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!Dalnomer",
+   "fs_rect": [
+    246,
+    267,
+    70,
+    70
+   ],
+   "sasl_pos": [
+    1270,
+    1711,
+    70,
+    70
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!AdfInd_2",
+   "fs_rect": [
+    89,
+    265,
+    70,
+    70
+   ],
+   "sasl_pos": [
+    1113,
+    1713,
+    70,
+    70
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "STT_IL18_V2_1!AP_Pult_X",
+   "fs_rect": [
+    780,
+    485,
+    190,
+    268
+   ],
+   "sasl_pos": [
+    1804,
+    1295,
+    190,
+    268
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!Accumulator",
+   "fs_rect": [
+    843,
+    930,
+    40,
+    70
+   ],
+   "sasl_pos": [
+    1867,
+    1048,
+    40,
+    70
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!V_selector",
+   "fs_rect": [
+    796,
+    784,
+    133,
+    124
+   ],
+   "sasl_pos": [
+    1820,
+    1140,
+    133,
+    124
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!A_akk",
+   "fs_rect": [
+    896,
+    932,
+    75,
+    75
+   ],
+   "sasl_pos": [
+    1920,
+    1041,
+    75,
+    75
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "IL18!Voltmetr",
+   "fs_rect": [
+    942,
+    779,
+    75,
+    74
+   ],
+   "sasl_pos": [
+    1966,
+    1195,
+    75,
+    74
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "tu-124!ppda-s",
+   "fs_rect": [
+    433,
+    608,
+    117,
+    114
+   ],
+   "sasl_pos": [
+    1457,
+    1326,
+    117,
+    114
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "tu-124!ppd_check",
+   "fs_rect": [
+    766,
+    403,
+    10,
+    10
+   ],
+   "sasl_pos": [
+    1790,
+    1635,
+    10,
+    10
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "tu-124!rsbn",
+   "fs_rect": [
+    11,
+    780,
+    416,
+    218
+   ],
+   "sasl_pos": [
+    1035,
+    1050,
+    416,
+    218
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "tu-124!rsbn_srp",
+   "fs_rect": [
+    434,
+    780,
+    337,
+    208
+   ],
+   "sasl_pos": [
+    1458,
+    1060,
+    337,
+    208
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "tu-124!rsbn_ang",
+   "fs_rect": [
+    436,
+    736,
+    31,
+    33
+   ],
+   "sasl_pos": [
+    1460,
+    1279,
+    31,
+    33
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "tu-124!rsbn_app",
+   "fs_rect": [
+    481,
+    737,
+    31,
+    31
+   ],
+   "sasl_pos": [
+    1505,
+    1280,
+    31,
+    31
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "tu-124!rsbn_leave",
+   "fs_rect": [
+    571,
+    737,
+    31,
+    31
+   ],
+   "sasl_pos": [
+    1595,
+    1280,
+    31,
+    31
+   ]
+  },
+  {
+   "section": "vcockpit02",
+   "texture": "$_GAU2",
+   "gauge": "tu-124!rsbn_dme",
+   "fs_rect": [
+    617,
+    736,
+    31,
+    31
+   ],
+   "sasl_pos": [
+    1641,
+    1281,
+    31,
+    31
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_ARK11_V1_4!ARK11_1_Pult",
+   "fs_rect": [
+    11,
+    322,
+    294,
+    307
+   ],
+   "sasl_pos": [
+    11,
+    395,
+    294,
+    307
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_ARK11_V1_4!ARK11_2_Pult",
+   "fs_rect": [
+    10,
+    6,
+    294,
+    307
+   ],
+   "sasl_pos": [
+    10,
+    711,
+    294,
+    307
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!NAV1_Pult",
+   "fs_rect": [
+    315,
+    2,
+    148,
+    171
+   ],
+   "sasl_pos": [
+    315,
+    851,
+    148,
+    171
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!NAV2_Pult",
+   "fs_rect": [
+    318,
+    181,
+    148,
+    171
+   ],
+   "sasl_pos": [
+    318,
+    672,
+    148,
+    171
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!KURS_MP_OBI_1",
+   "fs_rect": [
+    374,
+    362,
+    172,
+    175
+   ],
+   "sasl_pos": [
+    374,
+    487,
+    172,
+    175
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!KURS_MP_OBI_2",
+   "fs_rect": [
+    553,
+    363,
+    172,
+    175
+   ],
+   "sasl_pos": [
+    553,
+    486,
+    172,
+    175
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!Fuel_panel",
+   "fs_rect": [
+    475,
+    9,
+    538,
+    348
+   ],
+   "sasl_pos": [
+    475,
+    667,
+    538,
+    348
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "groza_154_4_01!ICU",
+   "fs_rect": [
+    733,
+    362,
+    280,
+    287
+   ],
+   "sasl_pos": [
+    733,
+    375,
+    280,
+    287
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AZS_ANTIICE_ENG",
+   "fs_rect": [
+    461,
+    635,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    461,
+    364,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AZS_ANTIICE_KR",
+   "fs_rect": [
+    412,
+    635,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    412,
+    364,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AZS_KS_6",
+   "fs_rect": [
+    187,
+    648,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    187,
+    351,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AZS_KURS_MP",
+   "fs_rect": [
+    56,
+    712,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    56,
+    287,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!GauSound_key",
+   "fs_rect": [
+    327,
+    712,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    327,
+    287,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AZS_GearInd",
+   "fs_rect": [
+    327,
+    648,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    327,
+    351,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AZS_RV",
+   "fs_rect": [
+    149,
+    648,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    149,
+    351,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AZS_Autopilot",
+   "fs_rect": [
+    225,
+    648,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    225,
+    351,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AutotrimKey",
+   "fs_rect": [
+    262,
+    648,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    262,
+    351,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AZS_Astro",
+   "fs_rect": [
+    111,
+    648,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    111,
+    351,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!Antiice_Kr_Lamp",
+   "fs_rect": [
+    411,
+    667,
+    15,
+    15
+   ],
+   "sasl_pos": [
+    411,
+    342,
+    15,
+    15
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!Antiice_Eng_Lamp",
+   "fs_rect": [
+    460,
+    668,
+    15,
+    15
+   ],
+   "sasl_pos": [
+    460,
+    341,
+    15,
+    15
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!AZS_Tank12_automatic",
+   "fs_rect": [
+    227,
+    712,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    227,
+    287,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!AZS_Group_II_automatic",
+   "fs_rect": [
+    132,
+    712,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    132,
+    287,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!PT125",
+   "fs_rect": [
+    20,
+    778,
+    62,
+    107
+   ],
+   "sasl_pos": [
+    20,
+    139,
+    62,
+    107
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!PT1000",
+   "fs_rect": [
+    82,
+    804,
+    131,
+    63
+   ],
+   "sasl_pos": [
+    82,
+    157,
+    131,
+    63
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!PO1500",
+   "fs_rect": [
+    439,
+    729,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    439,
+    270,
+    12,
+    25
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!PT125_Lamp",
+   "fs_rect": [
+    428,
+    830,
+    16,
+    16
+   ],
+   "sasl_pos": [
+    428,
+    178,
+    16,
+    16
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!PT500_Lamp",
+   "fs_rect": [
+    321,
+    830,
+    16,
+    16
+   ],
+   "sasl_pos": [
+    321,
+    178,
+    16,
+    16
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!PT500",
+   "fs_rect": [
+    242,
+    778,
+    61,
+    107
+   ],
+   "sasl_pos": [
+    242,
+    139,
+    61,
+    107
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!PT125_Lamp",
+   "fs_rect": [
+    427,
+    830,
+    16,
+    16
+   ],
+   "sasl_pos": [
+    427,
+    178,
+    16,
+    16
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!PT500_Lamp",
+   "fs_rect": [
+    320,
+    830,
+    16,
+    16
+   ],
+   "sasl_pos": [
+    320,
+    178,
+    16,
+    16
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!COM_1",
+   "fs_rect": [
+    529,
+    553,
+    200,
+    92
+   ],
+   "sasl_pos": [
+    529,
+    379,
+    200,
+    92
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!COM_2",
+   "fs_rect": [
+    529,
+    654,
+    200,
+    93
+   ],
+   "sasl_pos": [
+    529,
+    277,
+    200,
+    93
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!Transponder",
+   "fs_rect": [
+    508,
+    751,
+    230,
+    107
+   ],
+   "sasl_pos": [
+    508,
+    166,
+    230,
+    107
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL-38!IV-50P",
+   "fs_rect": [
+    319,
+    366,
+    12,
+    61
+   ],
+   "sasl_pos": [
+    319,
+    597,
+    12,
+    61
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!RV_WarnKey",
+   "fs_rect": [
+    441,
+    551,
+    77,
+    78
+   ],
+   "sasl_pos": [
+    441,
+    395,
+    77,
+    78
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!AutotrimInd",
+   "fs_rect": [
+    329,
+    551,
+    95,
+    121
+   ],
+   "sasl_pos": [
+    329,
+    352,
+    95,
+    121
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!IKU_1",
+   "fs_rect": [
+    741,
+    660,
+    182,
+    202
+   ],
+   "sasl_pos": [
+    741,
+    162,
+    182,
+    202
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_RV5m_UVID!UVID_F",
+   "fs_rect": [
+    314,
+    860,
+    173,
+    184
+   ],
+   "sasl_pos": [
+    314,
+    -20,
+    173,
+    184
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!Tank12_fuelmeter",
+   "fs_rect": [
+    880,
+    865,
+    131,
+    131
+   ],
+   "sasl_pos": [
+    880,
+    28,
+    131,
+    131
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!Tank12_perecryv",
+   "fs_rect": [
+    927,
+    655,
+    63,
+    97
+   ],
+   "sasl_pos": [
+    927,
+    272,
+    63,
+    97
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!Tank12_Nasosy_Perekachki",
+   "fs_rect": [
+    931,
+    751,
+    83,
+    96
+   ],
+   "sasl_pos": [
+    931,
+    177,
+    83,
+    96
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "IL18!Tank12_perecryv_Lamp",
+   "fs_rect": [
+    1008,
+    708,
+    16,
+    16
+   ],
+   "sasl_pos": [
+    1008,
+    300,
+    16,
+    16
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!DME_1_2_Key",
+   "fs_rect": [
+    321,
+    445,
+    38,
+    21
+   ],
+   "sasl_pos": [
+    321,
+    558,
+    38,
+    21
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "STT_IL18_V2_1!COM_1",
+   "fs_rect": [
+    529,
+    553,
+    200,
+    92
+   ],
+   "sasl_pos": [
+    529,
+    379,
+    200,
+    92
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "76!var_75",
+   "fs_rect": [
+    527,
+    864,
+    148,
+    148
+   ],
+   "sasl_pos": [
+    527,
+    12,
+    148,
+    148
+   ]
+  },
+  {
+   "section": "vcockpit03",
+   "texture": "$_GAU3",
+   "gauge": "tu-124!rsbn_sw",
+   "fs_rect": [
+    55,
+    649,
+    12,
+    25
+   ],
+   "sasl_pos": [
+    55,
+    350,
+    12,
+    25
+   ]
+  }
+ ],
+ "todo_anim": [
+  {
+   "group": "0x49f2b0",
+   "tex": "VK BT22_T.BMP",
+   "tris": 32,
+   "obj": "int_vk_bt22_t",
+   "anim_keys": [
+    184
+   ]
+  },
+  {
+   "group": "0x4a66fe",
+   "tex": "VK VERH.BMP",
+   "tris": 20,
+   "obj": "int_vk_verh",
+   "anim_keys": [
+    278
+   ]
+  },
+  {
+   "group": "0x4a757a",
+   "tex": "VK VERH.BMP",
+   "tris": 42,
+   "obj": "int_vk_verh",
+   "anim_keys": [
+    266
+   ]
+  },
+  {
+   "group": "0x4a7686",
+   "tex": "VK VERH.BMP",
+   "tris": 42,
+   "obj": "int_vk_verh",
+   "anim_keys": [
+    266
+   ]
+  },
+  {
+   "group": "0x4a89c6",
+   "tex": "VK VERN1.BMP",
+   "tris": 43,
+   "obj": "int_vk_vern1",
+   "anim_keys": [
+    326
+   ]
+  },
+  {
+   "group": "0x4a9420",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 61,
+   "obj": "int_vk_vern22_t",
+   "anim_keys": [
+    330
+   ]
+  },
+  {
+   "group": "0x4a9aa0",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 61,
+   "obj": "int_vk_vern22_t",
+   "anim_keys": [
+    330
+   ]
+  },
+  {
+   "group": "0x4aa120",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 61,
+   "obj": "int_vk_vern22_t",
+   "anim_keys": [
+    330
+   ]
+  },
+  {
+   "group": "0x4aa7a0",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 61,
+   "obj": "int_vk_vern22_t",
+   "anim_keys": [
+    330
+   ]
+  },
+  {
+   "group": "0x4ac6c0",
+   "tex": "VK VTORAYA MESTA_T.BMP",
+   "tris": 18,
+   "obj": "int_vk_vtoraya_mesta_t",
+   "anim_keys": [
+    334
+   ]
+  },
+  {
+   "group": "0x4ac744",
+   "tex": "VK VTORAYA MESTA_T.BMP",
+   "tris": 18,
+   "obj": "int_vk_vtoraya_mesta_t",
+   "anim_keys": [
+    338
+   ]
+  },
+  {
+   "group": "0x4ad558",
+   "tex": "NONE",
+   "tris": 4,
+   "obj": "int_none",
+   "anim_keys": [
+    342
+   ]
+  },
+  {
+   "group": "0x4ad580",
+   "tex": "NONE",
+   "tris": 4,
+   "obj": "int_none",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x4a99d6",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 30,
+   "obj": "int_vk_vern22_t",
+   "anim_keys": [
+    330,
+    364
+   ]
+  },
+  {
+   "group": "0x4aa056",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 30,
+   "obj": "int_vk_vern22_t",
+   "anim_keys": [
+    330,
+    368
+   ]
+  },
+  {
+   "group": "0x4aa6d6",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 30,
+   "obj": "int_vk_vern22_t",
+   "anim_keys": [
+    330,
+    368
+   ]
+  },
+  {
+   "group": "0x4aad56",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 30,
+   "obj": "int_vk_vern22_t",
+   "anim_keys": [
+    330,
+    364
+   ]
+  },
+  {
+   "group": "0x49ad92",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    266
+   ]
+  },
+  {
+   "group": "0x49ac82",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    322
+   ]
+  },
+  {
+   "group": "0x49ab6e",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    318
+   ]
+  },
+  {
+   "group": "0x49aa5a",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    314
+   ]
+  },
+  {
+   "group": "0x49a946",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    310
+   ]
+  },
+  {
+   "group": "0x49a832",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    306
+   ]
+  },
+  {
+   "group": "0x49a71e",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    302
+   ]
+  },
+  {
+   "group": "0x49a60a",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    298
+   ]
+  },
+  {
+   "group": "0x49a4f6",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    294
+   ]
+  },
+  {
+   "group": "0x49a3e2",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    164
+   ]
+  },
+  {
+   "group": "0x49a2ce",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    160
+   ]
+  },
+  {
+   "group": "0x49a1ba",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    168
+   ]
+  },
+  {
+   "group": "0x49a0a6",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    172
+   ]
+  },
+  {
+   "group": "0x499f92",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    290
+   ]
+  },
+  {
+   "group": "0x499e7e",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    286
+   ]
+  },
+  {
+   "group": "0x499ae2",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    192
+   ]
+  },
+  {
+   "group": "0x499a5e",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    282
+   ]
+  },
+  {
+   "group": "0x49994e",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    266
+   ]
+  },
+  {
+   "group": "0x4998ce",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    278
+   ]
+  },
+  {
+   "group": "0x4993a8",
+   "tex": "VK 2218_T.BMP",
+   "tris": 66,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    274
+   ]
+  },
+  {
+   "group": "0x49969c",
+   "tex": "VK 2218_T.BMP",
+   "tris": 64,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    274,
+    274
+   ]
+  },
+  {
+   "group": "0x49750c",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    270
+   ]
+  },
+  {
+   "group": "0x4973fc",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    266
+   ]
+  },
+  {
+   "group": "0x49737c",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    262
+   ]
+  },
+  {
+   "group": "0x490d44",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    258
+   ]
+  },
+  {
+   "group": "0x490c30",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    228
+   ]
+  },
+  {
+   "group": "0x490b1c",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "obj": "int_vk_2218_t",
+   "anim_keys": [
+    254
+   ]
+  },
+  {
+   "group": "0x47e878",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x47ee42",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x47f40c",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x47f9d6",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x47b35c",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x47b926",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x47bef0",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x47c4ba",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x477e40",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x47840a",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x4789d4",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x478f9e",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x475060",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x47562a",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x475bf4",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x4761be",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "obj": "vcx_vc_dvigateli",
+   "anim_keys": [
+    360
+   ]
+  },
+  {
+   "group": "0x472e00",
+   "tex": "TEXTURE_VC_22 SALON GENER_T.BMP",
+   "tris": 75,
+   "obj": "int_texture_vc_22_salon_gener_t",
+   "anim_keys": [
+    232
+   ]
+  },
+  {
+   "group": "0x472c54",
+   "tex": "TEXTURE_VC_22 SALON GENER_T.BMP",
+   "tris": 68,
+   "obj": "int_texture_vc_22_salon_gener_t",
+   "anim_keys": [
+    228
+   ]
+  },
+  {
+   "group": "0x466340",
+   "tex": "STURVAL.BMP",
+   "tris": 208,
+   "obj": "int_sturval",
+   "anim_keys": [
+    224
+   ]
+  },
+  {
+   "group": "0x465e48",
+   "tex": "STURVAL.BMP",
+   "tris": 208,
+   "obj": "int_sturval",
+   "anim_keys": [
+    220
+   ]
+  },
+  {
+   "group": "0x465950",
+   "tex": "STURVAL.BMP",
+   "tris": 208,
+   "obj": "int_sturval",
+   "anim_keys": [
+    216
+   ]
+  },
+  {
+   "group": "0x465458",
+   "tex": "STURVAL.BMP",
+   "tris": 208,
+   "obj": "int_sturval",
+   "anim_keys": [
+    212
+   ]
+  },
+  {
+   "group": "0x461128",
+   "tex": "STURVAL.BMP",
+   "tris": 1037,
+   "obj": "int_sturval",
+   "anim_keys": [
+    208
+   ]
+  },
+  {
+   "group": "0x462df6",
+   "tex": "STURVAL.BMP",
+   "tris": 671,
+   "obj": "int_sturval",
+   "anim_keys": [
+    208,
+    356
+   ]
+  },
+  {
+   "group": "0x464232",
+   "tex": "STURVAL.BMP",
+   "tris": 644,
+   "obj": "int_sturval",
+   "anim_keys": [
+    208,
+    356
+   ]
+  },
+  {
+   "group": "0x45f102",
+   "tex": "PEREPLET_T.BMP",
+   "tris": 90,
+   "obj": "int_pereplet_t",
+   "anim_keys": [
+    204
+   ]
+  },
+  {
+   "group": "0x45dd6a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352
+   ]
+  },
+  {
+   "group": "0x45de42",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45df1a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45dff2",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e0ca",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e1a2",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e27a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e352",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e42a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e502",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e5da",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e6b2",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e78a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e862",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45e93a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45ea12",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45eaea",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45ebc2",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45ec9a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45ed72",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45ee4a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45ef22",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "obj": "int_pereplet1_t",
+   "anim_keys": [
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352,
+    352
+   ]
+  },
+  {
+   "group": "0x45ade2",
+   "tex": "IL-38_KRILO_T.BMP",
+   "tris": 309,
+   "obj": "vcx_il_38_krilo_t",
+   "anim_keys": [
+    200,
+    200
+   ]
+  },
+  {
+   "group": "0x45a628",
+   "tex": "IL-38_KRILO_T.BMP",
+   "tris": 327,
+   "obj": "vcx_il_38_krilo_t",
+   "anim_keys": [
+    196,
+    196
+   ]
+  },
+  {
+   "group": "0x457c82",
+   "tex": "FYZZ_1.BMP",
+   "tris": 31,
+   "obj": "vcx_fyzz_1",
+   "anim_keys": [
+    192
+   ]
+  },
+  {
+   "group": "0x457bb0",
+   "tex": "FYZZ_1.BMP",
+   "tris": 31,
+   "obj": "vcx_fyzz_1",
+   "anim_keys": [
+    192
+   ]
+  },
+  {
+   "group": "0x457a3a",
+   "tex": "FYZZ_1.BMP",
+   "tris": 59,
+   "obj": "vcx_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x4578c8",
+   "tex": "FYZZ_1.BMP",
+   "tris": 59,
+   "obj": "vcx_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x45746a",
+   "tex": "NONE",
+   "tris": 80,
+   "obj": "int_none",
+   "anim_keys": [
+    184
+   ]
+  },
+  {
+   "group": "0x457272",
+   "tex": "NONE",
+   "tris": 80,
+   "obj": "int_none",
+   "anim_keys": [
+    184
+   ]
+  },
+  {
+   "group": "0x456ebc",
+   "tex": "NONE",
+   "tris": 17,
+   "obj": "int_none",
+   "anim_keys": [
+    180
+   ]
+  },
+  {
+   "group": "0x456dd8",
+   "tex": "NONE",
+   "tris": 30,
+   "obj": "int_none",
+   "anim_keys": [
+    176
+   ]
+  },
+  {
+   "group": "0x456bd4",
+   "tex": "NONE",
+   "tris": 68,
+   "obj": "int_none",
+   "anim_keys": [
+    172
+   ]
+  },
+  {
+   "group": "0x456acc",
+   "tex": "NONE",
+   "tris": 40,
+   "obj": "int_none",
+   "anim_keys": [
+    168
+   ]
+  },
+  {
+   "group": "0x45691c",
+   "tex": "NONE",
+   "tris": 68,
+   "obj": "int_none",
+   "anim_keys": [
+    164
+   ]
+  },
+  {
+   "group": "0x456814",
+   "tex": "NONE",
+   "tris": 40,
+   "obj": "int_none",
+   "anim_keys": [
+    160
+   ]
+  },
+  {
+   "group": "0x456380",
+   "tex": "NONE",
+   "tris": 5,
+   "obj": "int_none",
+   "anim_keys": [
+    788
+   ]
+  },
+  {
+   "group": "0x4563ac",
+   "tex": "NONE",
+   "tris": 51,
+   "obj": "int_none",
+   "anim_keys": [
+    788
+   ]
+  },
+  {
+   "group": "0x226bfa",
+   "tex": "STOIKI.BMP",
+   "tris": 1056,
+   "obj": "ext_stoiki",
+   "anim_keys": [
+    180
+   ]
+  },
+  {
+   "group": "0x2286e2",
+   "tex": "STOIKI.BMP",
+   "tris": 240,
+   "obj": "ext_stoiki",
+   "anim_keys": [
+    180,
+    180
+   ]
+  },
+  {
+   "group": "0x22918c",
+   "tex": "STOIKI.BMP",
+   "tris": 175,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    180,
+    386
+   ]
+  },
+  {
+   "group": "0x22966a",
+   "tex": "STOIKI.BMP",
+   "tris": 60,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    180,
+    386,
+    180
+   ]
+  },
+  {
+   "group": "0x229bc8",
+   "tex": "STOIKI.BMP",
+   "tris": 308,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    180,
+    386,
+    180
+   ]
+  },
+  {
+   "group": "0x22a30e",
+   "tex": "TEXTURE KIL 38_T.BMP",
+   "tris": 36,
+   "obj": "ext_gears_texture_kil_38_t",
+   "anim_keys": [
+    180,
+    386,
+    180
+   ]
+  },
+  {
+   "group": "0x23f56a",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 644,
+   "obj": "ext_gears_texture_kil_22_t",
+   "anim_keys": [
+    180,
+    386,
+    180
+   ]
+  },
+  {
+   "group": "0x2247dc",
+   "tex": "IL-22 KRILO.BMP",
+   "tris": 634,
+   "obj": "ext_il_22_krilo",
+   "anim_keys": [
+    196,
+    196
+   ]
+  },
+  {
+   "group": "0x2238f0",
+   "tex": "IL-22 KRILO.BMP",
+   "tris": 634,
+   "obj": "ext_il_22_krilo",
+   "anim_keys": [
+    200,
+    200
+   ]
+  },
+  {
+   "group": "0x21dd3a",
+   "tex": "FYZZ_1.BMP",
+   "tris": 90,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    342
+   ]
+  },
+  {
+   "group": "0x21da12",
+   "tex": "FYZZ_1.BMP",
+   "tris": 132,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    342
+   ]
+  },
+  {
+   "group": "0x21d7da",
+   "tex": "FYZZ_1.BMP",
+   "tris": 92,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    342
+   ]
+  },
+  {
+   "group": "0x21d476",
+   "tex": "FYZZ_1.BMP",
+   "tris": 142,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x21d112",
+   "tex": "FYZZ_1.BMP",
+   "tris": 142,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x21cda2",
+   "tex": "FYZZ_1.BMP",
+   "tris": 144,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x21ca7a",
+   "tex": "FYZZ_1.BMP",
+   "tris": 132,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    342
+   ]
+  },
+  {
+   "group": "0x21c752",
+   "tex": "FYZZ_1.BMP",
+   "tris": 132,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x21c526",
+   "tex": "FYZZ_1.BMP",
+   "tris": 90,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x21c37a",
+   "tex": "FYZZ_1.BMP",
+   "tris": 68,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    282
+   ]
+  },
+  {
+   "group": "0x21c1ca",
+   "tex": "FYZZ_1.BMP",
+   "tris": 68,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    282
+   ]
+  },
+  {
+   "group": "0x21c062",
+   "tex": "FYZZ_1.BMP",
+   "tris": 56,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    192
+   ]
+  },
+  {
+   "group": "0x21bcee",
+   "tex": "FYZZ_1.BMP",
+   "tris": 144,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x21bb8a",
+   "tex": "FYZZ_1.BMP",
+   "tris": 56,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    192
+   ]
+  },
+  {
+   "group": "0x21b85e",
+   "tex": "FYZZ_1.BMP",
+   "tris": 132,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x21b632",
+   "tex": "FYZZ_1.BMP",
+   "tris": 90,
+   "obj": "ext_fyzz_1",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x21b2bc",
+   "tex": "FYZ22_3.BMP",
+   "tris": 69,
+   "obj": "ext_fyz22_3",
+   "anim_keys": [
+    228
+   ]
+  },
+  {
+   "group": "0x21b468",
+   "tex": "FYZ22_4.BMP",
+   "tris": 73,
+   "obj": "ext_fyz22_4",
+   "anim_keys": [
+    228
+   ]
+  },
+  {
+   "group": "0x21af60",
+   "tex": "FYZ22_1.BMP",
+   "tris": 140,
+   "obj": "ext_fyz22_1",
+   "anim_keys": [
+    180
+   ]
+  },
+  {
+   "group": "0x21ad84",
+   "tex": "FYZ22_1.BMP",
+   "tris": 76,
+   "obj": "ext_fyz22_1",
+   "anim_keys": [
+    254
+   ]
+  },
+  {
+   "group": "0x21a5ce",
+   "tex": "FYZ22_1.BMP",
+   "tris": 28,
+   "obj": "ext_fyz22_1",
+   "anim_keys": [
+    180
+   ]
+  },
+  {
+   "group": "0x21a516",
+   "tex": "FYZ22_1.BMP",
+   "tris": 28,
+   "obj": "ext_fyz22_1",
+   "anim_keys": [
+    180
+   ]
+  },
+  {
+   "group": "0x21a1be",
+   "tex": "FYZ22_1.BMP",
+   "tris": 140,
+   "obj": "ext_fyz22_1",
+   "anim_keys": [
+    180
+   ]
+  },
+  {
+   "group": "0x219c40",
+   "tex": "FYZ22_1.BMP",
+   "tris": 74,
+   "obj": "ext_fyz22_1",
+   "anim_keys": [
+    232
+   ]
+  },
+  {
+   "group": "0x219e0a",
+   "tex": "FYZ22_4.BMP",
+   "tris": 78,
+   "obj": "ext_fyz22_4",
+   "anim_keys": [
+    232
+   ]
+  },
+  {
+   "group": "0x214d64",
+   "tex": "FYZ22_1.BMP",
+   "tris": 76,
+   "obj": "ext_fyz22_1",
+   "anim_keys": [
+    254
+   ]
+  },
+  {
+   "group": "0x211cf0",
+   "tex": "DVIGATELI.BMP",
+   "tris": 84,
+   "obj": "ext_dvigateli",
+   "anim_keys": [
+    342
+   ]
+  },
+  {
+   "group": "0x20dd14",
+   "tex": "DVIGATELI.BMP",
+   "tris": 40,
+   "obj": "ext_dvigateli",
+   "anim_keys": [
+    160
+   ]
+  },
+  {
+   "group": "0x1fc8bc",
+   "tex": "STOIKI.BMP",
+   "tris": 564,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    342
+   ]
+  },
+  {
+   "group": "0x1fd7b8",
+   "tex": "STOIKI.BMP",
+   "tris": 1394,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    342,
+    342
+   ]
+  },
+  {
+   "group": "0x1ffdfc",
+   "tex": "STOIKI.BMP",
+   "tris": 372,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    342,
+    342,
+    342
+   ]
+  },
+  {
+   "group": "0x2007ac",
+   "tex": "STOIKI.BMP",
+   "tris": 522,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    342,
+    342
+   ]
+  },
+  {
+   "group": "0x2017f0",
+   "tex": "STOIKI.BMP",
+   "tris": 408,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    342,
+    342,
+    342
+   ]
+  },
+  {
+   "group": "0x2022e2",
+   "tex": "STOIKI.BMP",
+   "tris": 308,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    342,
+    342,
+    342
+   ]
+  },
+  {
+   "group": "0x202b7c",
+   "tex": "STOIKI.BMP",
+   "tris": 120,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    342,
+    342,
+    342
+   ]
+  },
+  {
+   "group": "0x202fc2",
+   "tex": "STOIKI.BMP",
+   "tris": 1168,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    342,
+    342,
+    342
+   ]
+  },
+  {
+   "group": "0x23b17c",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 1432,
+   "obj": "ext_gears_texture_kil_22_t",
+   "anim_keys": [
+    342,
+    342,
+    342
+   ]
+  },
+  {
+   "group": "0x23d31c",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 1432,
+   "obj": "ext_gears_texture_kil_22_t",
+   "anim_keys": [
+    342,
+    342,
+    342
+   ]
+  },
+  {
+   "group": "0x1f549a",
+   "tex": "DVIGATELI.BMP",
+   "tris": 84,
+   "obj": "ext_dvigateli",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x1ed1de",
+   "tex": "STOIKI.BMP",
+   "tris": 564,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    188
+   ]
+  },
+  {
+   "group": "0x1ee0da",
+   "tex": "STOIKI.BMP",
+   "tris": 1394,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    188,
+    188
+   ]
+  },
+  {
+   "group": "0x1f071e",
+   "tex": "STOIKI.BMP",
+   "tris": 372,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    188,
+    188,
+    188
+   ]
+  },
+  {
+   "group": "0x1f10ce",
+   "tex": "STOIKI.BMP",
+   "tris": 522,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    188,
+    188
+   ]
+  },
+  {
+   "group": "0x1f2112",
+   "tex": "STOIKI.BMP",
+   "tris": 408,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    188,
+    188,
+    188
+   ]
+  },
+  {
+   "group": "0x1f2c04",
+   "tex": "STOIKI.BMP",
+   "tris": 120,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    188,
+    188,
+    188
+   ]
+  },
+  {
+   "group": "0x1f3036",
+   "tex": "STOIKI.BMP",
+   "tris": 308,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    188,
+    188,
+    188
+   ]
+  },
+  {
+   "group": "0x1f38e4",
+   "tex": "STOIKI.BMP",
+   "tris": 1168,
+   "obj": "ext_gears_stoiki",
+   "anim_keys": [
+    188,
+    188,
+    188
+   ]
+  },
+  {
+   "group": "0x236e3c",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 1432,
+   "obj": "ext_gears_texture_kil_22_t",
+   "anim_keys": [
+    188,
+    188,
+    188
+   ]
+  },
+  {
+   "group": "0x238fdc",
+   "tex": "TEXTURE KIL 22_T.BMP",
+   "tris": 1432,
+   "obj": "ext_gears_texture_kil_22_t",
+   "anim_keys": [
+    188,
+    188,
+    188
+   ]
+  },
+  {
+   "group": "0x1e76e8",
+   "tex": "NONE",
+   "tris": 108,
+   "obj": "ext_none",
+   "anim_keys": [
+    258
+   ]
+  },
+  {
+   "group": "0x1e7d6c",
+   "tex": "NONE",
+   "tris": 44,
+   "obj": "ext_none",
+   "anim_keys": [
+    258,
+    258
+   ]
+  },
+  {
+   "group": "0x1e7662",
+   "tex": "NONE",
+   "tris": 19,
+   "obj": "ext_none",
+   "anim_keys": [
+    180
+   ]
+  },
+  {
+   "group": "0x1e6c76",
+   "tex": "NONE",
+   "tris": 68,
+   "obj": "ext_none",
+   "anim_keys": [
+    172
+   ]
+  },
+  {
+   "group": "0x1e6922",
+   "tex": "NONE",
+   "tris": 100,
+   "obj": "ext_none",
+   "anim_keys": [
+    180
+   ]
+  },
+  {
+   "group": "0x1e65b0",
+   "tex": "NONE",
+   "tris": 40,
+   "obj": "ext_none",
+   "anim_keys": [
+    168
+   ]
+  },
+  {
+   "group": "0x1e6400",
+   "tex": "NONE",
+   "tris": 68,
+   "obj": "ext_none",
+   "anim_keys": [
+    164
+   ]
+  }
+ ],
+ "prop_hubs_x": [
+  -9.1,
+  -4.5,
+  4.5,
+  9.0
+ ]
+}

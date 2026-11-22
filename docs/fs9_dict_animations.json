@@ -1,0 +1,188 @@
+[
+ {
+  "type": 2,
+  "key": "0x98",
+  "guid": "9de9f05723059c4ebcb612bb2fe73f06",
+  "xml": ""
+ },
+ {
+  "type": 1,
+  "key": "0x9c",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "(L:Wiper,enum) 2 *"
+ },
+ {
+  "type": 1,
+  "key": "0xa0",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "#200#(L:radiator1_switch, bool) 100 *"
+ },
+ {
+  "type": 1,
+  "key": "0xa4",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "#200#(L:radiator0_switch, bool) 100 *"
+ },
+ {
+  "type": 1,
+  "key": "0xa8",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "#200#(L:radiator2_switch, bool) 100 *"
+ },
+ {
+  "type": 1,
+  "key": "0xac",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "#200#(L:radiator3_switch, bool) 100 *"
+ },
+ {
+  "type": 1,
+  "key": "0xb0",
+  "guid": "48f2300c3c0fae4383facd29f790aa3e",
+  "xml": "ELEVATOR TRIM PCT#percent#-0.5#50"
+ },
+ {
+  "type": 1,
+  "key": "0xb4",
+  "guid": "e09d64fce534d311a47900105a24d108",
+  "xml": ""
+ },
+ {
+  "type": 1,
+  "key": "0xb8",
+  "guid": "48f2300c3c0fae4383facd29f790aa3e",
+  "xml": "GEAR HANDLE POSITION#percent#1#0#200"
+ },
+ {
+  "type": 1,
+  "key": "0xbc",
+  "guid": "32af092ae534d311a47900105a24d108",
+  "xml": ""
+ },
+ {
+  "type": 1,
+  "key": "0xc0",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "#10#(L:lightwing, bool) 100 *"
+ },
+ {
+  "type": 1,
+  "key": "0xc4",
+  "guid": "067b848e87163044a29c8316075afbea",
+  "xml": ""
+ },
+ {
+  "type": 1,
+  "key": "0xc8",
+  "guid": "4783317e23943444a724f34e920bff51",
+  "xml": ""
+ },
+ {
+  "type": 1,
+  "key": "0xcc",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "#300#2 (A:FLAPS HANDLE INDEX, number) - 25 *"
+ },
+ {
+  "type": 1,
+  "key": "0xd0",
+  "guid": "d506cb5d74b95945829d1a562499cecd",
+  "xml": ""
+ },
+ {
+  "type": 1,
+  "key": "0xd4",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "(L:EmergencyThrottleInUse, bool) 1 !=     if{ (A:GENERAL ENG THROTTLE LEVER POSITION:1, part) s0 0 >=       if{ l0 -50 * 50 + }       els{ l0 (A:THROTTLE LOWER LIMIT, part) / 1 + 50 * }       d (>L:Engine1ThrottlePosition, percent)       }     els{ (L:Engine1ThrottlePosition, percent) }"
+ },
+ {
+  "type": 1,
+  "key": "0xd8",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "(A:GENERAL ENG THROTTLE LEVER POSITION:2, part) s0 0 >= if{ l0 -50 * 50 + } els{ l0 (A:THROTTLE LOWER LIMIT, part) / 1 + 50 * }"
+ },
+ {
+  "type": 1,
+  "key": "0xdc",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "(A:GENERAL ENG THROTTLE LEVER POSITION:4, part) s0 0 >= if{ l0 -50 * 50 + } els{ l0 (A:THROTTLE LOWER LIMIT, part) / 1 + 50 * }"
+ },
+ {
+  "type": 1,
+  "key": "0xe0",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "(A:GENERAL ENG THROTTLE LEVER POSITION:3, part) s0 0 >= if{ l0 -50 * 50 + } els{ l0 (A:THROTTLE LOWER LIMIT, part) / 1 + 50 * }"
+ },
+ {
+  "type": 1,
+  "key": "0xe4",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "#200#(L:reardoor_switch, bool) 100 *"
+ },
+ {
+  "type": 1,
+  "key": "0xe8",
+  "guid": "911c5c9ea9d17f47b78c68ad64d4af56",
+  "xml": ""
+ },
+ {
+  "type": 2,
+  "key": "0xec",
+  "guid": "2ceed8fba7399c4eb527aa632fe7e50f",
+  "xml": ""
+ },
+ {
+  "type": 2,
+  "key": "0xf0",
+  "guid": "89d00db507fdd745a84f6bc19f2f5d83",
+  "xml": ""
+ },
+ {
+  "type": 2,
+  "key": "0xf4",
+  "guid": "91a90cd529bedc49811c9bad544d9ad9",
+  "xml": ""
+ },
+ {
+  "type": 2,
+  "key": "0xf8",
+  "guid": "ccb4ca537afeb3409eb2c5805bc949b7",
+  "xml": "ü"
+ },
+ {
+  "type": 1,
+  "key": "0x160",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "#70#(L:shtorka, bool) 110 *"
+ },
+ {
+  "type": 1,
+  "key": "0x164",
+  "guid": "a3ece376106faa4289291dd26fcd1926",
+  "xml": ""
+ },
+ {
+  "type": 1,
+  "key": "0x168",
+  "guid": "45f6cbcf6f206c45a86c0c0faec544c9",
+  "xml": "#10#(A:VELOCITY BODY Z, knots) 50 < if{ 0 } els{ 20 }"
+ },
+ {
+  "type": 1,
+  "key": "0x16c",
+  "guid": "48f2300c3c0fae4383facd29f790aa3e",
+  "xml": "BRAKE LEFT POSITION#percent#1#0#200"
+ },
+ {
+  "type": 1,
+  "key": "0x170",
+  "guid": "48f2300c3c0fae4383facd29f790aa3e",
+  "xml": "BRAKE RIGHT POSITION#percent#1#0#200"
+ },
+ {
+  "type": 1,
+  "key": "0x174",
+  "guid": "48f2300c3c0fae4383facd29f790aa3e",
+  "xml": "RELATIVE WIND VELOCITY BODY Z#knots"
+ }
+]
