@@ -78,8 +78,8 @@
    "1,1": "vk22st_rt_t.png"
   },
   "int_atlas8": {
-   "0,0": "vk22_t.png",
-   "1,0": "rainsector.png"
+   "0,0": "rainsector.png",
+   "1,0": "vk22_t.png"
   }
  },
  "objects": {
@@ -101,12 +101,13 @@
  },
  "tile_objects": [],
  "liveries": {
-  "Aeroflot USSR CCCP-75598": [
+  "Aeroflot CCCP-75499": [
    "ext_atlas1",
    "ext_atlas2",
    "ext_atlas3",
    "ext_atlas4",
    "ext_atlas5",
+   "int_atlas1",
    "int_atlas2",
    "int_atlas3",
    "int_atlas5"
@@ -122,13 +123,12 @@
    "int_atlas3",
    "int_atlas5"
   ],
-  "Aeroflot CCCP-75499": [
+  "Aeroflot USSR CCCP-75598": [
    "ext_atlas1",
    "ext_atlas2",
    "ext_atlas3",
    "ext_atlas4",
    "ext_atlas5",
-   "int_atlas1",
    "int_atlas2",
    "int_atlas3",
    "int_atlas5"

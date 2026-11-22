@@ -6,3 +6,4 @@ plugins/il-18/data/output/*.ini
 plugins/il-18/data/modules/configuration/wprefs.ini
 plugins/il-18/data/modules/state.txt
 plugins/il-18/_sasl_backup_*/
+__pycache__/

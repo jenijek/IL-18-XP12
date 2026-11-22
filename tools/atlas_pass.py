@@ -231,7 +231,7 @@ def main():
     page_of = {}   # (family, texture) -> (page, cell)
     pages = {}
     for f, texs in fam.items():
-        order = sorted(texs, key=lambda t: -usage.get(t, 0))
+        order = sorted(texs, key=lambda t: (-usage.get(t, 0), t))     # name breaks ties: deterministic pages
         for i, t in enumerate(order):
             pname = "%s_atlas%d" % (f, i // 4 + 1)
             cell = ((i % 4) % 2, (i % 4) // 2)

@@ -352,13 +352,17 @@ def main():
     # ---- landing gear (FS9 contact points; wheel bottom y -2.789 m)
     # FS9 contact points (they sit under the model's wheels). RLE 1.1.1: track 9.0 m (FS9 8.998, OK),
     # parking base 12.75 m vs FS9 13.37 m -- re-check against the wheels when the gear animation is ported (stage C).
-    G3 = [(0.0, -12.895, 0.350, -0.60, 0), (-4.499, 0.472, 0.450, -0.50, 1), (4.499, 0.472, 0.450, -0.50, 2)]
-    for x, z, rad, top, i in G3:
+    # Tyre bottoms from the animated gear at deploy_ratio = 1 (stage C): nose -2.732 m, main bogies -2.886 m
+    # (FS9 had one plane at -2.789 for all three). Contacts within 1-2 cm of the tyre bottoms.
+    G3 = [(0.0, -12.895, 0.350, -0.60, 0, -2.745), (-4.499, 0.472, 0.450, -0.50, 1, -2.870),
+          (4.499, 0.472, 0.450, -0.50, 2, -2.870)]
+    for x, z, rad, top, i, bottom in G3:
         p = "_gear/%d/" % i
         a[p + "_gear_x"] = x * FT; a[p + "_gear_z"] = z * FT; a[p + "_gear_y"] = top * FT
         a[p + "_tire_radius"] = rad * FT
-        a[p + "_leg_len"] = (top - (-2.789 + rad)) * FT
+        a[p + "_leg_len"] = (top - (bottom + rad)) * FT
     a["_gear/0/_steerdeg_lospeed"] = 60.0; a["_gear/0/_steerdeg_hispeed"] = 10.0
+    for i in range(3): a["_gear/%d/_cyc_time" % i] = 16.0     # RLE 6.1: retraction 16-20 s, extension 12-14 s
 
     # ---- fuel tanks (FS9 groups), positions m -> ft
     # spanwise/vertical positions from FS9, chordwise position from the wing (tank_z)

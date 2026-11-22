@@ -9229,7 +9229,7 @@ P _engn/1/_type TRB_FIX
 P _engn/count 16
 P _gear/0/_axiE 0.000000000
 P _gear/0/_axiR 0.000000000
-P _gear/0/_cyc_time 4.500000000
+P _gear/0/_cyc_time 16.000000000
 P _gear/0/_damp 1958.000000000
 P _gear/0/_eagle_claw_deg 0.000000000
 P _gear/0/_gear_brakes 0
@@ -9242,7 +9242,7 @@ P _gear/0/_gear_y -1.968504000
 P _gear/0/_gear_z -42.306431800
 P _gear/0/_latE 0.000000000
 P _gear/0/_latR 0.000000000
-P _gear/0/_leg_len 6.033464760
+P _gear/0/_leg_len 5.889107800
 P _gear/0/_lonE 1.000000000
 P _gear/0/_lonR 86.000000000
 P _gear/0/_steerdeg_hispeed 10.000000000
@@ -9261,7 +9261,7 @@ P _gear/0/_tire_radius 1.148294000
 P _gear/0/_tire_swidth 0.490000010
 P _gear/1/_axiE 0.000000000
 P _gear/1/_axiR 0.000000000
-P _gear/1/_cyc_time 5.000000000
+P _gear/1/_cyc_time 16.000000000
 P _gear/1/_damp 2141.000000000
 P _gear/1/_eagle_claw_deg 0.000000000
 P _gear/1/_gear_brakes 1
@@ -9274,7 +9274,7 @@ P _gear/1/_gear_y -1.640420000
 P _gear/1/_gear_z 1.548556480
 P _gear/1/_latE 0.000000000
 P _gear/1/_latR 0.000000000
-P _gear/1/_leg_len 6.033464760
+P _gear/1/_leg_len 6.299212800
 P _gear/1/_lonE 4.000000000
 P _gear/1/_lonR 89.000000000
 P _gear/1/_steerdeg_hispeed 0.000000000
@@ -9293,7 +9293,7 @@ P _gear/1/_tire_radius 1.476378000
 P _gear/1/_tire_swidth 0.490000010
 P _gear/2/_axiE 0.000000000
 P _gear/2/_axiR 0.000000000
-P _gear/2/_cyc_time 5.000000000
+P _gear/2/_cyc_time 16.000000000
 P _gear/2/_damp 2141.000000000
 P _gear/2/_eagle_claw_deg 0.000000000
 P _gear/2/_gear_brakes 1
@@ -9306,7 +9306,7 @@ P _gear/2/_gear_y -1.640420000
 P _gear/2/_gear_z 1.548556480
 P _gear/2/_latE 0.000000000
 P _gear/2/_latR 0.000000000
-P _gear/2/_leg_len 6.033464760
+P _gear/2/_leg_len 6.299212800
 P _gear/2/_lonE 4.000000000
 P _gear/2/_lonR 89.000000000
 P _gear/2/_steerdeg_hispeed 0.000000000

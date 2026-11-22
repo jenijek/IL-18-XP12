@@ -19,12 +19,21 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("mdl8", os.path.join(HERE, "mdl8_extract.py"))
 mdl8 = importlib.util.module_from_spec(spec); spec.loader.exec_module(mdl8)
+sys.path.insert(0, HERE); import fs_anim
 fsbmp = importlib.util.spec_from_file_location("fsbmp", os.path.join(HERE, "fsbmp2png.py"))
 fsb = importlib.util.module_from_spec(fsbmp); fsbmp.loader.exec_module(fsb)
 
 UNIT = mdl8.UNIT
 PROP_VARS = {0xEE, 0xF2, 0xF6, 0xFA}
 GEAR_VARS = {0xB4, 0xBC, 0x156}
+# FS9 gear parts (DICT GUIDs c_gear / l_gear / r_gear): frame 0 = up, 100 = down (100-200 = compression, unused)
+GEAR_DREF = {0xB4: 0, 0xBC: 1, 0x156: 2}
+GEAR_DRIVE = {k: ("sim/flightmodel2/gear/deploy_ratio[%d]" % i, 0.0, 100.0, 0.0, 1.0) for k, i in GEAR_DREF.items()}
+# 0x182: nose-wheel steering about the strut (FS frames 100..200 = 0..360 deg); X-Plane positive steer = right
+GEAR_DRIVE[0x182] = ("custom", ["ANIM_rotate 0 1 0 60 -60 -60 60 sim/flightmodel2/gear/tire_steer_actual_deg[0]"])
+# FS9 XML part 0x102 "#200#(L:ladder_switch, bool) 100 *": frame 0 = stowed, 100 = down -> il-18/doors/ladder (0/1)
+ANIM_DRIVE = dict(GEAR_DRIVE)
+ANIM_DRIVE[0x102] = ("il-18/doors/ladder", 0.0, 100.0, 0.0, 1.0)
 # VC textures that only duplicate exterior parts seen through the windows
 VC_EXTERIOR_DUP = {"VC_DVIGATELI.BMP", "IL-38_KRILO_T.BMP", "IL-22 KRILO.BMP", "PROP_18S.BMP",
                    "FYZZ_1.BMP", "FYZ22_1.BMP", "FYZ22_3.BMP", "IL-188_T.BMP"}
@@ -198,7 +207,7 @@ def main():
     mats_all = {}
     for k, lst in m.matlists.items(): mats_all[k] = lst
 
-    objs = {}; manifest = dict(objects={}, skipped=[], props=[], gear=[], textures={}, gauges=[], todo_anim=[], clickables=[], clickables_unmapped=[])
+    objs = {}; manifest = dict(objects={}, skipped=[], props=[], gear=[], gear_anim=[], textures={}, gauges=[], todo_anim=[], clickables=[], clickables_unmapped=[])
     tex_needed = {}   # png name -> (source bmp, keep_alpha)
 
     def tex_of(dr):
@@ -303,6 +312,15 @@ def main():
             else:
                 manifest["clickables_unmapped"].append(dict(rec, event=hex(ev), script=script[:80]))
         if gear_c: manifest["gear"].append(dict(rec, var=hex(gear_c[-1][1])))
+        if any(a[2] in GEAR_DREF or a[2] == 0x102 for a in anims):
+            # landing gear: keep the FS9 hierarchy (local vertices + translate/rotate chain on deploy_ratio)
+            ghdr = ["ANIM_begin"]
+            for c in gear_c:     # FS draws these only while the gear is not fully up
+                ghdr.append("ANIM_hide 0 0.004 sim/flightmodel2/gear/deploy_ratio[%d]" % GEAR_DREF[c[1]])
+            ghdr += fs_anim.chain_lines(m, dr, ANIM_DRIVE)
+            manifest["gear_anim"].append(dict(rec, obj=o.name, keys=[hex(a[2]) for a in anims]))
+            o.add_group(fs_anim.local_tris(m, dr, uvmap), header=ghdr + hdr, footer=ftr + ["ANIM_end"])
+            continue
         if anims: manifest["todo_anim"].append(dict(rec, obj=o.name, anim_keys=[a[2] for a in anims]))
         o.add_group(tri_vertices(m, dr, uvmap), header=hdr, footer=ftr)
 

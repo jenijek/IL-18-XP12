@@ -18,6 +18,20 @@ def mat_mul(a, b):  # 4x4 row-major, row-vector convention: v' = v*a*b
 I4 = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
 def tr(x, y, z): return [[1,0,0,0],[0,1,0,0],[0,0,1,0],[x,y,z,1]]
 
+# Optional animation evaluation: {dict key: frame}. None = static export (translation offsets only, as before).
+ANIM_FRAMES = None
+QUAT_TRANSPOSE = True          # verified on the Il-18 main gear: retracted pose lies inside the nacelle
+
+def quat_rows(x, y, z, w):
+    """Rotation of a unit quaternion as a 4x4 for the row-vector convention used here."""
+    n = math.sqrt(x*x + y*y + z*z + w*w) or 1.0; x, y, z, w = x/n, y/n, z/n, w/n
+    R = [[1-2*(y*y+z*z), 2*(x*y+z*w),   2*(x*z-y*w),   0],
+         [2*(x*y-z*w),   1-2*(x*x+z*z), 2*(y*z+x*w),   0],
+         [2*(x*z+y*w),   2*(y*z-x*w),   1-2*(x*x+y*y), 0],
+         [0, 0, 0, 1]]
+    if QUAT_TRANSPOSE: R = [[R[j][i] for j in range(4)] for i in range(4)]
+    return R
+
 FIXED = {0x00:2,0x02:2,0x0D:4,0x22:2,0x23:4,0x39:8,0x3A:12,0x34:10,0x40:4,0x41:6,
          0x88:6,0x8A:6,0x96:6,0xBC:6,0x89:6,0xAD:30,0xAC:4,0xC0:4,0x46:22,0xBD:2,
          0xB2:44,0x9E:20,0xC2:26,0xC1:16,0x26:6,0xAE:2,0xB8:6,0x24:10,0xAF:50,
@@ -107,7 +121,11 @@ class M:
                     t = struct.unpack_from("<3f", d, o+18)
                     key = struct.unpack_from("<i", d, o+6)[0]
                     nst = dict(st); nst["anim"] = st["anim"] + (("anim", o, key),)
-                    e = exec_(o+n, mat_mul(tr(*t), M4), nst, depth+1)
+                    L = tr(*t)
+                    if ANIM_FRAMES is not None and key in ANIM_FRAMES:
+                        tab = s.anim_table(o)
+                        if tab: L = mat_mul(s.anim_eval(tab, ANIM_FRAMES[key]), L)
+                    e = exec_(o+n, mat_mul(L, M4), nst, depth+1)
                     if e is None: return None
                     o = e; continue
                 elif op == 0xAE:
@@ -141,6 +159,26 @@ class M:
                 o += n
             return None
         exec_(s.b0, I4, st)
+
+    def anim_table(s, o):
+        """Keyframe table of a BGL_ANIMATE_INDIRECT: found through the LOCAL_BASE_32 (0x89) just before it.
+        Layout: dw type, real4 prev, real4[16] cached matrix, dw count, then count x (frame, 4 values)."""
+        if s.u16(o - 6) != 0x89: return None
+        t = o - 6 + s.s32(o - 4)
+        typ = s.u16(t); cnt = s.u16(t + 70)
+        if typ not in (1, 3) or not 0 < cnt < 4000: return None
+        sz = 20 if typ == 3 else 16
+        return typ, [struct.unpack_from("<%df" % (sz // 4), s.d, t + 72 + i * sz) for i in range(cnt)]
+    def anim_eval(s, tab, f):
+        typ, ks = tab
+        if f <= ks[0][0]: a = b = ks[0]; u = 0.0
+        elif f >= ks[-1][0]: a = b = ks[-1]; u = 0.0
+        else:
+            j = next(i for i in range(1, len(ks)) if ks[i][0] >= f); a, b = ks[j-1], ks[j]
+            u = (f - a[0]) / ((b[0] - a[0]) or 1.0)
+        v = [a[i] + (b[i] - a[i]) * u for i in range(1, len(a))]
+        if typ == 1: return tr(*v)
+        return quat_rows(*v)
 
     def vertex(s, vl, i):
         return struct.unpack_from("<8f", s.d, vl + 8 + 32*i)
