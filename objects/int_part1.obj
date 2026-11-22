@@ -39872,6 +39872,8 @@ IDX 30447
 IDX 30451
 
 ATTR_light_level 0 1 sim/cockpit2/switches/panel_brightness_ratio[0]
+ANIM_begin
+ANIM_hide 1 1 sim/graphics/view/view_is_external
 TRIS 0 53322
 ANIM_begin
 ANIM_show 1 1 sim/flightmodel2/engines/prop_is_disc[3]
@@ -40042,3 +40044,4 @@ ANIM_trans 9.0850 -0.5146 4.9395 9.0850 -0.5146 4.9395 0 0 no_ref
 TRIS 72000 474
 ANIM_end
 TRIS 72474 21525
+ANIM_end

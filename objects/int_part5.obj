@@ -2512,4 +2512,7 @@ IDX10 1953 1954 1955 1956 1957 1958 1957 1956 1959 1954
 IDX 1953
 
 ATTR_light_level 0 1 sim/cockpit2/switches/panel_brightness_ratio[0]
+ANIM_begin
+ANIM_hide 1 1 sim/graphics/view/view_is_external
 TRIS 0 5391
+ANIM_end

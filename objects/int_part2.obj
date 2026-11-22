@@ -14456,4 +14456,7 @@ IDX 10307
 IDX 10303
 IDX 10305
 
+ANIM_begin
+ANIM_hide 1 1 sim/graphics/view/view_is_external
 TRIS 0 32793
+ANIM_end

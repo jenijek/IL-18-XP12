@@ -77,6 +77,10 @@ class Out:
         if s.name.startswith("ext"):
             # exterior model carries FS's simple cockpit + crew: never draw it from the 3D cockpit
             cmds = ["ANIM_begin", "ANIM_hide 0 0 sim/graphics/view/view_is_external"] + cmds + ["ANIM_end"]
+        if s.name.startswith("int"):
+            # interior (VC + the VC's own copies of wings/engines/props) is the inside-view model; outside, FS's
+            # exterior model with its simple cockpit takes over -> never draw both (duplicates, z-fighting, fps)
+            cmds = ["ANIM_begin", "ANIM_hide 1 1 sim/graphics/view/view_is_external"] + cmds + ["ANIM_end"]
         if s.lit and s.name.startswith("int_"):
             # night-lit cockpit maps follow the panel lighting rheostat (SASL will drive it later)
             cmds = ["ATTR_light_level 0 1 sim/cockpit2/switches/panel_brightness_ratio[0]"] + cmds

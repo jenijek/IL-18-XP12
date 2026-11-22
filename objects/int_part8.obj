@@ -63,4 +63,7 @@ IDX 34
 IDX 33
 
 ATTR_light_level 0 1 sim/cockpit2/switches/panel_brightness_ratio[0]
+ANIM_begin
+ANIM_hide 1 1 sim/graphics/view/view_is_external
 TRIS 0 78
+ANIM_end
