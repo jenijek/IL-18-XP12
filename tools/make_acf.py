@@ -350,12 +350,15 @@ def main():
     for i in (1, 2, 3): collapse_body(a, i)
 
     # ---- landing gear (FS9 contact points; wheel bottom y -2.789 m)
+    TPL_GEAR = {i: {k: a["_gear/%d/%s" % (i, k)] for k in ("_strut_max_wgt_frc", "_strut_preload_frc", "_damp")}
+                for i in range(3)}
     # FS9 contact points (they sit under the model's wheels). RLE 1.1.1: track 9.0 m (FS9 8.998, OK),
     # parking base 12.75 m vs FS9 13.37 m -- re-check against the wheels when the gear animation is ported (stage C).
     # Tyre bottoms from the animated gear at deploy_ratio = 1 (stage C): nose -2.732 m, main bogies -2.886 m
-    # (FS9 had one plane at -2.789 for all three). Contacts within 1-2 cm of the tyre bottoms.
-    G3 = [(0.0, -12.895, 0.350, -0.60, 0, -2.745), (-4.499, 0.472, 0.450, -0.50, 1, -2.870),
-          (4.499, 0.472, 0.450, -0.50, 2, -2.870)]
+    # (FS9 had one plane at -2.789 for all three). Contacts at the tyre bottoms: the OBJ lifts the gear by
+    # tire_vertical_deflection_mtr, so the tyres stay on the ground under any strut compression.
+    G3 = [(0.0, -12.895, 0.350, -0.60, 0, -2.732), (-4.499, 0.472, 0.450, -0.50, 1, -2.886),
+          (4.499, 0.472, 0.450, -0.50, 2, -2.886)]
     for x, z, rad, top, i, bottom in G3:
         p = "_gear/%d/" % i
         a[p + "_gear_x"] = x * FT; a[p + "_gear_z"] = z * FT; a[p + "_gear_y"] = top * FT
@@ -363,6 +366,27 @@ def main():
         a[p + "_leg_len"] = (top - (bottom + rad)) * FT
     a["_gear/0/_steerdeg_lospeed"] = 60.0; a["_gear/0/_steerdeg_hispeed"] = 10.0
     for i in range(3): a["_gear/%d/_cyc_time" % i] = 16.0     # RLE 6.1: retraction 16-20 s, extension 12-14 s
+    # Struts: the An-24 template carries 22.5 t. Static loads of the Il-18D at 64 t: mains 44-45 % each
+    # (aft CG 26 % MAC) = 28.9 t = 63 800 lb, nose up to 12.4 % (forward CG 16 %) = 7.9 t = 17 500 lb.
+    # Template shape kept: max-weight force = static load at MTOW, preload and damping scaled with it.
+    # (With the template values the Il-18 sat on bottomed struts: gear "under the asphalt", props in the ground.)
+    for i, load in ((0, 17500.0), (1, 63800.0), (2, 63800.0)):
+        p = "_gear/%d/" % i
+        k = load / float(TPL_GEAR[i]["_strut_max_wgt_frc"])
+        a[p + "_strut_max_wgt_frc"] = load
+        a[p + "_strut_preload_frc"] = float(TPL_GEAR[i]["_strut_preload_frc"]) * k
+        a[p + "_damp"] = float(TPL_GEAR[i]["_damp"]) * k
+
+    # ---- payload stations (Plane Maker 12 "Payloads"): RLE table 3, Il-18D summer layout 100 seats (20/65/15),
+    #      seat zones measured on the FS9 cabin model; see docs/WEIGHT_BALANCE.md. role 0 = PAX, 1 = cargo.
+    #      (The An-24 template's stations sat 7-19 m aft of our reference point.)
+    ST = [("Crew cockpit (5)", -13.0, 400, 0), ("Cabin crew (4)", -5.0, 320, 0),
+          ("Front cabin 20 seats", -9.8, 1600, 0), ("Main cabin fwd 22 seats", -1.2, 1760, 0),
+          ("Main cabin mid 22 seats", 2.4, 1760, 0), ("Main cabin aft 21 seats", 6.0, 1680, 0),
+          ("Rear cabin 15 seats", 9.7, 1200, 0), ("Fwd baggage hold", -7.5, 2000, 1), ("Aft baggage hold", 6.5, 2000, 1)]
+    for i, (nm, z, kg, role) in enumerate(ST):
+        a["acf/_fixed_name/%d" % i] = nm; a["acf/_fixed_max/%d" % i] = kg * LB; a["acf/_fixed_role/%d" % i] = role
+        a["acf/_fixed_ref/%d,0" % i] = 0.0; a["acf/_fixed_ref/%d,1" % i] = 0.0; a["acf/_fixed_ref/%d,2" % i] = z * FT
 
     # ---- fuel tanks (FS9 groups), positions m -> ft
     # spanwise/vertical positions from FS9, chordwise position from the wing (tank_z)

@@ -9230,7 +9230,7 @@ P _engn/count 16
 P _gear/0/_axiE 0.000000000
 P _gear/0/_axiR 0.000000000
 P _gear/0/_cyc_time 16.000000000
-P _gear/0/_damp 1958.000000000
+P _gear/0/_damp 2258.230149933
 P _gear/0/_eagle_claw_deg 0.000000000
 P _gear/0/_gear_brakes 0
 P _gear/0/_gear_can_retract 1
@@ -9242,16 +9242,16 @@ P _gear/0/_gear_y -1.968504000
 P _gear/0/_gear_z -42.306431800
 P _gear/0/_latE 0.000000000
 P _gear/0/_latR 0.000000000
-P _gear/0/_leg_len 5.889107800
+P _gear/0/_leg_len 5.846456880
 P _gear/0/_lonE 1.000000000
 P _gear/0/_lonR 86.000000000
 P _gear/0/_steerdeg_hispeed 10.000000000
 P _gear/0/_steerdeg_lospeed 60.000000000
 P _gear/0/_strut_comp 0.000000000
 P _gear/0/_strut_max_wgt_def 0.600000024
-P _gear/0/_strut_max_wgt_frc 1.5173387E4
+P _gear/0/_strut_max_wgt_frc 17500.000000000
 P _gear/0/_strut_preload_def 0.540000021
-P _gear/0/_strut_preload_frc 2266.158203125
+P _gear/0/_strut_preload_frc 2613.639825748
 P _gear/0/_strut_s1 0.000000000
 P _gear/0/_strut_s2 0.015625000
 P _gear/0/_strut_t1 0.128906250
@@ -9262,7 +9262,7 @@ P _gear/0/_tire_swidth 0.490000010
 P _gear/1/_axiE 0.000000000
 P _gear/1/_axiR 0.000000000
 P _gear/1/_cyc_time 16.000000000
-P _gear/1/_damp 2141.000000000
+P _gear/1/_damp 6151.530685024
 P _gear/1/_eagle_claw_deg 0.000000000
 P _gear/1/_gear_brakes 1
 P _gear/1/_gear_can_retract 1
@@ -9274,16 +9274,16 @@ P _gear/1/_gear_y -1.640420000
 P _gear/1/_gear_z 1.548556480
 P _gear/1/_latE 0.000000000
 P _gear/1/_latR 0.000000000
-P _gear/1/_leg_len 6.299212800
+P _gear/1/_leg_len 6.351706240
 P _gear/1/_lonE 4.000000000
 P _gear/1/_lonR 89.000000000
 P _gear/1/_steerdeg_hispeed 0.000000000
 P _gear/1/_steerdeg_lospeed 0.000000000
 P _gear/1/_strut_comp 0.000000000
 P _gear/1/_strut_max_wgt_def 1.000000000
-P _gear/1/_strut_max_wgt_frc 22205.1725
+P _gear/1/_strut_max_wgt_frc 63800.000000000
 P _gear/1/_strut_preload_def 0.759999990
-P _gear/1/_strut_preload_frc 18701.9956
+P _gear/1/_strut_preload_frc 53734.656611202
 P _gear/1/_strut_s1 0.000000000
 P _gear/1/_strut_s2 0.015625000
 P _gear/1/_strut_t1 0.128906250
@@ -9294,7 +9294,7 @@ P _gear/1/_tire_swidth 0.490000010
 P _gear/2/_axiE 0.000000000
 P _gear/2/_axiR 0.000000000
 P _gear/2/_cyc_time 16.000000000
-P _gear/2/_damp 2141.000000000
+P _gear/2/_damp 6151.530685024
 P _gear/2/_eagle_claw_deg 0.000000000
 P _gear/2/_gear_brakes 1
 P _gear/2/_gear_can_retract 1
@@ -9306,16 +9306,16 @@ P _gear/2/_gear_y -1.640420000
 P _gear/2/_gear_z 1.548556480
 P _gear/2/_latE 0.000000000
 P _gear/2/_latR 0.000000000
-P _gear/2/_leg_len 6.299212800
+P _gear/2/_leg_len 6.351706240
 P _gear/2/_lonE 4.000000000
 P _gear/2/_lonR 89.000000000
 P _gear/2/_steerdeg_hispeed 0.000000000
 P _gear/2/_steerdeg_lospeed 0.000000000
 P _gear/2/_strut_comp 0.000000000
 P _gear/2/_strut_max_wgt_def 1.000000000
-P _gear/2/_strut_max_wgt_frc 22205.1725
+P _gear/2/_strut_max_wgt_frc 63800.000000000
 P _gear/2/_strut_preload_def 0.759999990
-P _gear/2/_strut_preload_frc 18701.9956
+P _gear/2/_strut_preload_frc 53734.656611202
 P _gear/2/_strut_s1 0.000000000
 P _gear/2/_strut_s2 0.015625000
 P _gear/2/_strut_t1 0.128906250
@@ -48244,62 +48244,62 @@ P acf/_ff_rat_idle_JET 0.100000001
 P acf/_ff_rat_idle_PRP 0.250000000
 P acf/_ff_rat_idle_turbo 0.250000000
 P acf/_file_writer_version 124311
-P acf/_fixed_max/0 1322.773573080
-P acf/_fixed_max/1 1322.773573080
-P acf/_fixed_max/2 1322.773573080
-P acf/_fixed_max/3 1322.773573080
-P acf/_fixed_max/4 1322.773573080
-P acf/_fixed_max/5 1322.773573080
-P acf/_fixed_max/6 3306.933932700
-P acf/_fixed_max/7 1322.773573080
-P acf/_fixed_max/8 1256.634894426
+P acf/_fixed_max/0 881.848000000
+P acf/_fixed_max/1 705.478400000
+P acf/_fixed_max/2 3527.392000000
+P acf/_fixed_max/3 3880.131200000
+P acf/_fixed_max/4 3880.131200000
+P acf/_fixed_max/5 3703.761600000
+P acf/_fixed_max/6 2645.544000000
+P acf/_fixed_max/7 4409.240000000
+P acf/_fixed_max/8 4409.240000000
 P acf/_fixed_max/count 9
-P acf/_fixed_name/0 pax rows 1-2
-P acf/_fixed_name/1 pax rows 3-4
-P acf/_fixed_name/2 pax rows 5-6
-P acf/_fixed_name/3 pax rows 7-8
-P acf/_fixed_name/4 pax rows 9-10
-P acf/_fixed_name/5 pax rows 11-12
-P acf/_fixed_name/6 cargo I
-P acf/_fixed_name/7 cargo II
-P acf/_fixed_name/8 cargo III
+P acf/_fixed_name/0 Crew cockpit (5)
+P acf/_fixed_name/1 Cabin crew (4)
+P acf/_fixed_name/2 Front cabin 20 seats
+P acf/_fixed_name/3 Main cabin fwd 22 seats
+P acf/_fixed_name/4 Main cabin mid 22 seats
+P acf/_fixed_name/5 Main cabin aft 21 seats
+P acf/_fixed_name/6 Rear cabin 15 seats
+P acf/_fixed_name/7 Fwd baggage hold
+P acf/_fixed_name/8 Aft baggage hold
 P acf/_fixed_name/count 9
 P acf/_fixed_ref/0,0 0.000000000
 P acf/_fixed_ref/0,1 0.000000000
-P acf/_fixed_ref/0,2 23.900000000
+P acf/_fixed_ref/0,2 -42.650920000
 P acf/_fixed_ref/1,0 0.000000000
 P acf/_fixed_ref/1,1 0.000000000
-P acf/_fixed_ref/1,2 28.750000000
+P acf/_fixed_ref/1,2 -16.404200000
 P acf/_fixed_ref/2,0 0.000000000
 P acf/_fixed_ref/2,1 0.000000000
-P acf/_fixed_ref/2,2 33.670000000
+P acf/_fixed_ref/2,2 -32.152232000
 P acf/_fixed_ref/3,0 0.000000000
 P acf/_fixed_ref/3,1 0.000000000
-P acf/_fixed_ref/3,2 38.590000000
+P acf/_fixed_ref/3,2 -3.937008000
 P acf/_fixed_ref/4,0 0.000000000
 P acf/_fixed_ref/4,1 0.000000000
-P acf/_fixed_ref/4,2 43.590000000
+P acf/_fixed_ref/4,2 7.874016000
 P acf/_fixed_ref/5,0 0.000000000
 P acf/_fixed_ref/5,1 0.000000000
-P acf/_fixed_ref/5,2 48.500000000
+P acf/_fixed_ref/5,2 19.685040000
 P acf/_fixed_ref/6,0 0.000000000
 P acf/_fixed_ref/6,1 0.000000000
-P acf/_fixed_ref/6,2 17.970000000
+P acf/_fixed_ref/6,2 31.824148000
 P acf/_fixed_ref/7,0 0.000000000
 P acf/_fixed_ref/7,1 0.000000000
-P acf/_fixed_ref/7,2 58.440000000
+P acf/_fixed_ref/7,2 -24.606300000
 P acf/_fixed_ref/8,0 0.000000000
 P acf/_fixed_ref/8,1 0.000000000
-P acf/_fixed_ref/8,2 62.910000000
+P acf/_fixed_ref/8,2 21.325460000
 P acf/_fixed_ref/i_count 9
 P acf/_fixed_ref/j_count 3
-P acf/_fixed_role/0 1
-P acf/_fixed_role/1 1
-P acf/_fixed_role/2 1
-P acf/_fixed_role/3 1
-P acf/_fixed_role/4 1
-P acf/_fixed_role/5 1
-P acf/_fixed_role/6 1
+P acf/_fixed_role/0 0
+P acf/_fixed_role/1 0
+P acf/_fixed_role/2 0
+P acf/_fixed_role/3 0
+P acf/_fixed_role/4 0
+P acf/_fixed_role/5 0
+P acf/_fixed_role/6 0
 P acf/_fixed_role/7 1
 P acf/_fixed_role/8 1
 P acf/_fixed_role/count 9

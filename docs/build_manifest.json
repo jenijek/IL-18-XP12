@@ -73,8 +73,8 @@
    "lit": "vk22st_rt_l.png"
   },
   "objects/int_none.obj": {
-   "tris": 1123,
-   "verts": 1299,
+   "tris": 927,
+   "verts": 1169,
    "texture": "fs_colors.png",
    "lit": null
   },
@@ -373,6 +373,18 @@
    "tex": "PROP_18S.BMP",
    "tris": 62,
    "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x4ad78a",
+   "tex": "NONE",
+   "tris": 98,
+   "why": "fs rain-on-glass pane"
+  },
+  {
+   "group": "0x4ada7c",
+   "tex": "NONE",
+   "tris": 98,
+   "why": "fs rain-on-glass pane"
   },
   {
    "group": "0x4821ca",

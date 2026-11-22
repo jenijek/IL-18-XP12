@@ -7,8 +7,8 @@
    "1,1": "texture_kil_22_t.png"
   },
   "ext_atlas2": {
-   "0,0": "fs_colors.png",
-   "1,0": "il_22_krilo.png",
+   "0,0": "il_22_krilo.png",
+   "1,0": "fs_colors.png",
    "0,1": "texture.png",
    "1,1": "vk_22rd.png"
   },
@@ -39,11 +39,11 @@
    "0,0": "vc_dvigateli.png",
    "1,0": "vk_2218_t.png",
    "0,1": "texture_vc_22_saion_t.png",
-   "1,1": "fs_colors.png"
+   "1,1": "vk_verh.png"
   },
   "int_atlas2": {
-   "0,0": "vk_verh.png",
-   "1,0": "il_22_krilo.png",
+   "0,0": "il_22_krilo.png",
+   "1,0": "fs_colors.png",
    "0,1": "sturval.png",
    "1,1": "vk_22rd.png"
   },
@@ -91,10 +91,10 @@
   "ext_part2.obj": 15372,
   "intglass_part1.obj": 130,
   "int_part4.obj": 4033,
-  "int_part1.obj": 31333,
+  "int_part2.obj": 5952,
   "int_part5.obj": 1797,
   "int_part8.obj": 26,
-  "int_part2.obj": 10931,
+  "int_part1.obj": 36116,
   "int_part6.obj": 858,
   "int_part7.obj": 362,
   "int_part3.obj": 1946

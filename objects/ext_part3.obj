@@ -8565,8 +8565,9 @@ IDX10 6630 6616 6598 6618 6620 6630 6620 6618 6578 6631
 IDX 6579
 
 ANIM_begin
-ANIM_hide 0 0 sim/graphics/view/view_is_external
+ANIM_hide 1026 1026 sim/graphics/view/view_type
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[0]
 ANIM_trans 0.42299 -0.78864 -14.40773 0.42299 -0.78864 -14.40773 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[0]
 ANIM_rotate_key 0.0000 98.4535
@@ -8667,6 +8668,7 @@ TRIS 420 228
 ANIM_end
 TRIS 648 885
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[0]
 ANIM_trans 0.15078 -1.00200 -12.73697 0.15078 -1.00200 -12.73697 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[0]
 ANIM_rotate_key 0.0000 3.8860
@@ -8720,6 +8722,7 @@ ANIM_rotate_end
 TRIS 1533 84
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[0]
 ANIM_trans -0.17285 -1.00154 -12.73698 -0.17285 -1.00154 -12.73698 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[0]
 ANIM_rotate_key 0.0000 3.8860
@@ -8773,6 +8776,7 @@ ANIM_rotate_end
 TRIS 1617 84
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[0]
 ANIM_trans -0.42300 -0.78900 -14.40800 -0.42300 -0.78900 -14.40800 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[0]
 ANIM_rotate_key 0.0000 98.4530
@@ -8905,6 +8909,7 @@ TRIS 8973 219
 ANIM_end
 TRIS 9192 2367
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[2]
 ANIM_trans 4.72679 -1.01700 0.20308 4.72679 -1.01700 0.20308 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[2]
 ANIM_rotate_key 0.0000 79.3866
@@ -8937,6 +8942,7 @@ ANIM_rotate_end
 TRIS 11559 270
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[2]
 ANIM_trans 4.94681 -0.99000 -0.40171 4.94681 -0.99000 -0.40171 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[2]
 ANIM_rotate_key 0.0000 84.0000
@@ -8991,6 +8997,7 @@ ANIM_rotate_end
 TRIS 11829 396
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[2]
 ANIM_trans 4.22470 -1.01664 0.20342 4.22470 -1.01664 0.20342 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[2]
 ANIM_rotate_key 0.0000 79.3871
@@ -9023,6 +9030,7 @@ ANIM_rotate_end
 TRIS 12225 276
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans 4.99866 -0.98990 -2.11297 4.99866 -0.98990 -2.11297 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
 ANIM_rotate_key 0.0000 90.0000
@@ -9078,6 +9086,7 @@ ANIM_rotate_end
 TRIS 12501 426
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans -4.01221 -0.98990 -2.11276 -4.01221 -0.98990 -2.11276 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
 ANIM_rotate_key 0.0000 90.0000
@@ -9133,6 +9142,7 @@ ANIM_rotate_end
 TRIS 12927 426
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans -5.04905 -0.98990 -2.11276 -5.04905 -0.98990 -2.11276 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
 ANIM_rotate_key 0.0000 90.0000
@@ -9185,6 +9195,7 @@ ANIM_rotate_end
 TRIS 13353 432
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[2]
 ANIM_trans 4.00591 -0.99000 -0.40167 4.00591 -0.99000 -0.40167 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[2]
 ANIM_rotate_key 0.0000 84.0000
@@ -9239,6 +9250,7 @@ ANIM_rotate_end
 TRIS 13785 396
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans -5.00021 -0.99000 -0.40146 -5.00021 -0.99000 -0.40146 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
 ANIM_rotate_key 0.0000 84.0000
@@ -9293,6 +9305,7 @@ ANIM_rotate_end
 TRIS 14181 396
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans -4.78143 -1.01664 0.20363 -4.78143 -1.01664 0.20363 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
 ANIM_rotate_key 0.0000 79.3871
@@ -9384,6 +9397,7 @@ ANIM_rotate_end
 TRIS 15255 168
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans 3.96181 -0.98990 -2.11297 3.96181 -0.98990 -2.11297 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
 ANIM_rotate_key 0.0000 90.0000
@@ -9494,6 +9508,7 @@ ANIM_rotate_end
 TRIS 15855 168
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans -4.05931 -0.99000 -0.40150 -4.05931 -0.99000 -0.40150 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
 ANIM_rotate_key 0.0000 84.0000
@@ -9548,6 +9563,7 @@ ANIM_rotate_end
 TRIS 16023 396
 ANIM_end
 ANIM_begin
+ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans -4.27934 -1.01700 0.20329 -4.27934 -1.01700 0.20329 0 0 no_ref
 ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
 ANIM_rotate_key 0.0000 79.3866

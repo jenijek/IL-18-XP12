@@ -75,8 +75,9 @@ class Out:
             allidx += idx
         cmds = [c.replace(" #plain", "") for c in cmds]
         if s.name.startswith("ext"):
-            # exterior model carries FS's simple cockpit + crew: never draw it from the 3D cockpit
-            cmds = ["ANIM_begin", "ANIM_hide 0 0 sim/graphics/view/view_is_external"] + cmds + ["ANIM_end"]
+            # exterior model carries FS's simple cockpit + crew: never draw it from the 3D cockpit (view_type 1026).
+            # Keyed on the view type, not view_is_external, so that Plane Maker (not a 3D-cockpit view) shows it.
+            cmds = ["ANIM_begin", "ANIM_hide 1026 1026 sim/graphics/view/view_type"] + cmds + ["ANIM_end"]
         if s.name.startswith("int"):
             # interior (VC + the VC's own copies of wings/engines/props) is the inside-view model; outside, FS's
             # exterior model with its simple cockpit takes over -> never draw both (duplicates, z-fighting, fps)

@@ -26,6 +26,7 @@ fsb = importlib.util.module_from_spec(fsbmp); fsbmp.loader.exec_module(fsb)
 UNIT = mdl8.UNIT
 PROP_VARS = {0xEE, 0xF2, 0xF6, 0xFA}
 GEAR_VARS = {0xB4, 0xBC, 0x156}
+RAIN_VAR = 0x174
 # FS9 gear parts (DICT GUIDs c_gear / l_gear / r_gear): frame 0 = up, 100 = down (100-200 = compression, unused)
 GEAR_DREF = {0xB4: 0, 0xBC: 1, 0x156: 2}
 GEAR_DRIVE = {k: ("sim/flightmodel2/gear/deploy_ratio[%d]" % i, 0.0, 100.0, 0.0, 1.0) for k, i in GEAR_DREF.items()}
@@ -325,6 +326,10 @@ def main():
             uvm = lambda u, v, col=col, row=row: ((col + u) / 2.0, (row + v) / 2.0)
             o.add_group(tri_vertices(m, dr, uvm), header=["ATTR_cockpit"], footer=["ATTR_no_cockpit"])
             continue
+        if any(c[0] == "iffloat" and c[1] == RAIN_VAR for c in conds):
+            # FS9 rain-on-glass panes (shown by airspeed, DICT 0x174 RELATIVE WIND VELOCITY BODY Z): opaque untextured
+            # quads over every window; X-Plane 12 draws its own rain on BLEND_GLASS + RAIN_scale -> drop them
+            manifest["skipped"].append(dict(rec, why="fs rain-on-glass pane")); continue
         if model == 1 and tex == "PROP_18S.BMP":
             manifest["skipped"].append(dict(rec, why="fs prop blur disc (VC)")); continue
         alpha = translucent(dr)
@@ -357,6 +362,11 @@ def main():
         if any(a[2] in ANIM_DRIVE for a in anims) or any(v in VICALL_DRIVE for v in vvars):
             # landing gear: keep the FS9 hierarchy (local vertices + translate/rotate chain on deploy_ratio)
             ghdr = ["ANIM_begin"]
+            gk = [GEAR_DREF[x[2]] for x in anims if x[2] in GEAR_DREF]
+            if gk:
+                # strut + tyre compression: X-Plane lowers the airframe by the deflection, the FS gear has no
+                # compression of its own -> lift the whole gear by the same amount so the tyres stay on the ground
+                ghdr.append("ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[%d]" % gk[0])
             for c in gear_c:     # FS draws these only while the gear is not fully up (c[1]: c_gear/l_gear/r_gear)
                 if c[1] not in GEAR_DREF: continue
                 ghdr.append("ANIM_hide 0 0.004 sim/flightmodel2/gear/deploy_ratio[%d]" % GEAR_DREF[c[1]])
