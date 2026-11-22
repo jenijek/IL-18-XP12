@@ -126,7 +126,8 @@ def collapse_wing(a, i, at_xyz_m):
 RLE = dict(span_m=37.4, wing_area_m2=140.0, taper=3.0, dihedral_deg=3.0, aileron_area_m2=9.11, flap_area_m2=27.15,
            ht_area_m2=27.8, ht_span_m=11.8, elev_area_m2=9.56, stab_incidence_deg=-1.0, vt_area_m2=17.93,
            rudder_area_m2=6.65, gear_track_m=9.0, gear_base_m=12.75, mtow_kg=64000.0,
-           cg_fwd_pct=16.0, cg_aft_pct=26.0, gear_ratio=11.452, empty_cg_pct=20.0)
+           cg_fwd_pct=16.0, cg_aft_pct=26.0, gear_ratio=11.452, empty_cg_pct=11.0,
+           m_empty_equipped_kg=33760.0 + 907.5)
 
 # ------------------------------------------------------------------ main
 def main():
@@ -146,8 +147,8 @@ def main():
     a["acf/_author"] = ("FS9 model, VC and textures: N. bazis, K. Konovalov, V. NAYINK, A. Kravchenko; FDE aav912; "
                         "XP12 port IL-18-XP12 (acf derived from An-24RV-CE, GPLv3)")
 
-    # ---- masses (RLE 1.4; empty weight from FS9 Aircraft.cfg 78202 lb = 35.5 t, typical Il-18D)
-    a["acf/_m_empty"] = 78202.0
+    # ---- masses (RLE 1.4, table 1-2): Il-18D empty 33 760 kg + standard service equipment 907.5 kg
+    a["acf/_m_empty"] = RLE["m_empty_equipped_kg"] * LB
     a["acf/_m_max"] = RLE["mtow_kg"] * LB
     # fuel per RLE 6.6.1.3 / table 17 (0.785 kg/l): tank 12 4950 kg, group I 6440 kg/side (FS9 split of
     # tanks 1-8 kept in proportion), group II 2860 kg/side -> 23550 kg
@@ -228,9 +229,9 @@ def main():
     le_mac = LE(y_mac)
     zpct = lambda pc: le_mac + pc / 100 * mac
     a["acf/_cgZ_fwd"] = zpct(RLE["cg_fwd_pct"]) * FT; a["acf/_cgZ_aft"] = zpct(RLE["cg_aft_pct"]) * FT
-    # Empty-weight CG: FS9's -0.544 m lies at 32 % MAC of the real wing (FS9 places its wing by an abstract
-    # apex, not by the model) -- X-Plane flies the geometry, so the CG is set to RLE_EMPTY_CG_PCT of the MAC.
-    # No empty CG in the RLE; 20 % MAC puts zero-fuel and full-fuel CG inside the RLE 16-26 % band.
+    # Empty-weight CG: not in the RLE (it refers to the RCZ loading manual). Derived from the RLE Il-18D layout
+    # (table 3, 100 seats) with the payload stations in docs/WEIGHT_BALANCE.md: ferry (crew + full fuel) at the
+    # 16 % forward limit -> empty CG 11 % MAC; standard 100-pax take-off at 64 t then ~23 %, zero-fuel ~21 %.
     a["acf/_cgZ"] = zpct(RLE["empty_cg_pct"]) * FT; a["acf/_cgY"] = 0.049 * FT
     tank_z = lambda x: LE(x) + 0.30 * C(x)            # fuel between the spars (~12-50 % chord): centroid ~30 %
 
@@ -371,7 +372,7 @@ def main():
              ("L group II", fuel_kg["g2"], (-3.167, 0.597, tank_z(3.167))),
              ("R group II", fuel_kg["g2"], (3.167, 0.597, tank_z(3.167)))]
     fuel_z = sum(kg * xyz[2] for _, kg, xyz in tanks) / total_kg
-    m_e = 78202.0 / LB
+    m_e = RLE["m_empty_equipped_kg"]
     cg_full = (m_e * zpct(RLE["empty_cg_pct"]) + total_kg * fuel_z) / (m_e + total_kg)
     for i, (nm, kg, (x, y, z)) in enumerate(tanks):
         a["acf/_tank_name/%d" % i] = nm

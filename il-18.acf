@@ -47046,7 +47046,7 @@ P acf/_cdi_auto_crs_gps1 0
 P acf/_cgX_lft -0.010000000
 P acf/_cgX_rgt 0.010000000
 P acf/_cgY 0.160761160
-P acf/_cgZ -3.358412065
+P acf/_cgZ -4.555830942
 P acf/_cgZ_aft -2.560132813
 P acf/_cgZ_fwd -3.890598232
 P acf/_cg_in_mac 1
@@ -48705,7 +48705,7 @@ P acf/_lock_n2 0.000000000
 P acf/_lock_with_elev_EQ 0
 P acf/_m_displaced 0.000000000
 P acf/_m_displaced_Y 0.000000000
-P acf/_m_empty 78202.000000000
+P acf/_m_empty 76428.663850000
 P acf/_m_fuel_max_tot 51918.801000000
 P acf/_m_fuel_xfer_start 61.200000763
 P acf/_m_fuel_xfer_stop 1.000000000
