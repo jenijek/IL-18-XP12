@@ -1,0 +1,46 @@
+I
+800
+OBJ
+
+POINT_COUNTS 0 0 0 0
+
+LIGHT_PARAM airplane_nav_left_size -18.8370 0.5490 -0.9450 0.60 -0.50
+LIGHT_PARAM airplane_nav_sp -18.8370 0.5490 -0.9450 0.90 0.10 0.00 0.00 20.00 -1.00 0.00 -0.50 0.50
+LIGHT_PARAM airplane_nav_right_size 18.8370 0.5490 -0.9450 0.60 0.50
+LIGHT_PARAM airplane_nav_sp 18.8370 0.5490 -0.9450 0.02 0.74 0.36 0.00 20.00 1.00 0.00 -0.50 0.50
+LIGHT_PARAM airplane_nav_tail_size 0.0000 1.0970 19.3550 0.60 0.50
+LIGHT_PARAM airplane_nav_sp 0.0000 1.0970 19.3550 0.95 0.82 0.72 0.00 20.00 0.00 0.00 1.00 0.50
+LIGHT_PARAM airplane_beacon_rotate 0.0000 8.0010 17.5260 0.60 0.25
+LIGHT_PARAM airplane_beacon_rotate_sp 0.0000 8.0010 17.5260 0.60 0.25 10.00 0.50
+LIGHT_PARAM airplane_beacon_rotate 0.0000 8.0010 17.5260 0.60 0.75
+LIGHT_PARAM airplane_beacon_rotate_sp 0.0000 8.0010 17.5260 0.60 0.75 10.00 0.50
+LIGHT_PARAM full_custom_halo 0.0000 8.0010 17.5260 1.00 0.00 0.00 1.00 2.00 0.00 1.00 0.00 0.50
+LIGHT_PARAM airplane_beacon_rotate 0.0000 -0.7920 11.8870 0.60 0.25
+LIGHT_PARAM airplane_beacon_rotate_sp 0.0000 -0.7920 11.8870 0.60 0.25 10.00 0.50
+LIGHT_PARAM airplane_beacon_rotate 0.0000 -0.7920 11.8870 0.60 0.75
+LIGHT_PARAM airplane_beacon_rotate_sp 0.0000 -0.7920 11.8870 0.60 0.75 10.00 0.50
+LIGHT_PARAM full_custom_halo 0.0000 -0.7920 11.8870 1.00 0.00 0.00 1.00 2.00 0.00 -1.00 0.00 0.50
+LIGHT_PARAM airplane_landing_core -1.0520 -0.6710 -13.8680 0.00 -0.05 -1.00 0 0.60
+LIGHT_PARAM airplane_landing_flare -1.0520 -0.6710 -13.8680 0.00 -0.05 -1.00 0 3.00
+LIGHT_PARAM airplane_landing_glow -1.0520 -0.6710 -13.8680 0.00 -0.05 -1.00 0 2.00
+LIGHT_PARAM airplane_landing_sp -1.0520 -0.6710 -13.8680 2.40 1.80 1.40 0 450.00 0.90
+LIGHT_PARAM airplane_landing_core 1.0360 -0.6710 -13.8680 0.00 -0.05 -1.00 1 0.60
+LIGHT_PARAM airplane_landing_flare 1.0360 -0.6710 -13.8680 0.00 -0.05 -1.00 1 3.00
+LIGHT_PARAM airplane_landing_glow 1.0360 -0.6710 -13.8680 0.00 -0.05 -1.00 1 2.00
+LIGHT_PARAM airplane_landing_sp 1.0360 -0.6710 -13.8680 2.40 1.80 1.40 1 450.00 0.90
+LIGHT_PARAM airplane_landing_core -18.5930 0.2440 -0.7620 0.00 -0.05 -1.00 2 0.60
+LIGHT_PARAM airplane_landing_flare -18.5930 0.2440 -0.7620 0.00 -0.05 -1.00 2 3.00
+LIGHT_PARAM airplane_landing_glow -18.5930 0.2440 -0.7620 0.00 -0.05 -1.00 2 2.00
+LIGHT_PARAM airplane_landing_sp -18.5930 0.2440 -0.7620 2.40 1.80 1.40 2 450.00 0.90
+LIGHT_PARAM airplane_landing_core 18.5930 0.2440 -0.7620 0.00 -0.05 -1.00 3 0.60
+LIGHT_PARAM airplane_landing_flare 18.5930 0.2440 -0.7620 0.00 -0.05 -1.00 3 3.00
+LIGHT_PARAM airplane_landing_glow 18.5930 0.2440 -0.7620 0.00 -0.05 -1.00 3 2.00
+LIGHT_PARAM airplane_landing_sp 18.5930 0.2440 -0.7620 2.40 1.80 1.40 3 450.00 0.90
+LIGHT_PARAM airplane_taxi_core -1.0520 -0.6710 -13.8680 0.00 -0.05 -1.00 0 0.40
+LIGHT_PARAM airplane_taxi_flare -1.0520 -0.6710 -13.8680 0.00 -0.05 -1.00 0 2.00
+LIGHT_PARAM airplane_taxi_glow -1.0520 -0.6710 -13.8680 0.00 -0.05 -1.00 0 1.00
+LIGHT_PARAM airplane_taxi_sp -1.0520 -0.6710 -13.8680 2.40 1.30 0.80 0 250.00 0.92
+LIGHT_PARAM airplane_taxi_core 1.0360 -0.6710 -13.8680 0.00 -0.05 -1.00 0 0.40
+LIGHT_PARAM airplane_taxi_flare 1.0360 -0.6710 -13.8680 0.00 -0.05 -1.00 0 2.00
+LIGHT_PARAM airplane_taxi_glow 1.0360 -0.6710 -13.8680 0.00 -0.05 -1.00 0 1.00
+LIGHT_PARAM airplane_taxi_sp 1.0360 -0.6710 -13.8680 2.40 1.30 0.80 0 250.00 0.92

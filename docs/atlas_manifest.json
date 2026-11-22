@@ -78,8 +78,8 @@
    "1,1": "vk22st_rt_t.png"
   },
   "int_atlas8": {
-   "0,0": "rainsector.png",
-   "1,0": "vk22_t.png"
+   "0,0": "vk22_t.png",
+   "1,0": "rainsector.png"
   }
  },
  "objects": {

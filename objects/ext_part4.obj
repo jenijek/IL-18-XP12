@@ -1676,4 +1676,7 @@ IDX 1255
 IDX 1247
 IDX 1246
 
+ANIM_begin
+ANIM_hide 0 0 sim/graphics/view/view_is_external
 TRIS 0 3174
+ANIM_end

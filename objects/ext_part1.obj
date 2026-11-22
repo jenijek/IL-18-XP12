@@ -44397,6 +44397,8 @@ IDX 33633
 IDX 33632
 IDX 34017
 
+ANIM_begin
+ANIM_hide 0 0 sim/graphics/view/view_is_external
 TRIS 0 75618
 ANIM_begin
 ANIM_show 0 0 sim/flightmodel2/engines/prop_is_disc[1]
@@ -44567,3 +44569,4 @@ ANIM_trans -9.0088 -0.5146 4.9287 -9.0088 -0.5146 4.9287 0 0 no_ref
 TRIS 94296 474
 ANIM_end
 TRIS 94770 7944
+ANIM_end

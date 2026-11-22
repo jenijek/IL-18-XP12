@@ -74,6 +74,9 @@ class Out:
                 cmds += footer
             allidx += idx
         cmds = [c.replace(" #plain", "") for c in cmds]
+        if s.name.startswith("ext"):
+            # exterior model carries FS's simple cockpit + crew: never draw it from the 3D cockpit
+            cmds = ["ANIM_begin", "ANIM_hide 0 0 sim/graphics/view/view_is_external"] + cmds + ["ANIM_end"]
         if s.lit and s.name.startswith("int_"):
             # night-lit cockpit maps follow the panel lighting rheostat (SASL will drive it later)
             cmds = ["ATTR_light_level 0 1 sim/cockpit2/switches/panel_brightness_ratio[0]"] + cmds

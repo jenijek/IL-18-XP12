@@ -21141,4 +21141,7 @@ IDX 16472
 IDX 16455
 IDX 16454
 
+ANIM_begin
+ANIM_hide 0 0 sim/graphics/view/view_is_external
 TRIS 0 46116
+ANIM_end

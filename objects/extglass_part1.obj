@@ -178,4 +178,7 @@ IDX 121
 IDX 127
 IDX 126
 
+ANIM_begin
+ANIM_hide 0 0 sim/graphics/view/view_is_external
 TRIS 0 288
+ANIM_end
