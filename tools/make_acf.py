@@ -122,6 +122,12 @@ def collapse_body(a, i):
 def collapse_wing(a, i, at_xyz_m):
     wing_seg(a, i, at_xyz_m, 0.03, 0.03, 0.03, 0, 0, at_xyz_m[0] < 0)
 
+# ------------------------------------------------------------------ RLE Il-18 (1972) data, chapter 1
+RLE = dict(span_m=37.4, wing_area_m2=140.0, taper=3.0, dihedral_deg=3.0, aileron_area_m2=9.11, flap_area_m2=27.15,
+           ht_area_m2=27.8, ht_span_m=11.8, elev_area_m2=9.56, stab_incidence_deg=-1.0, vt_area_m2=17.93,
+           rudder_area_m2=6.65, gear_track_m=9.0, gear_base_m=12.75, mtow_kg=64000.0,
+           cg_fwd_pct=16.0, cg_aft_pct=26.0, gear_ratio=11.452, empty_cg_pct=20.0)
+
 # ------------------------------------------------------------------ main
 def main():
     tpl, geom_p, objdir, finaldir, out = sys.argv[1:6]
@@ -140,54 +146,93 @@ def main():
     a["acf/_author"] = ("FS9 model, VC and textures: N. bazis, K. Konovalov, V. NAYINK, A. Kravchenko; FDE aav912; "
                         "XP12 port IL-18-XP12 (acf derived from An-24RV-CE, GPLv3)")
 
-    # ---- masses / CG (FS9 Aircraft.cfg: empty 78202 lb, MTOW 141000 lb, empty CG 1.784 ft fwd, 0.16 ft up)
+    # ---- masses (RLE 1.4; empty weight from FS9 Aircraft.cfg 78202 lb = 35.5 t, typical Il-18D)
     a["acf/_m_empty"] = 78202.0
-    a["acf/_m_max"] = 141000.0
-    fuel_kg = {"c12": 3383, "cons": 803, "g1": 3864, "g0": 2599, "g2": 2870}
+    a["acf/_m_max"] = RLE["mtow_kg"] * LB
+    # fuel per RLE 6.6.1.3 / table 17 (0.785 kg/l): tank 12 4950 kg, group I 6440 kg/side (FS9 split of
+    # tanks 1-8 kept in proportion), group II 2860 kg/side -> 23550 kg
+    fs_g1 = {"cons": 803, "g1": 3864, "g0": 2599}; k1 = 6440.0 / sum(fs_g1.values())
+    fuel_kg = {"c12": 4950, "cons": fs_g1["cons"] * k1, "g1": fs_g1["g1"] * k1, "g0": fs_g1["g0"] * k1, "g2": 2860}
     total_kg = fuel_kg["c12"] + 2 * (fuel_kg["cons"] + fuel_kg["g1"] + fuel_kg["g0"] + fuel_kg["g2"])
     a["acf/_m_fuel_max_tot"] = total_kg * LB
-    a["acf/_cgZ"] = -0.544 * FT; a["acf/_cgY"] = 0.049 * FT
-    a["acf/_cgZ_fwd"] = -1.15 * FT; a["acf/_cgZ_aft"] = 0.06 * FT
 
-    # ---- speeds (FS9 reference speeds; check against the RLE)
-    a["acf/_Vso_kts"] = 84.0; a["acf/_Vs_kts"] = 100.0
-    a["acf/_Vfe1_kts"] = 216.0; a["acf/_Vfem_kts"] = 162.0
-    a["acf/_Vno_kts"] = 300.0; a["acf/_Vne_kts"] = 330.0; a["acf/_Mmo"] = 0.65
-    a["acf/_Vmca_kts"] = 110.0
+    # ---- speeds (RLE 1.3 limits, IAS; stall speeds from RLE fig. 1 at 64 t, engines idle)
+    KT = 1 / 1.852
+    a["acf/_Vso_kts"] = 208 * KT; a["acf/_Vs_kts"] = 248 * KT
+    a["acf/_Vfe1_kts"] = 320 * KT; a["acf/_Vfem_kts"] = 300 * KT
+    a["acf/_Vle_kts"] = 350 * KT
+    a["acf/_Vno_kts"] = 510 * KT; a["acf/_Vne_kts"] = 610 * KT; a["acf/_Mmo"] = 0.65
+    a["acf/_Vmca_kts"] = 110.0                         # not in RLE ch.1 -- TODO from ch.5 / flight test
 
-    # ---- flaps (FS9: 0/5/10/15/30 deg, 20 s full travel). Template's 0.1 s = An-24 SASL-driven flaps.
-    for i, v in enumerate([0, 30, 5, 10, 15, 20, 25, 30, 30, 30]):
+    # ---- flaps (RLE: take-off 15, landing 30, >30 forbidden; travel <= 15 s with two motors)
+    a["acf/_flap_detents"] = 2
+    for i, v in enumerate([0, 15, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]):
         a["acf/_flap1_dn/%d" % i] = float(v)
-    a["acf/_flap_ext_time"] = 20.0
+    a["acf/_flap_ext_time"] = 15.0; a["acf/_flap_ret_time"] = 15.0      # flap chord ratio: set with the wing
+
+    # ---- control surface travel (RLE 1.1.2-1.1.3)
+    a["acf/_ailn1_up"] = 20.0; a["acf/_ailn1_dn"] = 20.0
+    a["acf/_elev1_up"] = 24.5; a["acf/_elev1_dn"] = 15.0
+    a["acf/_rudd1_lf"] = 25.0; a["acf/_rudd1_rt"] = 25.0
 
     # ---- eye points (FS eyepoint 42.056 fwd, -1.716 lat, 4.5 up ft)
     for k, x in (("acf/_pe_xyz", -0.523), ("acf/_pe_xyz_copilot", 0.523)):
         a[k + "/0"] = x * FT; a[k + "/1"] = 1.372 * FT; a[k + "/2"] = -12.819 * FT
 
-    # ---- wing: three segments + ailerons on misc wings 17/18 (template layout)
+    # ---- wing: RLE 1.1.2 planform (S 140 m2, b 37.4 m, taper 3.0 -> root chord 5.61 m on the centreline,
+    #      tip 1.87 m, MAC 4.052 m), leading-edge line and height measured on the model.
+    #      Four segments (wings 0-7): 0-4.5 centre section, 4.5-9.05, 9.05-12.0 (flaps end), 12.0-18.7
+    #      (aileron span; main chord without the aileron, aileron = misc wings 17/18 behind it).
     W = [w for w in G["wing"] if w["le"] > -2.5]          # drop slices through nacelles
-    xs = np.array([w["span"] for w in W]); les = np.array([w["le"] for w in W])
-    cs = np.array([w["te"] - w["le"] for w in W]); ys = np.array([w["y"] for w in W])
+    xs = np.array([w["span"] for w in W]); les = np.array([w["le"] for w in W]); ys = np.array([w["y"] for w in W])
     ok = (xs > 2.5) & (xs < 18.0)
-    kL = np.polyfit(xs[ok], les[ok], 1); kC = np.polyfit(xs[ok], cs[ok], 1); kY = np.polyfit(xs[ok], ys[ok], 1)
-    LE = lambda x: float(np.polyval(kL, x)); C = lambda x: float(np.polyval(kC, x)); Yw = lambda x: float(np.polyval(kY, x))
-    dihed = math.degrees(math.atan(kY[0]))
-    cuts = [1.0, 4.5, 9.05, 18.7]
-    AIL_IN, AIL_C = 12.0, 0.25
-    for seg in range(3):
+    kL = np.polyfit(xs[ok], les[ok], 1); kY = np.polyfit(xs[ok], ys[ok], 1)
+    LE = lambda x: float(np.polyval(kL, x)); Yw = lambda x: float(np.polyval(kY, x))
+    SEMI = RLE["span_m"] / 2
+    CR = 2 * RLE["wing_area_m2"] / (RLE["span_m"] * (1 + 1 / RLE["taper"])); CT = CR / RLE["taper"]
+    C = lambda x: CR + (CT - CR) * x / SEMI
+    dihed = RLE["dihedral_deg"]
+    def incid(x):                                     # RLE: +3 centre section and outer-wing root, +2 at the tips
+        return 3.0 if x <= 4.5 else 3.0 - (x - 4.5) / (SEMI - 4.5)
+    cuts = [0.02, 4.5, 9.05, 12.0, SEMI]           # root 2 cm off the centreline: part_x keeps its sign (L/R)
+    AIL_IN = 12.0
+    AIL_C = RLE["aileron_area_m2"] / 2 / ((C(AIL_IN) + C(SEMI)) / 2 * (SEMI - AIL_IN))
+    def seg_incid(a, i, x0, x1):
+        n = int(float(a["_wing/%d/_els" % i]))
+        for e in range(10):
+            a["_wing/%d/_incidence/%d" % (i, e)] = incid(x0 + (e + 0.5) * (x1 - x0) / n) if e < n else 0.0
+    for i in (6, 7): a["_wing/%d/_els" % i] = 10      # template tip panel had 2 elements; now the 6.7 m aileron panel
+    for seg in range(4):
         x0, x1 = cuts[seg], cuts[seg + 1]
-        sw = qc_sweep(LE(x0), LE(x1), C(x0), C(x1), x1 - x0)
+        k = (1 - AIL_C) if seg == 3 else 1.0
+        cr, ct = C(x0) * k, C(x1) * k
+        sw = qc_sweep(LE(x0), LE(x1), cr, ct, x1 - x0)
         for side, i in ((True, 2 * seg), (False, 2 * seg + 1)):
-            wing_seg(a, i, (x0, Yw(x0), LE(x0)), C(x0), C(x1), x1 - x0, sw, dihed, side)
-            set_elems(a, i, "_flap1", 0, 9 if seg < 2 else 2)
-    for i, side in ((6, True), (7, False)):
-        collapse_wing(a, i, (18.7, Yw(18.7), LE(18.7)))
-    # ailerons (all-moving misc wing behind the outer wing, like the template)
-    x0, x1 = AIL_IN, 18.2
+            wing_seg(a, i, (x0, Yw(0.0) + (x0) * math.tan(math.radians(dihed)), LE(x0)), cr, ct, x1 - x0, sw, dihed, side)
+            set_elems(a, i, "_flap1", 0, 9 if seg < 3 else -1)
+            seg_incid(a, i, x0, x1)
     for i, side in ((17, True), (18, False)):
+        x0, x1 = AIL_IN, SEMI
         cr, ct = C(x0) * AIL_C, C(x1) * AIL_C
-        wing_seg(a, i, (x0, Yw(x0), LE(x0) + C(x0) * (1 - AIL_C)), cr, ct, x1 - x0,
-                 qc_sweep(LE(x0) + C(x0) * (1 - AIL_C), LE(x1) + C(x1) * (1 - AIL_C), cr, ct, x1 - x0), dihed, side)
+        l0, l1 = LE(x0) + C(x0) * (1 - AIL_C), LE(x1) + C(x1) * (1 - AIL_C)
+        wing_seg(a, i, (x0, Yw(0.0) + x0 * math.tan(math.radians(dihed)), l0), cr, ct, x1 - x0,
+                 qc_sweep(l0, l1, cr, ct, x1 - x0), dihed, side)
+        seg_incid(a, i, x0, x1)
+    # flap chord ratio from the RLE flap area over the flapped span (0..12 m per side)
+    flapped = 2 * (C(0.0) + C(12.0)) / 2 * 12.0
+    RLE["flap_crat"] = RLE["flap_area_m2"] / flapped
+    a["acf/_flap1_cratR"] = RLE["flap_crat"]; a["acf/_flap1_cratT"] = RLE["flap_crat"]
+    # MAC and CG limits (RLE 1.5, % MAC; X-Plane takes one forward / one aft limit -> 16 % and 26 %)
+    y_mac = SEMI / 3 * (1 + 2 / RLE["taper"]) / (1 + 1 / RLE["taper"])
+    mac = 2 / 3 * CR * (1 + 1 / RLE["taper"] + 1 / RLE["taper"] ** 2) / (1 + 1 / RLE["taper"])
+    le_mac = LE(y_mac)
+    zpct = lambda pc: le_mac + pc / 100 * mac
+    a["acf/_cgZ_fwd"] = zpct(RLE["cg_fwd_pct"]) * FT; a["acf/_cgZ_aft"] = zpct(RLE["cg_aft_pct"]) * FT
+    # Empty-weight CG: FS9's -0.544 m lies at 32 % MAC of the real wing (FS9 places its wing by an abstract
+    # apex, not by the model) -- X-Plane flies the geometry, so the CG is set to RLE_EMPTY_CG_PCT of the MAC.
+    # No empty CG in the RLE; 20 % MAC puts zero-fuel and full-fuel CG inside the RLE 16-26 % band.
+    a["acf/_cgZ"] = zpct(RLE["empty_cg_pct"]) * FT; a["acf/_cgY"] = 0.049 * FT
+    tank_z = lambda x: LE(x) + 0.30 * C(x)            # fuel between the spars (~12-50 % chord): centroid ~30 %
 
     # ---- horizontal tail: stab 8/9 (60 % chord) + elevators 12/13 (40 %)
     H = [h for h in G["hstab"] if h["span"] > 1.5]
@@ -195,26 +240,35 @@ def main():
     hy = float(np.median([h["y"] for h in H]))
     kHL = np.polyfit(hx, hl, 1); kHC = np.polyfit(hx, hc, 1)
     HL = lambda x: float(np.polyval(kHL, x)); HC = lambda x: float(np.polyval(kHC, x))
-    x0, x1 = 0.95, 5.85
+    # RLE 1.1.3: HT 27.8 m2, span 11.8 m, elevator 9.56 m2 (with balance), stabilizer -1 deg.
+    # Measured planform (LE line, taper) scaled to the RLE area; root on the centreline.
+    x0, x1 = 0.02, RLE["ht_span_m"] / 2
+    kh = RLE["ht_area_m2"] / (2 * (HC(x0) + HC(x1)) / 2 * (x1 - x0))
+    EF = RLE["elev_area_m2"] / RLE["ht_area_m2"]
     for i, side in ((8, True), (9, False)):
-        cr, ct = HC(x0) * 0.6, HC(x1) * 0.6
+        cr, ct = HC(x0) * kh * (1 - EF), HC(x1) * kh * (1 - EF)
         wing_seg(a, i, (x0, hy, HL(x0)), cr, ct, x1 - x0, qc_sweep(HL(x0), HL(x1), cr, ct, x1 - x0), 0.5, side)
     for i, side in ((12, True), (13, False)):
-        cr, ct = HC(x0) * 0.4, HC(x1) * 0.4
-        l0, l1 = HL(x0) + HC(x0) * 0.6, HL(x1) + HC(x1) * 0.6
+        cr, ct = HC(x0) * kh * EF, HC(x1) * kh * EF
+        l0, l1 = HL(x0) + HC(x0) * kh * (1 - EF), HL(x1) + HC(x1) * kh * (1 - EF)
         wing_seg(a, i, (x0, hy, l0), cr, ct, x1 - x0, qc_sweep(l0, l1, cr, ct, x1 - x0), 0.5, side)
+    for i in (8, 9, 12, 13):
+        for e in range(10): a["_wing/%d/_incidence/%d" % (i, e)] = RLE["stab_incidence_deg"]
 
     # ---- fin 10 (62 %) + rudder 19 (38 %); vstab2 11 and misc 14-16 collapsed
     F = [f for f in G["fin"] if 2.9 < f["h"] < 7.5]
     fy = np.array([f["h"] for f in F]); fl = np.array([f["le"] for f in F]); fc = np.array([f["te"] - f["le"] for f in F])
     kFL = np.polyfit(fy, fl, 1); kFC = np.polyfit(fy, fc, 1)
     FL = lambda y: float(np.polyval(kFL, y)); FC = lambda y: float(np.polyval(kFC, y))
+    # RLE 1.1.3: VT 17.93 m2, rudder 6.65 m2 -> measured fin planform scaled to the RLE area
     y0, y1 = 2.6, 7.75
-    cr, ct = FC(y0) * 0.62, FC(y1) * 0.62
+    kf = RLE["vt_area_m2"] / ((FC(y0) + FC(y1)) / 2 * (y1 - y0))
+    RF = RLE["rudder_area_m2"] / RLE["vt_area_m2"]
+    cr, ct = FC(y0) * kf * (1 - RF), FC(y1) * kf * (1 - RF)
     wing_seg(a, 10, (0.0, y0, FL(y0)), cr, ct, y1 - y0, qc_sweep(FL(y0), FL(y1), cr, ct, y1 - y0), 90.0, False)
     a["_wing/10/_part_x"] = 0.0
-    cr, ct = FC(y0) * 0.38, FC(y1) * 0.38
-    l0, l1 = FL(y0) + FC(y0) * 0.62, FL(y1) + FC(y1) * 0.62
+    cr, ct = FC(y0) * kf * RF, FC(y1) * kf * RF
+    l0, l1 = FL(y0) + FC(y0) * kf * (1 - RF), FL(y1) + FC(y1) * kf * (1 - RF)
     wing_seg(a, 19, (0.0, y0, l0), cr, ct, y1 - y0, qc_sweep(l0, l1, cr, ct, y1 - y0), 90.0, False)
     a["_wing/19/_part_x"] = 0.0
     for i in (11, 14):
@@ -250,7 +304,7 @@ def main():
         a[p + "_thrust_max_limit"] = 2975.0
         a[p + "_RSC_redline_ENGN"] = 1.23E4; a[p + "_RSC_max_pwr_ENGN"] = 1.23E4
         q = "_prop/%d/" % i
-        a[q + "_num_blades"] = 4.0; a[q + "_des_rpm_prp"] = 1075.0; a[q + "_prop_gear_rat"] = 12300.0 / 1075.0
+        a[q + "_num_blades"] = 4.0; a[q + "_des_rpm_prp"] = 12300.0 / RLE["gear_ratio"]; a[q + "_prop_gear_rat"] = RLE["gear_ratio"]
         a[q + "_prop_dir"] = -1.0
         b = "_blad/%d/" % i
         a[b + "_part_x"] = x * FT; a[b + "_part_y"] = y * FT; a[b + "_part_z"] = z * FT
@@ -259,7 +313,15 @@ def main():
     a["acf/_num_engn"] = 4; a["acf/_num_prop"] = 4
     a["acf/_RSC_redline_ENGN"] = 1.23E4; a["acf/_RSC_maxgreen_ENGN"] = 1.23E4
     a["acf/_RSC_mingreen_ENGN"] = 1.2E4; a["acf/_RSC_mingov_FLT_ENGN"] = 1.2E4
-    a["acf/_RSC_mingov_ENGN"] = 1.14E4; a["acf/_RSC_idlespeed_ENGN"] = 1.13E4
+    a["acf/_RSC_mingov_ENGN"] = 1.14E4; a["acf/_RSC_idlespeed_ENGN"] = 1.04E4      # RLE 1.6: ground idle 10400 rpm
+    # SFC (lb/hp/h): RLE table 4 AI-20M take-off 1030 kg/h at 4250 ehp (H=0); cruise 0.197 kg/ehp/h at 8000 m
+    # (Motor Sich). Part-power values keep the template ratio. Final tuning by the RLE cruise table 9 flights.
+    sfc_lo = 1030.0 / 4250.0 * LB; sfc_hi = 0.197 * LB
+    rlo = float(a["acf/_SFC_half_lo_PRP"]) / float(a["acf/_SFC_full_lo_PRP"])
+    rhi = float(a["acf/_SFC_half_hi_PRP"]) / float(a["acf/_SFC_full_hi_PRP"])
+    a["acf/_SFC_full_lo_PRP"] = sfc_lo; a["acf/_SFC_half_lo_PRP"] = sfc_lo * rlo
+    a["acf/_SFC_full_hi_PRP"] = sfc_hi; a["acf/_SFC_half_hi_PRP"] = sfc_hi * rhi
+    a["acf/_SFC_alt_hi_PRP"] = 8000 * FT
 
     # ---- nacelle bodies 21..24 measured around each hub (DVIGATELI geometry)
     T = load_tris([p for p in glob.glob(os.path.join(objdir, "ext_dvigateli*.obj"))])
@@ -287,6 +349,8 @@ def main():
     for i in (1, 2, 3): collapse_body(a, i)
 
     # ---- landing gear (FS9 contact points; wheel bottom y -2.789 m)
+    # FS9 contact points (they sit under the model's wheels). RLE 1.1.1: track 9.0 m (FS9 8.998, OK),
+    # parking base 12.75 m vs FS9 13.37 m -- re-check against the wheels when the gear animation is ported (stage C).
     G3 = [(0.0, -12.895, 0.350, -0.60, 0), (-4.499, 0.472, 0.450, -0.50, 1), (4.499, 0.472, 0.450, -0.50, 2)]
     for x, z, rad, top, i in G3:
         p = "_gear/%d/" % i
@@ -296,15 +360,19 @@ def main():
     a["_gear/0/_steerdeg_lospeed"] = 60.0; a["_gear/0/_steerdeg_hispeed"] = 10.0
 
     # ---- fuel tanks (FS9 groups), positions m -> ft
-    tanks = [("No.12 centre", fuel_kg["c12"], (0.0, 0.0, 0.165)),
-             ("L consumable No.1", fuel_kg["cons"], (-5.850, 0.899, -0.094)),
-             ("R consumable No.3", fuel_kg["cons"], (5.850, 0.899, -0.094)),
-             ("L group I", fuel_kg["g1"], (-7.500, 0.899, -0.200)),
-             ("R group I", fuel_kg["g1"], (7.500, 0.899, -0.200)),
-             ("L group 0 (No.8)", fuel_kg["g0"], (-15.301, 0.945, -0.043)),
-             ("R group 0 (No.8)", fuel_kg["g0"], (15.301, 0.945, -0.043)),
-             ("L group II", fuel_kg["g2"], (-3.167, 0.597, -0.098)),
-             ("R group II", fuel_kg["g2"], (3.167, 0.597, -0.098))]
+    # spanwise/vertical positions from FS9, chordwise position from the wing (tank_z)
+    tanks = [("No.12 centre", fuel_kg["c12"], (0.0, 0.0, tank_z(0.0))),
+             ("L consumable No.1", fuel_kg["cons"], (-5.850, 0.899, tank_z(5.85))),
+             ("R consumable No.3", fuel_kg["cons"], (5.850, 0.899, tank_z(5.85))),
+             ("L group I", fuel_kg["g1"], (-7.500, 0.899, tank_z(7.5))),
+             ("R group I", fuel_kg["g1"], (7.500, 0.899, tank_z(7.5))),
+             ("L group 0 (No.8)", fuel_kg["g0"], (-15.301, 0.945, tank_z(15.301))),
+             ("R group 0 (No.8)", fuel_kg["g0"], (15.301, 0.945, tank_z(15.301))),
+             ("L group II", fuel_kg["g2"], (-3.167, 0.597, tank_z(3.167))),
+             ("R group II", fuel_kg["g2"], (3.167, 0.597, tank_z(3.167)))]
+    fuel_z = sum(kg * xyz[2] for _, kg, xyz in tanks) / total_kg
+    m_e = 78202.0 / LB
+    cg_full = (m_e * zpct(RLE["empty_cg_pct"]) + total_kg * fuel_z) / (m_e + total_kg)
     for i, (nm, kg, (x, y, z)) in enumerate(tanks):
         a["acf/_tank_name/%d" % i] = nm
         a["acf/_tank_rat/%d" % i] = kg / total_kg
@@ -332,10 +400,15 @@ def main():
         a[p + "_v10_is_internal"] = 0; a[p + "_v10_steers_with_gear"] = 0
 
     a.write(out)
-    rep = dict(wing_dihedral=round(dihed, 2), wing_le_slope=round(kL[0], 4), wing_chord_root=round(C(1.0), 2),
-               wing_chord_tip=round(C(18.7), 2), span=round(2 * 18.7, 2),
-               wing_area_m2=round(2 * sum((C(cuts[k]) + C(cuts[k + 1])) / 2 * (cuts[k + 1] - cuts[k]) for k in range(3)), 1),
-               hstab_span=round(2 * 5.85, 2), fin_height=round(7.75 - 2.6, 2), objects=len(objs))
+    cg_pct = lambda z: (z - le_mac) / mac * 100
+    rep = dict(wing_dihedral=round(dihed, 2), wing_chord_root=round(CR, 3), wing_chord_tip=round(CT, 3),
+               span=round(2 * SEMI, 2), wing_area_m2=round(2 * sum((C(cuts[k]) + C(cuts[k + 1])) / 2 * (cuts[k + 1] - cuts[k]) for k in range(4)), 2),
+               mac_m=round(mac, 3), mac_y=round(y_mac, 3), mac_le_z=round(le_mac, 3),
+               cg_fwd_z=round(zpct(RLE["cg_fwd_pct"]), 3), cg_aft_z=round(zpct(RLE["cg_aft_pct"]), 3),
+               fs9_empty_cg_pct_mac=round(cg_pct(-0.544), 1), empty_cg_pct_mac=RLE["empty_cg_pct"],
+               fuel_cg_pct_mac=round(cg_pct(fuel_z), 1), empty_plus_full_fuel_cg_pct=round(cg_pct(cg_full), 1), aileron_chord_ratio=round(AIL_C, 3),
+               flap_chord_ratio=round(RLE["flap_crat"], 3), ht_scale=round(kh, 3), vt_scale=round(kf, 3),
+               fuel_kg=round(total_kg), objects=len(objs))
     print(json.dumps(rep, indent=1))
 
 if __name__ == "__main__":
