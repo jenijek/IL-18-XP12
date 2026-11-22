@@ -16,7 +16,7 @@ An-24RV-CE (LincolnCFCruz).
 | Виртуальная кабина (61 749 треуг.) | `objects/int_*.obj` + `il-18_cockpit.obj` |
 | Места под приборы | 165 приборов FS пересчитаны в координаты панели SASL3 2048×2048: `docs/gauges_panel_map.csv` (проверено на рендере `docs/previews/vc_panel_mapping_check.png`) |
 | Ливреи | по умолчанию — Аэрофлот RA-75498, ещё 4 в `liveries/` (в каждой лежат только отличающиеся текстуры) |
-| SASL3-плагин | SASL3 3.22.5 установлен; каркас `plugins/il-18/` (core, components, panel_windows, по-системные папки), `components = {}` пуст |
+| SASL3-плагин | SASL3 3.23.3 установлен; каркас `plugins/il-18/` (core, components, panel_windows, по-системные папки), `components = {}` пуст |
 | `.acf` | **ещё нет** — этап 2 (данные собраны в `docs/ACF_DATA_SHEET.md`) |
 | Анимации FS (шасси, рули, двери, переключатели) | инвентаризированы (173 анимированные части, 27 частей шасси), не перенесены — этап 3 |
 
@@ -25,18 +25,24 @@ An-24RV-CE (LincolnCFCruz).
 
 ## SASL3 runtime
 
-В `plugins/il-18/` установлен **SASL3 Free Edition 3.22.5+a61407b** (та же версия, что в An-24RV-CE).
+В `plugins/il-18/` установлен **SASL3 Free Edition 3.23.3+76846fc** (с https://1-sim.aero). Конфигурация проекта SASL: `data/modules/configuration/configuration.ini` (id=1818, name=Il-18).
 SASL можно использовать в бесплатных проектах. Распространять его отдельно от самолёта лицензия запрещает (`plugins/il-18/License`).
 
-Обновление до новой версии (последняя на https://1-sim.aero: `SASL-v3.23.3.zip`):
+Обновление до следующих версий:
 
 ```
-python tools/install_sasl.py SASL-v3.23.3.zip
+python tools/install_sasl.py SASL-vX.Y.Z.zip
 ```
 
 Скрипт заменяет `64/`, `liblinux/`, `data/api/`, `data/init/`, `data/components/`, `License`, `version.txt`.
 Наш код в `data/modules/` он не трогает. Старую версию скрипт сначала переносит в `plugins/il-18/_sasl_backup_<дата>/`,
 для отката её достаточно вернуть на место.
+
+Проверка кода без X-Plane (синтаксис и загрузка `main.lua` с макетом SASL, нужен `texlua` или `lua`):
+
+```
+cd plugins/il-18/data/modules && texlua ../../../../tools/sasl_smoke.lua "$PWD"
+```
 
 ## Структура
 

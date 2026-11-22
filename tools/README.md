@@ -12,6 +12,8 @@ FS9-пакета. Не правьте их вручную, пока идёт п�
 | `mdl8_extract.py` | интерпретатор BGL-кода MDL8 (FS2002/FS9 MakeMDL): все DRAW_TRI_LIST с матрицами, материалами, условиями видимости и анимациями → Wavefront OBJ + `extract.json` |
 | `fsbmp2png.py` | текстуры FS (BMP 8/16/24/32 бит и DXT1/3/5 внутри BMP) → PNG RGBA |
 | `build_xp_objects.py` | сборка OBJ8, текстур, кабины с ATTR_cockpit и `build_manifest.json` |
+| `install_sasl.py` | установка/обновление рантайма SASL3 из официального zip (с резервной копией) |
+| `sasl_smoke.lua` | загрузка `main.lua` и 5 кадров `update()` с макетом SASL: ловит ошибки до запуска X-Plane |
 | `obj8_to_wavefront.py`, `render_obj.py` | превью-рендер без X-Plane (проверка геометрии и UV) |
 
 ```

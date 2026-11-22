@@ -7,10 +7,12 @@ Usage (from the aircraft folder IL-18-XP12):
 Download the archive from https://1-sim.aero (section "SASL v3", X-Plane 11-12).
 What is copied into plugins/il-18/:
     64/  liblinux/  data/api/  data/init/  data/components/  License  version.txt (if present)
-Our own code (data/modules/) is never touched. The previous runtime is moved to
+plus, only if missing in our project: data/modules/configuration/widgetResources/ (SASL developer
+widget fonts) and data/modules/configuration/configuration.ini (created from SASL's example with the
+Il-18 project id/name). Our own code in data/modules/ is never overwritten. The previous runtime is moved to
 plugins/il-18/_sasl_backup_<date>/ first (rollback = move it back).
 """
-import sys, os, zipfile, shutil, tempfile, time
+import sys, os, re, zipfile, shutil, tempfile, time
 
 RUNTIME_DIRS = ["64", "liblinux", "data/api", "data/init", "data/components"]
 RUNTIME_FILES = ["License", "License.txt", "version.txt", "changelog.txt", "functions.txt"]
@@ -57,6 +59,23 @@ def main():
             s = os.path.join(root, f)
             if os.path.isfile(s):
                 shutil.copy2(s, os.path.join(dst, f)); copied.append(f)
+        # SASL-owned resources inside data/modules/configuration: add only what is missing
+        cfg_dst = os.path.join(dst, "data", "modules", "configuration")
+        os.makedirs(cfg_dst, exist_ok=True)
+        wr_src = os.path.join(root, "data", "modules", "configuration", "widgetResources")
+        wr_dst = os.path.join(cfg_dst, "widgetResources")
+        if os.path.isdir(wr_src):
+            os.makedirs(wr_dst, exist_ok=True)
+            for f in os.listdir(wr_src):
+                if not os.path.exists(os.path.join(wr_dst, f)):
+                    shutil.copy2(os.path.join(wr_src, f), os.path.join(wr_dst, f)); copied.append("configuration/widgetResources/" + f)
+        ini = os.path.join(cfg_dst, "configuration.ini")
+        ex = os.path.join(root, "data", "modules", "configuration", "configurationExample.ini")
+        if not os.path.exists(ini) and os.path.exists(ex):
+            txt = open(ex, encoding="utf-8").read().replace("\r\n", "\n")
+            txt = re.sub(r"(?m)^(\s*)id=0\s*$", r"\g<1>id=1818", txt)
+            txt = re.sub(r"(?m)^(\s*)name=Example\s*$", r"\g<1>name=Il-18", txt)
+            open(ini, "w", encoding="utf-8", newline="\n").write(txt); copied.append("configuration/configuration.ini (new)")
         if not os.listdir(backup): os.rmdir(backup)
         missing = [d for d in RUNTIME_DIRS if not os.path.isdir(os.path.join(dst, d)) and d != "liblinux"]
         print("installed:", ", ".join(copied))
