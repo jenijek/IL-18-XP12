@@ -34,6 +34,40 @@ GEAR_DRIVE[0x182] = ("custom", ["ANIM_rotate 0 1 0 60 -60 -60 60 sim/flightmodel
 # FS9 XML part 0x102 "#200#(L:ladder_switch, bool) 100 *": frame 0 = stowed, 100 = down -> il-18/doors/ladder (0/1)
 ANIM_DRIVE = dict(GEAR_DRIVE)
 ANIM_DRIVE[0x102] = ("il-18/doors/ladder", 0.0, 100.0, 0.0, 1.0)
+# FS9 DICT XML parts (frame formula in docs/FS9_INVENTORY.md) -> dataref, as (dataref, frame at v0, frame at v1, v0, v1)
+ANIM_DRIVE.update({
+    0xE4: ("il-18/doors/rear_door", 0.0, 100.0, 0.0, 1.0),                 # (L:reardoor_switch) 100 *
+    0xFE: ("il-18/doors/cargo_hatch", 0.0, 100.0, 0.0, 1.0),               # (L:cargohatch_switch) 100 * (right side)
+    0xA4: ("il-18/engine/oil_radiator_1", 0.0, 100.0, 0.0, 1.0),           # radiator0 = engine 1 (x -9.3)
+    0xA0: ("il-18/engine/oil_radiator_2", 0.0, 100.0, 0.0, 1.0),           # radiator1 = engine 2 (x -4.8)
+    0xA8: ("il-18/engine/oil_radiator_3", 0.0, 100.0, 0.0, 1.0),           # radiator2 = engine 3 (x +4.2)
+    0xAC: ("il-18/engine/oil_radiator_4", 0.0, 100.0, 0.0, 1.0),           # radiator3 = engine 4 (x +8.8)
+    0xC0: ("il-18/lights/wing_light_extend", 0.0, 100.0, 0.0, 1.0),        # (L:lightwing) 100 *
+    0x160: ("il-18/cockpit/curtain_left", 0.0, 110.0, 0.0, 1.0),           # (L:shtorka) 110 *
+    0xB8: ("sim/cockpit2/controls/gear_handle_down", 0.0, 100.0, 0.0, 1.0),  # GEAR HANDLE POSITION percent
+    0xCC: ("sim/cockpit2/controls/flap_ratio", 50.0, 0.0, 0.0, 1.0),       # (2 - FLAPS HANDLE INDEX) * 25
+    0xD4: ("sim/cockpit2/engine/actuators/throttle_ratio[0]", 50.0, 0.0, 0.0, 1.0),   # 50 - 50 * lever
+    0xD8: ("sim/cockpit2/engine/actuators/throttle_ratio[1]", 50.0, 0.0, 0.0, 1.0),
+    0xE0: ("sim/cockpit2/engine/actuators/throttle_ratio[2]", 50.0, 0.0, 0.0, 1.0),
+    0xDC: ("sim/cockpit2/engine/actuators/throttle_ratio[3]", 50.0, 0.0, 0.0, 1.0),
+    0xB0: ("sim/cockpit2/controls/elevator_trim", 100.0, 0.0, -1.0, 1.0),  # ELEVATOR TRIM PCT * -0.5 + 50
+    0xD0: ("sim/cockpit2/controls/yoke_pitch_ratio", 0.0, 100.0, -1.0, 1.0),  # frame 100 = column aft (checked)
+    0x164: ("sim/cockpit2/controls/yoke_roll_ratio", 0.0, 100.0, -1.0, 1.0),  # frame 100 = wheel right (checked)
+})
+# FS9 POINT_VICALL variables (angles written by the sim) -> X-Plane surface deflections (acf wing indices):
+# (dataref, v_lo, v_hi, angle_lo, angle_hi, sign rule tested on the part itself)
+VICALL_DRIVE = {
+    0x6E: ("sim/flightmodel2/wing/aileron1_deg[17]", -30, 30, -30, 30, "te_down"),    # left aileron
+    0x70: ("sim/flightmodel2/wing/aileron1_deg[18]", -30, 30, -30, 30, "te_down"),    # right aileron
+    0x76: ("sim/flightmodel2/wing/elevator1_deg[12]", -30, 30, -30, 30, "te_down"),   # elevators (one part)
+    0x78: ("sim/flightmodel2/wing/rudder1_deg[19]", -30, 30, -30, 30, "te_right"),    # rudder
+    0x15E: ("sim/cockpit2/controls/aileron_trim", -1, 1, -4, 4, "te_down"),           # aileron trim tab, RLE +-4
+    0x18A: ("sim/cockpit2/controls/rudder_trim", -1, 1, -9, 9, "te_right"),           # rudder trim tab, RLE +-9
+    0x17A: ("sim/flightmodel2/gear/tire_rotation_angle_deg[1]", 0, 360, 0, 360, "roll_fwd"),
+    0x17E: ("sim/flightmodel2/gear/tire_rotation_angle_deg[2]", 0, 360, 0, 360, "roll_fwd"),
+    0x186: ("sim/flightmodel2/gear/tire_rotation_angle_deg[0]", 0, 360, 0, 360, "roll_fwd"),
+}
+TEST_VALS = {"sim/flightmodel2/gear/deploy_ratio[%d]" % i: 1.0 for i in range(3)}
 # VC textures that only duplicate exterior parts seen through the windows
 VC_EXTERIOR_DUP = {"VC_DVIGATELI.BMP", "IL-38_KRILO_T.BMP", "IL-22 KRILO.BMP", "PROP_18S.BMP",
                    "FYZZ_1.BMP", "FYZ22_1.BMP", "FYZ22_3.BMP", "IL-188_T.BMP"}
@@ -257,6 +291,13 @@ def main():
     def engine_of_x(ev, px):
         xs = sorted(set(ev_x.get(ev, [px])))
         return lambda x: min(range(len(xs)), key=lambda i: abs(xs[i] - x))
+    # one deflection sign per surface: decided on the part with the largest trailing-edge moment
+    vsigns = {}
+    for dr in m.draws:
+        vv = [v for x in dr["anim"] if x[0] == "vicall" for k, v in fs_anim.vicall_vars(m, x[1])]
+        if any(v in VICALL_DRIVE for v in vv):
+            fs_anim.chain_lines(m, dr, ANIM_DRIVE, vdrive=VICALL_DRIVE, test_vals=TEST_VALS, signs=vsigns, probe=True)
+    manifest["vicall_signs"] = {k: v[1] for k, v in vsigns.items()}
     for dr in m.draws:
         tex = tex_of(dr); conds = cond_list(dr); model = dr["model"]
         uvmap = pal_uv(dr) if tex == "NONE" else None
@@ -312,13 +353,15 @@ def main():
             else:
                 manifest["clickables_unmapped"].append(dict(rec, event=hex(ev), script=script[:80]))
         if gear_c: manifest["gear"].append(dict(rec, var=hex(gear_c[-1][1])))
-        if any(a[2] in GEAR_DREF or a[2] == 0x102 for a in anims):
+        vvars = [v for a in vicalls for k, v in fs_anim.vicall_vars(m, a[1])]
+        if any(a[2] in ANIM_DRIVE for a in anims) or any(v in VICALL_DRIVE for v in vvars):
             # landing gear: keep the FS9 hierarchy (local vertices + translate/rotate chain on deploy_ratio)
             ghdr = ["ANIM_begin"]
-            for c in gear_c:     # FS draws these only while the gear is not fully up
+            for c in gear_c:     # FS draws these only while the gear is not fully up (c[1]: c_gear/l_gear/r_gear)
+                if c[1] not in GEAR_DREF: continue
                 ghdr.append("ANIM_hide 0 0.004 sim/flightmodel2/gear/deploy_ratio[%d]" % GEAR_DREF[c[1]])
-            ghdr += fs_anim.chain_lines(m, dr, ANIM_DRIVE)
-            manifest["gear_anim"].append(dict(rec, obj=o.name, keys=[hex(a[2]) for a in anims]))
+            ghdr += fs_anim.chain_lines(m, dr, ANIM_DRIVE, vdrive=VICALL_DRIVE, test_vals=TEST_VALS, signs=vsigns)
+            manifest["gear_anim"].append(dict(rec, obj=o.name, keys=[hex(a[2]) for a in anims], vicall=[hex(v) for v in vvars]))
             o.add_group(fs_anim.local_tris(m, dr, uvmap), header=ghdr + hdr, footer=ftr + ["ANIM_end"])
             continue
         if anims: manifest["todo_anim"].append(dict(rec, obj=o.name, anim_keys=[a[2] for a in anims]))
