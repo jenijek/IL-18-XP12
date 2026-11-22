@@ -86,8 +86,13 @@
 Vs без механизации 100 KIAS, с полной механизацией 83.8 KIAS; крейсерская 310 KIAS;
 Vmo 330 KIAS, Mmo 0.65. ⚠ Проверить по РЛЭ.
 
-## Объекты для списка Misc Objects
-- Снаружи и изнутри: `objects/ext_part1.obj` … `ext_part5.obj`, `objects/glass_part1.obj`.
-- Только изнутри: `objects/int_part1.obj` … `int_part6.obj`.
-- Объект кабины: `il-18_cockpit.obj`.
+## Объекты для списка Misc Objects (и режим показа)
+| Объект | Вид | Освещение / прочее |
+|---|---|---|
+| `objects/ext_part1.obj` … `ext_part5.obj` | **только снаружи** | внешний; в модели FS есть упрощённая кабина с экипажем, изнутри она не нужна |
+| `objects/extglass_part1.obj` | только снаружи | стекло (BLEND_GLASS, дождь) |
+| `objects/int_part1.obj` … `int_part8.obj` | **только изнутри** | внутренний; сюда входят и наружные части, видимые из кабины (крылья, двигатели, винты из ВК FS) |
+| `objects/intglass_part1.obj` | только изнутри | стекло кабины (BLEND_GLASS, дождь) |
+| `il-18_cockpit.obj` | объект кабины | панель SASL (ATTR_cockpit) и все клик-зоны |
+
 Какие текстуры FS попали в какую ячейку атласа, записано в `docs/atlas_manifest.json`.

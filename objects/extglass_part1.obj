@@ -2,8 +2,13 @@ I
 800
 OBJ
 
-TEXTURE glass_atlas1.dds
-TEXTURE_LIT glass_atlas1_lit.dds
+TEXTURE extglass_atlas1.dds
+TEXTURE_LIT extglass_atlas1_lit.dds
+TEXTURE_NORMAL extglass_atlas1_nml.png
+NORMAL_METALNESS
+GLOBAL_specular 1.0
+BLEND_GLASS
+RAIN_scale 0.7
 
 POINT_COUNTS 128 0 0 288
 

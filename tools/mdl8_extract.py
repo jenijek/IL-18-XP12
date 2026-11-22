@@ -79,6 +79,8 @@ class M:
                     st["mat"] = s.u16(o+2); st["tex"] = s.s16(o+4)
                 elif op == 0xC0:
                     st["mr"] = s.s16(o+2)
+                elif op == 0xBF:
+                    st["mrl"] = o
                 elif op == 0xB9:
                     key = (o, tuple(round(v, 2) for r in M4 for v in r))
                     if key not in visited_draw:
@@ -87,7 +89,7 @@ class M:
                         idx = struct.unpack_from("<%dH" % ic, d, o+8)
                         s.draws.append(dict(off=o, model=st["model"], vl=st["vl"], tl=st.get("tl"),
                             ml=st.get("ml"), mat=st["mat"], tex=st["tex"], mr=st["mr"],
-                            base=base, vc=vc, idx=idx, M=M4, cond=st["cond"], anim=st["anim"]))
+                            base=base, vc=vc, idx=idx, M=M4, cond=st["cond"], anim=st["anim"], mrl=st.get("mrl")))
                 elif op == 0xB2 and (o, tuple(round(v, 2) for r in M4 for v in r)) not in light_seen:
                     light_seen.add((o, tuple(round(v, 2) for r in M4 for v in r)))
                     x, y, z = struct.unpack_from("<3f", d, o+4)

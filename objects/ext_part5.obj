@@ -5,6 +5,7 @@ OBJ
 TEXTURE ext_atlas5.dds
 TEXTURE_NORMAL ext_atlas5_nml.png
 NORMAL_METALNESS
+GLOBAL_specular 0.6
 ATTR_layer_group objects 0
 
 POINT_COUNTS 93 0 0 249

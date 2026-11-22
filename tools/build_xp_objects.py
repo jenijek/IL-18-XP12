@@ -12,7 +12,7 @@ Writes into out_dir:
 
 Coordinates: FS model origin == X-Plane aircraft reference point; metres; x right, y up, z aft.
 """
-import sys, os, json, math, re, shutil, importlib.util
+import sys, os, json, math, re, struct, shutil, importlib.util
 from collections import defaultdict
 from PIL import Image
 
@@ -29,6 +29,77 @@ GEAR_VARS = {0xB4, 0xBC, 0x156}
 VC_EXTERIOR_DUP = {"VC_DVIGATELI.BMP", "IL-38_KRILO_T.BMP", "IL-22 KRILO.BMP", "PROP_18S.BMP",
                    "FYZZ_1.BMP", "FYZ22_1.BMP", "FYZ22_3.BMP", "IL-188_T.BMP"}
 GAU_LAYOUT = {"$_GAU1": (0, 1), "$_GAU2": (1, 1), "$_GAU3": (0, 0)}   # (col,row-from-bottom) in 2048 panel
+
+# VC 3D click zones (FS mouse rects of the VC model). Key: FS help/event id or L: variable.
+# Identification: event id + the DICT animation key the part uses (DICT order) + position in the cockpit.
+EV = {
+    0x31a1: ("throttle", 0), 0x31a2: ("throttle", 1), 0x31a3: ("throttle", 2), 0x31a4: ("throttle", 3),
+    0x33d9: ("cmd_updown", "sim/flight_controls/flaps_up", "sim/flight_controls/flaps_down", "Кран закрылков"),
+    0x3131: ("cmd", "sim/flight_controls/landing_gear_toggle", "Кран шасси"),
+    0x3128: ("knob", "sim/flight_controls/pitch_trim_up", "sim/flight_controls/pitch_trim_down", "Триммер руля высоты"),
+    0x3129: ("knob", "sim/flight_controls/aileron_trim_right", "sim/flight_controls/aileron_trim_left", "Триммер элеронов"),
+    0x312a: ("knob", "sim/flight_controls/rudder_trim_right", "sim/flight_controls/rudder_trim_left", "Триммер руля направления"),
+    0x3306: ("toggle", "sim/cockpit2/switches/taxi_light_on", "Фары рулёжные"),
+    0x3302: ("toggle", "sim/cockpit2/switches/landing_lights_on", "Фары посадочные"),
+    0x3301: ("toggle", "sim/cockpit2/switches/navigation_lights_on", "АНО"),
+    0x3307: ("toggle", "sim/cockpit2/switches/beacon_on", "Маяк"),
+    0x3311: ("toggle", "sim/cockpit2/switches/avionics_power_on", "Питание радиооборудования"),
+    0x32e8: ("per_engine_toggle", "sim/cockpit2/engine/actuators/fuel_pump_on[%d]", "Топливный насос двигателя %d"),
+    0x31f9: ("toggle", "sim/cockpit2/engine/actuators/mixture_ratio[0]", "Стоп-кран двигателя 1"),
+    0x31fa: ("toggle", "sim/cockpit2/engine/actuators/mixture_ratio[1]", "Стоп-кран двигателя 2"),
+    0x31fb: ("toggle", "sim/cockpit2/engine/actuators/mixture_ratio[2]", "Стоп-кран двигателя 3"),
+    0x31fc: ("toggle", "sim/cockpit2/engine/actuators/mixture_ratio[3]", "Стоп-кран двигателя 4"),
+}
+LVAR = {  # FS L: variable -> il-18 dataref (created in core/glbl_drfs.lua) and tooltip
+    "shtorka": ("il-18/cockpit/curtain_left", "Шторка левая"),
+    "shtorkaprav": ("il-18/cockpit/curtain_right", "Шторка правая"),
+    "Wiper": ("il-18/cockpit/wiper_switch", "Стеклоочиститель"),
+    "lightwing": ("il-18/lights/wing_light_extend", "Выпуск фар в крыле"),
+    "lightfuselage": ("il-18/lights/fuselage_light_extend", "Выпуск фар фюзеляжа"),
+    "cabbinedoor": ("il-18/doors/cabin_door", "Дверь кабины экипажа"),
+    "ladder": ("il-18/doors/ladder", "Трап"),
+    "reardoor": ("il-18/doors/rear_door", "Задняя дверь"),
+    "cargohatch": ("il-18/doors/cargo_hatch", "Багажный люк"),
+    "radiator0_switch": ("il-18/engine/oil_radiator_1", "Створки маслорадиатора 1"),
+    "radiator1_switch": ("il-18/engine/oil_radiator_2", "Створки маслорадиатора 2"),
+    "radiator2_switch": ("il-18/engine/oil_radiator_3", "Створки маслорадиатора 3"),
+    "radiator3_switch": ("il-18/engine/oil_radiator_4", "Створки маслорадиатора 4"),
+}
+
+def mouse_rects(m, o):
+    """Decode one BGL mouse-rect list (0xBF at offset o) -> {index: [event_id, script]}."""
+    d = m.d; out = {}; cur = None
+    for i in range(m.u16(o + 2)):
+        u = d[o + 4 + 44*i: o + 4 + 44*(i+1)]
+        t = struct.unpack_from("<I", u, 0)[0]
+        if t == 2:
+            cur = [struct.unpack_from("<H", u, 4)[0], ""]; out[i] = cur
+        elif t == 4 and cur is not None and struct.unpack_from("<I", u, 4)[0] == 2:
+            cur[1] += u[8:].split(b"\0")[0].decode("latin1")
+    return out
+
+def manip_for(ev, script, part_x, engine_of_x):
+    if ev in EV:
+        e = EV[ev]; k = e[0]
+        if k == "throttle":
+            i = e[1]
+            return ["ATTR_manip_drag_axis hand 0.000 0.030 -0.110 0 1 sim/cockpit2/engine/actuators/throttle_ratio[%d] РУД двигателя %d" % (i, i + 1)]
+        if k == "cmd_updown": return ["ATTR_manip_command_switch_up_down up_down %s %s %s" % (e[1], e[2], e[3])]
+        if k == "cmd": return ["ATTR_manip_command hand %s %s" % (e[1], e[2])]
+        if k == "knob": return ["ATTR_manip_command_knob rotate_small %s %s %s" % (e[1], e[2], e[3])]
+        if k == "toggle": return ["ATTR_manip_toggle hand 1 0 %s %s" % (e[1], e[2])]
+        if k == "per_engine_toggle":
+            i = engine_of_x(part_x)
+            return ["ATTR_manip_toggle hand 1 0 %s %s" % (e[1] % i, e[2] % (i + 1))]
+    mm = re.search(r"\(L:(\w+)", script or "")
+    key = mm.group(1) if mm else None
+    if key and key not in LVAR and key.endswith("_switch") and key[:-7] in LVAR: key = key[:-7]
+    if key in LVAR:
+        ref, tip = LVAR[key]
+        return ["ATTR_manip_toggle hand 1 0 %s %s" % (ref, tip)]
+    return None
+
+GLASS_HDR = ["GLOBAL_specular 1.0", "BLEND_GLASS", "RAIN_scale 0.7"]
 
 def slug(t):
     t = os.path.splitext(t)[0].lower()
@@ -127,7 +198,7 @@ def main():
     mats_all = {}
     for k, lst in m.matlists.items(): mats_all[k] = lst
 
-    objs = {}; manifest = dict(objects={}, skipped=[], props=[], gear=[], textures={}, gauges=[], todo_anim=[])
+    objs = {}; manifest = dict(objects={}, skipped=[], props=[], gear=[], textures={}, gauges=[], todo_anim=[], clickables=[], clickables_unmapped=[])
     tex_needed = {}   # png name -> (source bmp, keep_alpha)
 
     def tex_of(dr):
@@ -137,15 +208,18 @@ def main():
         if dr["ml"] is None or dr["mat"] is None: return False
         a = mats_all[dr["ml"]][dr["mat"]][3]
         return 0.0 < a < 0.999
-    def get_obj(key, texname, alpha, cockpit=False):
+    def get_obj(key, texname, alpha, cockpit=False, glass_a=None, glass_rgb=None):
         if key in objs: return objs[key]
-        if texname == "NONE":
+        if texname == "NONE" and glass_a is not None:
+            png = "glass_tint_%02x%02x%02x_%02x.png" % (glass_rgb + (int(glass_a * 255),)); lit = None
+            tex_needed[png] = ("TINT", (glass_rgb, glass_a))
+        elif texname == "NONE":
             png = "fs_colors.png"; lit = None
         else:
-            base = slug(texname) + ("_a" if alpha else "")
+            base = slug(texname) + ("_glass%02d" % int(glass_a * 100) if glass_a is not None else "")
             png = base + ".png"
             src = find_tex(texdir, texname)
-            if src: tex_needed[png] = (src, alpha)
+            if src: tex_needed[png] = (src, glass_a if glass_a is not None else False)
             lit = None
             for ln in lit_name(texname):
                 ls = find_tex(texdir, ln)
@@ -163,6 +237,17 @@ def main():
         i = palette[col]; cx, cy = i % 16, i // 16
         return lambda u, v: ((cx + .5) / 16, 1 - (cy + .5) / 16)
 
+    mr_cache = {}
+    ev_x = defaultdict(list)
+    for dr in m.draws:
+        if dr["model"] == 1 and dr["mr"] >= 0 and dr.get("mrl"):
+            if dr["mrl"] not in mr_cache: mr_cache[dr["mrl"]] = mouse_rects(m, dr["mrl"])
+            ev = mr_cache[dr["mrl"]].get(dr["mr"], (0, ""))[0]
+            pts = [mdl8.apply(dr["M"], *m.vertex(dr["vl"], dr["base"] + i)[:3]) for i in set(dr["idx"])]
+            ev_x[ev].append(round(sum(p[0] for p in pts) / len(pts) * UNIT, 3))
+    def engine_of_x(ev, px):
+        xs = sorted(set(ev_x.get(ev, [px])))
+        return lambda x: min(range(len(xs)), key=lambda i: abs(xs[i] - x))
     for dr in m.draws:
         tex = tex_of(dr); conds = cond_list(dr); model = dr["model"]
         uvmap = pal_uv(dr) if tex == "NONE" else None
@@ -171,7 +256,7 @@ def main():
         vicalls = [a for a in dr["anim"] if a[0] == "vicall"]
         anims = [a for a in dr["anim"] if a[0] == "anim"]
         rec = dict(group=hex(dr["off"]), tex=tex, tris=len(dr["idx"]) // 3)
-        if model == 0 and prop_c and vicalls:
+        if prop_c and vicalls:
             c = prop_c[-1]
             if c[4] or tex == "PROP_18S.BMP":       # 'else' variants and the FS blur disc: X-Plane draws its own disc
                 manifest["skipped"].append(dict(rec, why="fs prop blur/else variant")); continue
@@ -181,7 +266,7 @@ def main():
             piv = (vo[0]*UNIT, vo[1]*UNIT, -vo[2]*UNIT)
             ax = (vz[0], vz[1], -vz[2]); al = math.sqrt(sum(a*a for a in ax)) or 1
             dr["_axis"] = tuple(a/al for a in ax)
-            dr["_piv"] = piv; dr["_slow"] = slow; dr["_var"] = c[1]
+            dr["_piv"] = piv; dr["_slow"] = slow; dr["_var"] = c[1]; dr["_scope"] = "ext" if model == 0 else "vcx"
             manifest["props"].append(dict(rec, var=hex(c[1]), slow=slow, pivot=[round(p, 3) for p in piv], axis=[round(a, 4) for a in dr["_axis"]]))
             continue
         if model == 1 and tex.startswith("$_GAU"):
@@ -190,24 +275,44 @@ def main():
             uvm = lambda u, v, col=col, row=row: ((col + u) / 2.0, (row + v) / 2.0)
             o.add_group(tri_vertices(m, dr, uvm), header=["ATTR_cockpit"], footer=["ATTR_no_cockpit"])
             continue
+        if model == 1 and tex == "PROP_18S.BMP":
+            manifest["skipped"].append(dict(rec, why="fs prop blur disc (VC)")); continue
         alpha = translucent(dr)
         if model == 0:
             pref = "ext_gears" if gear_c else "ext_" + slug(tex)
         else:
             pref = ("vcx_" if tex.upper() in VC_EXTERIOR_DUP else "int_") + slug(tex)
-        key = pref + ("_glass" if alpha else "")
-        o = get_obj(key, tex, alpha) if not pref.startswith("ext_gears") else get_obj(key + "_" + slug(tex), tex, alpha)
-        hdr = []
+        ga = grgb = None
+        if alpha:
+            mt = mats_all[dr["ml"]][dr["mat"]]; ga = round(mt[3], 2)
+            grgb = tuple(int(max(0, min(1, c)) * 255) for c in mt[:3])
+            pref = ("ext_glass" if model == 0 else "int_glass") + "_" + slug(tex) + "_%02d" % int(ga * 100)
+            uvmap = (lambda u, v: (0.5, 0.5)) if tex == "NONE" else None
+        key = pref
+        o = get_obj(key, tex, alpha, glass_a=ga, glass_rgb=grgb) if not pref.startswith("ext_gears") else get_obj(key + "_" + slug(tex), tex, alpha)
+        hdr = []; ftr = []
+        if model == 1 and dr["mr"] >= 0 and dr.get("mrl"):
+            if dr["mrl"] not in mr_cache: mr_cache[dr["mrl"]] = mouse_rects(m, dr["mrl"])
+            ev, script = mr_cache[dr["mrl"]].get(dr["mr"], (0, ""))
+            pts = [mdl8.apply(dr["M"], *m.vertex(dr["vl"], dr["base"] + i)[:3]) for i in set(dr["idx"])]
+            px = sum(p[0] for p in pts) / len(pts) * UNIT
+            mp = manip_for(ev, script, px, engine_of_x(ev, px))
+            if mp:
+                hdr, ftr = mp, ["ATTR_manip_none"]
+                manifest["clickables"].append(dict(rec, event=hex(ev), script=script[:80], manip=mp[0]))
+            else:
+                manifest["clickables_unmapped"].append(dict(rec, event=hex(ev), script=script[:80]))
         if gear_c: manifest["gear"].append(dict(rec, var=hex(gear_c[-1][1])))
         if anims: manifest["todo_anim"].append(dict(rec, obj=o.name, anim_keys=[a[2] for a in anims]))
-        o.add_group(tri_vertices(m, dr, uvmap), header=hdr)
+        o.add_group(tri_vertices(m, dr, uvmap), header=hdr, footer=ftr)
 
-    # --- props: one object, per-engine rotation around the hub axis
-    props = [dr for dr in m.draws if "_piv" in dr]
-    if props:
+    # --- props: one object per scope (ext = outside view, vcx = seen from the cockpit)
+    for scope, tname in (("ext", "DVIGATELI.BMP"), ("vcx", "VC_DVIGATELI.BMP")):
+        props = [dr for dr in m.draws if dr.get("_scope") == scope]
+        if not props: continue
         hubs = sorted({round(dr["_piv"][0], 1) for dr in props})
-        po = Obj8("ext_props", slug("DVIGATELI.BMP") + ".png")
-        src = find_tex(texdir, "DVIGATELI.BMP"); tex_needed[po.tex] = (src, False)
+        po = Obj8(scope + "_props", slug(tname) + ".png")
+        src = find_tex(texdir, tname); tex_needed[po.tex] = (src, False)
         for dr in props:
             eng = min(range(len(hubs)), key=lambda i: abs(hubs[i] - dr["_piv"][0]))
             px, py, pz = dr["_piv"]
@@ -218,8 +323,8 @@ def main():
                    "ANIM_rotate %.4f %.4f %.4f 0 360 0 360 sim/flightmodel2/engines/prop_rotation_angle_deg[%d]" % (dr["_axis"] + (eng,)),
                    "ANIM_trans %.4f %.4f %.4f %.4f %.4f %.4f 0 0 no_ref" % (-px, -py, -pz, -px, -py, -pz)]
             po.add_group(tri_vertices(m, dr), header=hdr, footer=["ANIM_end"])
-        objs["ext_props"] = po
-        manifest["prop_hubs_x"] = hubs
+        objs[scope + "_props"] = po
+        manifest["prop_hubs_x_" + scope] = hubs
 
     # --- write objects
     for key, o in objs.items():
@@ -234,8 +339,15 @@ def main():
     # --- textures
     for png, (src, keep_alpha) in tex_needed.items():
         if not src: continue
+        if src == "TINT":
+            rgb, a = keep_alpha
+            Image.new("RGBA", (16, 16), rgb + (int(a * 255),)).save(os.path.join(objdir, png))
+            manifest["textures"][png] = dict(source="material tint", alpha=a); continue
         im = fsb.convert(src)
-        if not keep_alpha: im = im.convert("RGB")
+        if keep_alpha is False:
+            im = im.convert("RGB")
+        else:   # glass: FS material alpha is the transparency, texture alpha was a reflection mask
+            im = im.convert("RGB").convert("RGBA"); im.putalpha(int(keep_alpha * 255))
         im.save(os.path.join(objdir, png))
         manifest["textures"][png] = dict(source=os.path.basename(src), alpha=keep_alpha)
     pim = Image.new("RGB", (64, 64), (180, 180, 180))

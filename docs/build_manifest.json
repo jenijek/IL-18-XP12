@@ -78,10 +78,10 @@
    "texture": "fs_colors.png",
    "lit": null
   },
-  "objects/vcx_il_188_t_glass.obj": {
+  "objects/int_glass_il_188_t_27.obj": {
    "tris": 98,
    "verts": 130,
-   "texture": "il_188_t_a.png",
+   "texture": "il_188_t_glass27.png",
    "lit": null
   },
   "il-18_cockpit.obj": {
@@ -90,16 +90,10 @@
    "texture": "objects/panel_blank.png",
    "lit": null
   },
-  "objects/int_none_glass.obj": {
+  "objects/int_glass_none_77.obj": {
    "tris": 32,
    "verts": 68,
-   "texture": "fs_colors.png",
-   "lit": null
-  },
-  "objects/vcx_prop_18s_glass.obj": {
-   "tris": 248,
-   "verts": 264,
-   "texture": "prop_18s_a.png",
+   "texture": "glass_tint_46b5b8_c4.png",
    "lit": null
   },
   "objects/int_vk_22rd.obj": {
@@ -121,8 +115,8 @@
    "lit": "vk_22_prav_l.png"
   },
   "objects/vcx_vc_dvigateli.obj": {
-   "tris": 14783,
-   "verts": 11663,
+   "tris": 7175,
+   "verts": 6315,
    "texture": "vc_dvigateli.png",
    "lit": null
   },
@@ -204,10 +198,10 @@
    "texture": "fyz22_3.png",
    "lit": null
   },
-  "objects/ext_il_18_t_glass.obj": {
+  "objects/ext_glass_il_18_t_80.obj": {
    "tris": 96,
    "verts": 128,
-   "texture": "il_18_t_a.png",
+   "texture": "il_18_t_glass80.png",
    "lit": "il_18_l.png"
   },
   "objects/ext_none.obj": {
@@ -347,9 +341,63 @@
    "verts": 4702,
    "texture": "dvigateli.png",
    "lit": null
+  },
+  "objects/vcx_props.obj": {
+   "tris": 6384,
+   "verts": 4696,
+   "texture": "vc_dvigateli.png",
+   "lit": null
   }
  },
  "skipped": [
+  {
+   "group": "0x4b54ce",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x4b5a4a",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x4b8172",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x4b85fe",
+   "tex": "PROP_18S.BMP",
+   "tris": 62,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x4821ca",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 306,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x47c880",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 306,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x479364",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 306,
+   "why": "fs prop blur/else variant"
+  },
+  {
+   "group": "0x4737a4",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 306,
+   "why": "fs prop blur/else variant"
+  },
   {
    "group": "0x236a88",
    "tex": "PROP_18S.BMP",
@@ -424,6 +472,414 @@
   }
  ],
  "props": [
+  {
+   "group": "0x482906",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 306,
+   "var": "0xfa",
+   "slow": false,
+   "pivot": [
+    9.048,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47d6f8",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 658,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.048,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47e878",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.048,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47ee42",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.048,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47f40c",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.048,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47f9d6",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xfa",
+   "slow": true,
+   "pivot": [
+    9.048,
+    0.515,
+    -4.929
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47cfbc",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 306,
+   "var": "0xf6",
+   "slow": false,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47a1dc",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 658,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47b35c",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47b926",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47bef0",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47c4ba",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf6",
+   "slow": true,
+   "pivot": [
+    -4.532,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x479aa0",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 306,
+   "var": "0xf2",
+   "slow": false,
+   "pivot": [
+    4.516,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x476cc0",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 658,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.516,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x477e40",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.516,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47840a",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.516,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x4789d4",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.516,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x478f9e",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xf2",
+   "slow": true,
+   "pivot": [
+    4.516,
+    0.265,
+    -5.797
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x476584",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 306,
+   "var": "0xee",
+   "slow": false,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x473ee0",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 658,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x475060",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x47562a",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x475bf4",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "group": "0x4761be",
+   "tex": "VC_DVIGATELI.BMP",
+   "tris": 158,
+   "var": "0xee",
+   "slow": true,
+   "pivot": [
+    -9.085,
+    0.515,
+    -4.939
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
   {
    "group": "0x2126bc",
    "tex": "DVIGATELI.BMP",
@@ -1070,13 +1526,13 @@
    "source": "vk22st rt_L.bmp",
    "alpha": false
   },
-  "il_188_t_a.png": {
+  "il_188_t_glass27.png": {
    "source": "IL-188_t.bmp",
-   "alpha": true
+   "alpha": 0.27
   },
-  "prop_18s_a.png": {
-   "source": "prop_18s.bmp",
-   "alpha": true
+  "glass_tint_46b5b8_c4.png": {
+   "source": "material tint",
+   "alpha": 0.77
   },
   "vk_22rd.png": {
    "source": "vk 22rd.bmp",
@@ -1170,9 +1626,9 @@
    "source": "Fyz22_3.bmp",
    "alpha": false
   },
-  "il_18_t_a.png": {
+  "il_18_t_glass80.png": {
    "source": "IL-18_t.bmp",
-   "alpha": true
+   "alpha": 0.8
   },
   "il_18_l.png": {
    "source": "IL-18_L.bmp",
@@ -4425,150 +4881,6 @@
    ]
   },
   {
-   "group": "0x47e878",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x47ee42",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x47f40c",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x47f9d6",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x47b35c",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x47b926",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x47bef0",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x47c4ba",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x477e40",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x47840a",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x4789d4",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x478f9e",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x475060",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x47562a",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x475bf4",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
-   "group": "0x4761be",
-   "tex": "VC_DVIGATELI.BMP",
-   "tris": 158,
-   "obj": "vcx_vc_dvigateli",
-   "anim_keys": [
-    360
-   ]
-  },
-  {
    "group": "0x472e00",
    "tex": "TEXTURE_VC_22 SALON GENER_T.BMP",
    "tris": 75,
@@ -5866,7 +6178,613 @@
    ]
   }
  ],
- "prop_hubs_x": [
+ "clickables": [
+  {
+   "group": "0x49f2b0",
+   "tex": "VK BT22_T.BMP",
+   "tris": 32,
+   "event": "0x3131",
+   "script": "",
+   "manip": "ATTR_manip_command hand sim/flight_controls/landing_gear_toggle Кран шасси"
+  },
+  {
+   "group": "0x4a66fe",
+   "tex": "VK VERH.BMP",
+   "tris": 20,
+   "event": "0x3311",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/switches/avionics_power_on Питание радиооборудования"
+  },
+  {
+   "group": "0x4a89c6",
+   "tex": "VK VERN1.BMP",
+   "tris": 43,
+   "event": "0x0",
+   "script": "(M:Event) 'LeftSingle' scmp 0 ==      if{ (L:Wiper, enum) -- 0 max (>L:Wiper, en",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/wiper_switch Стеклоочиститель"
+  },
+  {
+   "group": "0x4ac6c0",
+   "tex": "VK VTORAYA MESTA_T.BMP",
+   "tris": 18,
+   "event": "0x3301",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/switches/navigation_lights_on АНО"
+  },
+  {
+   "group": "0x4ac744",
+   "tex": "VK VTORAYA MESTA_T.BMP",
+   "tris": 18,
+   "event": "0x3307",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/switches/beacon_on Маяк"
+  },
+  {
+   "group": "0x49ac82",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x31fc",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/engine/actuators/mixture_ratio[3] Стоп-кран двигателя 4"
+  },
+  {
+   "group": "0x49ab6e",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x31fb",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/engine/actuators/mixture_ratio[2] Стоп-кран двигателя 3"
+  },
+  {
+   "group": "0x49aa5a",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x31fa",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/engine/actuators/mixture_ratio[1] Стоп-кран двигателя 2"
+  },
+  {
+   "group": "0x49a946",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x31f9",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/engine/actuators/mixture_ratio[0] Стоп-кран двигателя 1"
+  },
+  {
+   "group": "0x49a832",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x32e8",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/engine/actuators/fuel_pump_on[0] Топливный насос двигателя 1"
+  },
+  {
+   "group": "0x49a71e",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x32e8",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/engine/actuators/fuel_pump_on[1] Топливный насос двигателя 2"
+  },
+  {
+   "group": "0x49a60a",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x32e8",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/engine/actuators/fuel_pump_on[2] Топливный насос двигателя 3"
+  },
+  {
+   "group": "0x49a4f6",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x32e8",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/engine/actuators/fuel_pump_on[3] Топливный насос двигателя 4"
+  },
+  {
+   "group": "0x49a3e2",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x0",
+   "script": "(L:radiator0_switch, bool) ! (>L:radiator0_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/engine/oil_radiator_1 Створки маслорадиатора 1"
+  },
+  {
+   "group": "0x49a2ce",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x0",
+   "script": "(L:radiator1_switch, bool) ! (>L:radiator1_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/engine/oil_radiator_2 Створки маслорадиатора 2"
+  },
+  {
+   "group": "0x49a1ba",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x0",
+   "script": "(L:radiator2_switch, bool) ! (>L:radiator2_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/engine/oil_radiator_3 Створки маслорадиатора 3"
+  },
+  {
+   "group": "0x49a0a6",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x0",
+   "script": "(L:radiator3_switch, bool) ! (>L:radiator3_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/engine/oil_radiator_4 Створки маслорадиатора 4"
+  },
+  {
+   "group": "0x499f92",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x312a",
+   "script": "\u0003",
+   "manip": "ATTR_manip_command_knob rotate_small sim/flight_controls/rudder_trim_right sim/flight_controls/rudder_trim_left Триммер руля направления"
+  },
+  {
+   "group": "0x499e7e",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x3129",
+   "script": "\u0001",
+   "manip": "ATTR_manip_command_knob rotate_small sim/flight_controls/aileron_trim_right sim/flight_controls/aileron_trim_left Триммер элеронов"
+  },
+  {
+   "group": "0x499cfe",
+   "tex": "VK 2218_T.BMP",
+   "tris": 60,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x499ae2",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "event": "0x0",
+   "script": "(L:lightwing, bool) ! (>L:lightwing, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/lights/wing_light_extend Выпуск фар в крыле"
+  },
+  {
+   "group": "0x499a5e",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "event": "0x0",
+   "script": "(L:lightfuselage, bool) ! (>L:lightfuselage, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/lights/fuselage_light_extend Выпуск фар фюзеляжа"
+  },
+  {
+   "group": "0x4998ce",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "event": "0x3311",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/switches/avionics_power_on Питание радиооборудования"
+  },
+  {
+   "group": "0x4993a8",
+   "tex": "VK 2218_T.BMP",
+   "tris": 66,
+   "event": "0x0",
+   "script": "(L:cabbinedoor_switch, bool) ! (>L:cabbinedoor_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/doors/cabin_door Дверь кабины экипажа"
+  },
+  {
+   "group": "0x49969c",
+   "tex": "VK 2218_T.BMP",
+   "tris": 64,
+   "event": "0x0",
+   "script": "(L:cabbinedoor_switch, bool) ! (>L:cabbinedoor_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/doors/cabin_door Дверь кабины экипажа"
+  },
+  {
+   "group": "0x49750c",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "event": "0x3302",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/switches/landing_lights_on Фары посадочные"
+  },
+  {
+   "group": "0x49737c",
+   "tex": "VK 2218_T.BMP",
+   "tris": 18,
+   "event": "0x3306",
+   "script": "",
+   "manip": "ATTR_manip_toggle hand 1 0 sim/cockpit2/switches/taxi_light_on Фары рулёжные"
+  },
+  {
+   "group": "0x490d44",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x0",
+   "script": "(L:ladder_switch, bool) ! (>L:ladder_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/doors/ladder Трап"
+  },
+  {
+   "group": "0x490c30",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x0",
+   "script": "(L:reardoor_switch, bool) ! (>L:reardoor_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/doors/rear_door Задняя дверь"
+  },
+  {
+   "group": "0x490b1c",
+   "tex": "VK 2218_T.BMP",
+   "tris": 42,
+   "event": "0x0",
+   "script": "(L:cargohatch_switch, bool) ! (>L:cargohatch_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/doors/cargo_hatch Багажный люк"
+  },
+  {
+   "group": "0x48c3f2",
+   "tex": "VK 22 PRAV_T.BMP",
+   "tris": 500,
+   "event": "0x3128",
+   "script": "",
+   "manip": "ATTR_manip_command_knob rotate_small sim/flight_controls/pitch_trim_up sim/flight_controls/pitch_trim_down Триммер руля высоты"
+  },
+  {
+   "group": "0x472c54",
+   "tex": "TEXTURE_VC_22 SALON GENER_T.BMP",
+   "tris": 68,
+   "event": "0x0",
+   "script": "(L:reardoor_switch, bool) ! (>L:reardoor_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/doors/rear_door Задняя дверь"
+  },
+  {
+   "group": "0x466340",
+   "tex": "STURVAL.BMP",
+   "tris": 208,
+   "event": "0x31a3",
+   "script": "\n×#CGENERAL ENG THROTTLE LEVER POSITION:3#percent",
+   "manip": "ATTR_manip_drag_axis hand 0.000 0.030 -0.110 0 1 sim/cockpit2/engine/actuators/throttle_ratio[2] РУД двигателя 3"
+  },
+  {
+   "group": "0x465e48",
+   "tex": "STURVAL.BMP",
+   "tris": 208,
+   "event": "0x31a4",
+   "script": "\n×#CGENERAL ENG THROTTLE LEVER POSITION:4#percent",
+   "manip": "ATTR_manip_drag_axis hand 0.000 0.030 -0.110 0 1 sim/cockpit2/engine/actuators/throttle_ratio[3] РУД двигателя 4"
+  },
+  {
+   "group": "0x465950",
+   "tex": "STURVAL.BMP",
+   "tris": 208,
+   "event": "0x31a2",
+   "script": "\n×#CGENERAL ENG THROTTLE LEVER POSITION:2#percent",
+   "manip": "ATTR_manip_drag_axis hand 0.000 0.030 -0.110 0 1 sim/cockpit2/engine/actuators/throttle_ratio[1] РУД двигателя 2"
+  },
+  {
+   "group": "0x465458",
+   "tex": "STURVAL.BMP",
+   "tris": 208,
+   "event": "0x31a1",
+   "script": "\n×#CGENERAL ENG THROTTLE LEVER POSITION:1#percent",
+   "manip": "ATTR_manip_drag_axis hand 0.000 0.030 -0.110 0 1 sim/cockpit2/engine/actuators/throttle_ratio[0] РУД двигателя 1"
+  },
+  {
+   "group": "0x45f102",
+   "tex": "PEREPLET_T.BMP",
+   "tris": 90,
+   "event": "0x33d9",
+   "script": "",
+   "manip": "ATTR_manip_command_switch_up_down up_down sim/flight_controls/flaps_up sim/flight_controls/flaps_down Кран закрылков"
+  },
+  {
+   "group": "0x45dd6a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45de42",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45df1a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45dff2",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e0ca",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e1a2",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e27a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e352",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e42a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e502",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e5da",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e6b2",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e78a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e862",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45e93a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45ea12",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45eaea",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45ebc2",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45ec9a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45ed72",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45ee4a",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45ef22",
+   "tex": "PEREPLET1_T.BMP",
+   "tris": 2,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45bb84",
+   "tex": "IL-38_KRILO_T.BMP",
+   "tris": 28,
+   "event": "0x0",
+   "script": "(L:shtorka, bool) ! (>L:shtorka, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_left Шторка левая"
+  },
+  {
+   "group": "0x45bac4",
+   "tex": "IL-38_KRILO_T.BMP",
+   "tris": 28,
+   "event": "0x0",
+   "script": "(L:shtorkaprav, bool) ! (>L:shtorkaprav, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/cockpit/curtain_right Шторка правая"
+  },
+  {
+   "group": "0x4b88d2",
+   "tex": "IL-38_KRILO_T.BMP",
+   "tris": 24,
+   "event": "0x3129",
+   "script": "\u0001",
+   "manip": "ATTR_manip_command_knob rotate_small sim/flight_controls/aileron_trim_right sim/flight_controls/aileron_trim_left Триммер элеронов"
+  },
+  {
+   "group": "0x457c82",
+   "tex": "FYZZ_1.BMP",
+   "tris": 31,
+   "event": "0x0",
+   "script": "(L:lightwing, bool) ! (>L:lightwing, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/lights/wing_light_extend Выпуск фар в крыле"
+  },
+  {
+   "group": "0x457bb0",
+   "tex": "FYZZ_1.BMP",
+   "tris": 31,
+   "event": "0x0",
+   "script": "(L:lightwing, bool) ! (>L:lightwing, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/lights/wing_light_extend Выпуск фар в крыле"
+  },
+  {
+   "group": "0x45746a",
+   "tex": "NONE",
+   "tris": 80,
+   "event": "0x3131",
+   "script": "",
+   "manip": "ATTR_manip_command hand sim/flight_controls/landing_gear_toggle Кран шасси"
+  },
+  {
+   "group": "0x457272",
+   "tex": "NONE",
+   "tris": 80,
+   "event": "0x3131",
+   "script": "",
+   "manip": "ATTR_manip_command hand sim/flight_controls/landing_gear_toggle Кран шасси"
+  },
+  {
+   "group": "0x456dd8",
+   "tex": "NONE",
+   "tris": 30,
+   "event": "0x3128",
+   "script": "",
+   "manip": "ATTR_manip_command_knob rotate_small sim/flight_controls/pitch_trim_up sim/flight_controls/pitch_trim_down Триммер руля высоты"
+  },
+  {
+   "group": "0x456bd4",
+   "tex": "NONE",
+   "tris": 68,
+   "event": "0x0",
+   "script": "(L:radiator3_switch, bool) ! (>L:radiator3_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/engine/oil_radiator_4 Створки маслорадиатора 4"
+  },
+  {
+   "group": "0x456acc",
+   "tex": "NONE",
+   "tris": 40,
+   "event": "0x0",
+   "script": "(L:radiator2_switch, bool) ! (>L:radiator2_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/engine/oil_radiator_3 Створки маслорадиатора 3"
+  },
+  {
+   "group": "0x45691c",
+   "tex": "NONE",
+   "tris": 68,
+   "event": "0x0",
+   "script": "(L:radiator0_switch, bool) ! (>L:radiator0_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/engine/oil_radiator_1 Створки маслорадиатора 1"
+  },
+  {
+   "group": "0x456814",
+   "tex": "NONE",
+   "tris": 40,
+   "event": "0x0",
+   "script": "(L:radiator1_switch, bool) ! (>L:radiator1_switch, bool)",
+   "manip": "ATTR_manip_toggle hand 1 0 il-18/engine/oil_radiator_2 Створки маслорадиатора 2"
+  }
+ ],
+ "clickables_unmapped": [
+  {
+   "group": "0x4a9420",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 61,
+   "event": "0x0",
+   "script": ""
+  },
+  {
+   "group": "0x4a9aa0",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 61,
+   "event": "0x0",
+   "script": ""
+  },
+  {
+   "group": "0x4aa120",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 61,
+   "event": "0x0",
+   "script": ""
+  },
+  {
+   "group": "0x4aa7a0",
+   "tex": "VK VERN22_T.BMP",
+   "tris": 61,
+   "event": "0x0",
+   "script": ""
+  }
+ ],
+ "prop_hubs_x_ext": [
+  -9.1,
+  -4.5,
+  4.5,
+  9.0
+ ],
+ "prop_hubs_x_vcx": [
   -9.1,
   -4.5,
   4.5,

@@ -36,3 +36,21 @@ drf_pwr = {
   bus_ac115v = cGPf(pfx.."power/bus_AC_115_volt", 115),
   bus_ac36v  = cGPf(pfx.."power/bus_AC_36_volt", 36),
 }
+
+-- 3D cockpit click zones (ATTR_manip_toggle in il-18_cockpit.obj, converted from the FS9 VC mouse rects).
+-- Raw inputs: 0/1 toggled by the manipulators; animations and logic will read them (Hard Rule 1: frozen names).
+drf_click = {
+  curtain_left      = cGPi(pfx.."cockpit/curtain_left"),
+  curtain_right     = cGPi(pfx.."cockpit/curtain_right"),
+  wiper_switch      = cGPi(pfx.."cockpit/wiper_switch"),
+  cabin_door        = cGPi(pfx.."doors/cabin_door"),
+  cargo_hatch       = cGPi(pfx.."doors/cargo_hatch"),
+  ladder            = cGPi(pfx.."doors/ladder"),
+  rear_door         = cGPi(pfx.."doors/rear_door"),
+  oil_radiator_1    = cGPi(pfx.."engine/oil_radiator_1"),
+  oil_radiator_2    = cGPi(pfx.."engine/oil_radiator_2"),
+  oil_radiator_3    = cGPi(pfx.."engine/oil_radiator_3"),
+  oil_radiator_4    = cGPi(pfx.."engine/oil_radiator_4"),
+  fuselage_light_ext = cGPi(pfx.."lights/fuselage_light_extend"),
+  wing_light_ext     = cGPi(pfx.."lights/wing_light_extend"),
+}
