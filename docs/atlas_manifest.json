@@ -1,0 +1,117 @@
+{
+ "pages": {
+  "ext_atlas1": {
+   "0,0": "dvigateli.png",
+   "1,0": "stoiki.png",
+   "0,1": "texture_vc_22_saion_t.png",
+   "1,1": "texture_kil_22_t.png"
+  },
+  "ext_atlas2": {
+   "0,0": "fs_colors.png",
+   "1,0": "texture.png",
+   "0,1": "il_22_krilo.png",
+   "1,1": "vk_22rd.png"
+  },
+  "ext_atlas3": {
+   "0,0": "fyz22_1.png",
+   "1,0": "fyzz_1.png",
+   "0,1": "il_38_krilo_t.png",
+   "1,1": "fyz22_4.png"
+  },
+  "ext_atlas4": {
+   "0,0": "fyz22_3.png",
+   "1,0": "fyzz_4.png",
+   "0,1": "vk_kozir.png",
+   "1,1": "texture_kil_38_t.png"
+  },
+  "ext_atlas5": {
+   "0,0": "fyz22_2.png",
+   "1,0": "vk22_prav_t.png"
+  },
+  "glass_atlas1": {
+   "0,0": "il_18_t_a.png"
+  },
+  "int_atlas1": {
+   "0,0": "vk_2218_t.png",
+   "1,0": "texture_vc_22_saion_t.png",
+   "0,1": "fs_colors.png",
+   "1,1": "vk_verh.png"
+  },
+  "int_atlas2": {
+   "0,0": "sturval.png",
+   "1,0": "vk_22rd.png",
+   "0,1": "vk_22_prav_t.png",
+   "1,1": "il_18_over_t.png"
+  },
+  "int_atlas3": {
+   "0,0": "pereplet1_t.png",
+   "1,0": "vk_vern22_t.png",
+   "0,1": "vk_vtoraya_mesta_t.png",
+   "1,1": "pereplet_t.png"
+  },
+  "int_atlas4": {
+   "0,0": "st_rt_t.png",
+   "1,0": "vk_bt22_t.png",
+   "0,1": "texture_vc_22_salon_gener_t.png",
+   "1,1": "vk_kozir.png"
+  },
+  "int_atlas5": {
+   "0,0": "vk_vern1.png",
+   "1,0": "vk_over22_t.png",
+   "0,1": "vk_vtoraya_mesta.png",
+   "1,1": "vk_vtoray1_t.png"
+  },
+  "int_atlas6": {
+   "0,0": "vk22_kozir.png",
+   "1,0": "vk22st_rt_t.png",
+   "0,1": "vk22_t.png",
+   "1,1": "rainsector.png"
+  }
+ },
+ "objects": {
+  "ext_part1.obj": 34238,
+  "ext_part3.obj": 6397,
+  "ext_part5.obj": 83,
+  "ext_part4.obj": 1058,
+  "glass_part1.obj": 96,
+  "ext_part2.obj": 15372,
+  "int_part2.obj": 7824,
+  "int_part1.obj": 24726,
+  "int_part3.obj": 3892,
+  "int_part6.obj": 167,
+  "int_part4.obj": 1693,
+  "int_part5.obj": 544
+ },
+ "tile_objects": [],
+ "liveries": {
+  "Aeroflot USSR CCCP-75598": [
+   "ext_atlas1",
+   "ext_atlas2",
+   "ext_atlas3",
+   "ext_atlas4",
+   "ext_atlas5"
+  ],
+  "Aeroflot Polar CCCP-75449": [
+   "ext_atlas1",
+   "ext_atlas2",
+   "ext_atlas3",
+   "ext_atlas4",
+   "ext_atlas5",
+   "glass_atlas1"
+  ],
+  "Aeroflot CCCP-75499": [
+   "ext_atlas1",
+   "ext_atlas2",
+   "ext_atlas3",
+   "ext_atlas4",
+   "ext_atlas5"
+  ],
+  "Air Koryo P-835": [
+   "ext_atlas1",
+   "ext_atlas2",
+   "ext_atlas3",
+   "ext_atlas4",
+   "ext_atlas5"
+  ]
+ }
+}

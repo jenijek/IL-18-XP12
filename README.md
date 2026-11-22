@@ -11,9 +11,10 @@ An-24RV-CE (LincolnCFCruz).
 
 | Что | Состояние |
 |---|---|
-| Геометрия снаружи (58 760 треуг.) | извлечена из `IL-18.mdl`, 25 OBJ8 в `objects/ext_*.obj`, стоит в исходной позе |
-| Винты | `objects/ext_props.obj`: 3D-лопасти и коки 4 двигателей, вращаются от `prop_rotation_angle_deg[i]`; при `prop_is_disc` лопасти скрыты, диск рисует X-Plane |
-| Виртуальная кабина (61 749 треуг.) | `objects/int_*.obj` + `il-18_cockpit.obj` |
+| Геометрия снаружи (58 760 треуг.) | извлечена из `IL-18.mdl`; 5 объектов `objects/ext_part*.obj` + стёкла `glass_part1.obj`, стоит в исходной позе |
+| Винты | внутри `ext_part*.obj` (отдельные ANIM-группы): 3D-лопасти и коки 4 двигателей, вращаются от `prop_rotation_angle_deg[i]`; при `prop_is_disc` лопасти скрыты, диск рисует X-Plane |
+| Виртуальная кабина (61 749 треуг.) | 6 объектов `objects/int_part*.obj` + `il-18_cockpit.obj` |
+| Текстуры | атласы 2048×2048 DDS (DXT1/DXT5) с полной цепочкой мипмапов, карты PBR `*_nml.png` (NORMAL_METALNESS), ночные `*_lit.dds`; было 46 объектов и 54 текстуры, стало 12 объектов и 12 атласов |
 | Места под приборы | 165 приборов FS пересчитаны в координаты панели SASL3 2048×2048: `docs/gauges_panel_map.csv` (проверено на рендере `docs/previews/vc_panel_mapping_check.png`) |
 | Ливреи | по умолчанию — Аэрофлот RA-75498, ещё 4 в `liveries/` (в каждой лежат только отличающиеся текстуры) |
 | SASL3-плагин | SASL3 3.23.3 установлен; каркас `plugins/il-18/` (core, components, panel_windows, по-системные папки), `components = {}` пуст |
@@ -48,7 +49,7 @@ cd plugins/il-18/data/modules && texlua ../../../../tools/sasl_smoke.lua "$PWD"
 
 ```
 il-18_cockpit.obj        кабина: только лица приборов, ATTR_cockpit -> панель SASL3
-objects/                 ext_* (снаружи), int_* (кабина), vcx_* (копии наружных частей из ВК, в сборку не идут), ext_props
+objects/                 ext_part* (снаружи), int_part* (кабина), glass_part* (стёкла); атласы *_atlasN.dds/_nml.png/_lit.dds
 liveries/<имя>/objects/  текстуры, которыми ливрея отличается от исходной
 plugins/il-18/data/modules/   код SASL3 (см. CLAUDE.md)
 tools/                   конвейер FS9 -> X-Plane (повторяемый)

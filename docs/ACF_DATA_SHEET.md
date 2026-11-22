@@ -87,6 +87,7 @@ Vs без механизации 100 KIAS, с полной механизаци�
 Vmo 330 KIAS, Mmo 0.65. ⚠ Проверить по РЛЭ.
 
 ## Объекты для списка Misc Objects
-Все `objects/ext_*.obj` и `objects/ext_props.obj` — показывать снаружи и изнутри.
-Все `objects/int_*.obj` — только изнутри. `il-18_cockpit.obj` — объект кабины.
-`objects/vcx_*.obj` в acf **не подключать**: это копии наружных частей из ВК FS, в X-Plane их заменяют настоящие наружные объекты.
+- Снаружи и изнутри: `objects/ext_part1.obj` … `ext_part5.obj`, `objects/glass_part1.obj`.
+- Только изнутри: `objects/int_part1.obj` … `int_part6.obj`.
+- Объект кабины: `il-18_cockpit.obj`.
+Какие текстуры FS попали в какую ячейку атласа, записано в `docs/atlas_manifest.json`.
