@@ -163,8 +163,14 @@ class M:
     def anim_table(s, o):
         """Keyframe table of a BGL_ANIMATE_INDIRECT: found through the LOCAL_BASE_32 (0x89) just before it.
         Layout: dw type, real4 prev, real4[16] cached matrix, dw count, then count x (frame, 4 values)."""
-        if s.u16(o - 6) != 0x89: return None
-        t = o - 6 + s.s32(o - 4)
+        # The table address is LOCAL_BASE + the record's own offset (dw at +14). Several ANIMATE_INDIRECT
+        # records can follow one LOCAL_BASE back to back (translation then rotation, e.g. the flaps):
+        # walk back over them to the 0x89.
+        b = o
+        while s.u16(b - 6) != 0x89:
+            if s.u16(b - 30) != 0xAD: return None
+            b -= 30
+        t = b - 6 + s.s32(b - 4) + s.s32(o + 14)
         typ = s.u16(t); cnt = s.u16(t + 70)
         if typ not in (1, 3) or not 0 < cnt < 4000: return None
         sz = 20 if typ == 3 else 16

@@ -44,6 +44,11 @@ ANIM_DRIVE.update({
     0xA8: ("il-18/engine/oil_radiator_3", 0.0, 100.0, 0.0, 1.0),           # radiator2 = engine 3 (x +4.2)
     0xAC: ("il-18/engine/oil_radiator_4", 0.0, 100.0, 0.0, 1.0),           # radiator3 = engine 4 (x +8.8)
     0xC0: ("il-18/lights/wing_light_extend", 0.0, 100.0, 0.0, 1.0),        # (L:lightwing) 100 *
+    # Flaps: TRAILING EDGE FLAPS0 LEFT/RIGHT PERCENT, frame = percent. Each flap is a translation track
+    # (aft + down along the slot) then a rotation track (0..~30 deg); the rotation table follows the
+    # translation one under the same LOCAL_BASE (fixed in mdl8_extract.anim_table, 2026-11-23).
+    0xC8: ("sim/flightmodel2/controls/flap1_deploy_ratio", 0.0, 100.0, 0.0, 1.0),   # left flap
+    0xC4: ("sim/flightmodel2/controls/flap1_deploy_ratio", 0.0, 100.0, 0.0, 1.0),   # right flap
     0x160: ("il-18/cockpit/curtain_left", 0.0, 110.0, 0.0, 1.0),           # (L:shtorka) 110 *
     0xB8: ("sim/cockpit2/controls/gear_handle_down", 0.0, 100.0, 0.0, 1.0),  # GEAR HANDLE POSITION percent
     0xCC: ("sim/cockpit2/controls/flap_ratio", 50.0, 0.0, 0.0, 1.0),       # (2 - FLAPS HANDLE INDEX) * 25
