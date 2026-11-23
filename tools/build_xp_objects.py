@@ -335,6 +335,10 @@ def main():
             # FS9 rain-on-glass panes (shown by airspeed, DICT 0x174 RELATIVE WIND VELOCITY BODY Z): opaque untextured
             # quads over every window; X-Plane 12 draws its own rain on BLEND_GLASS + RAIN_scale -> drop them
             manifest["skipped"].append(dict(rec, why="fs rain-on-glass pane")); continue
+        if tex.upper().startswith("RAINSECTOR"):
+            # FS9 wiper-swept sector over the captain's windscreen (dark RAINSECTOR.BMP, shown with rain through a
+            # material alpha): opaque black in X-Plane. X-Plane 12 wipers clear its own rain -> drop it.
+            manifest["skipped"].append(dict(rec, why="fs wiper rain sector")); continue
         if model == 1 and tex == "PROP_18S.BMP":
             manifest["skipped"].append(dict(rec, why="fs prop blur disc (VC)")); continue
         alpha = translucent(dr)

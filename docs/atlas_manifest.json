@@ -78,8 +78,7 @@
    "1,1": "vk22st_rt_t.png"
   },
   "int_atlas8": {
-   "0,0": "rainsector.png",
-   "1,0": "vk22_t.png"
+   "0,0": "vk22_t.png"
   }
  },
  "objects": {
@@ -93,10 +92,10 @@
   "int_part4.obj": 4033,
   "int_part2.obj": 5952,
   "int_part5.obj": 1797,
-  "int_part8.obj": 26,
   "int_part1.obj": 36116,
   "int_part6.obj": 858,
   "int_part7.obj": 362,
+  "int_part8.obj": 13,
   "int_part3.obj": 1946
  },
  "tile_objects": [],
