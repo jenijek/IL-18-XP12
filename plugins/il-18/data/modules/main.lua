@@ -98,7 +98,7 @@ panel_windows {}
 -- ============================================================
 components = {
   -- ---- logic (no position) --------------------------------------------------
-  gear_logic {},                -- gear position, handle, ground lock (owns acf_gear_deploy)
+  gear_logic {},                -- X-Plane gear: approach-start handle down, handle / lock mirror
   gear_anim {},                 -- il-18/gear/retract for the gear OBJ animation
   prop_logic {},                -- propeller intermediate stop (АВ-68И)
   prop_anim {},                 -- stopped propellers turn to the parking angle (An-24 prop_anim)
