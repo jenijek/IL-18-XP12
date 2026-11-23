@@ -63,7 +63,10 @@ def wing_seg(a, i, root_xyz_m, croot_m, ctip_m, semilen_m, sweep_deg, dihed_deg,
     # aileron (stick left -> roll right, 2026-11-23).
     a[p + "_is_right_mult"] = -1.0 if left else 1.0
     a[p + "_part_y"] = y * FT
-    a[p + "_part_z"] = z * FT
+    # root_xyz_m is the root LEADING EDGE; X-Plane places a wing by its root QUARTER CHORD (An-24 template:
+    # PM geometry LE = _part_z - 0.25 * Croot). Until 2026-11-23 the LE went into _part_z: X-Plane put every
+    # surface a quarter chord FORWARD of the model (wing 1.4 m, tail 0.5-0.8 m) -> CG ~25 % MAC aft of intended.
+    a[p + "_part_z"] = (z + 0.25 * croot_m) * FT
     a[p + "_Croot"] = croot_m * FT; a[p + "_Ctip"] = ctip_m * FT
     a[p + "_semilen_SEG"] = semilen_m * FT
     a[p + "_sweep_design"] = sweep_deg

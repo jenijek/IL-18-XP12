@@ -11611,7 +11611,7 @@ P _wing/0/_part_tex 0
 P _wing/0/_part_the 0.000000000
 P _wing/0/_part_x -0.065616800
 P _wing/0/_part_y -1.004289576
-P _wing/0/_part_z -7.592202143
+P _wing/0/_part_z -2.990028673
 P _wing/0/_plan_ellipse_frac 0.000000000
 P _wing/0/_r_dim 14
 P _wing/0/_retract_max 0.000000000
@@ -13414,7 +13414,7 @@ P _wing/1/_part_tex 0
 P _wing/1/_part_the 0.000000000
 P _wing/1/_part_x 0.065616800
 P _wing/1/_part_y -1.004289576
-P _wing/1/_part_z -7.592202143
+P _wing/1/_part_z -2.990028673
 P _wing/1/_plan_ellipse_frac 0.000000000
 P _wing/1/_r_dim 14
 P _wing/1/_retract_max 0.000000000
@@ -15217,7 +15217,7 @@ P _wing/10/_part_tex 0
 P _wing/10/_part_the 0.000000000
 P _wing/10/_part_x 0.000000000
 P _wing/10/_part_y 8.530184000
-P _wing/10/_part_z 46.230837078
+P _wing/10/_part_z 48.873069136
 P _wing/10/_plan_ellipse_frac 0.000000000
 P _wing/10/_r_dim 14
 P _wing/10/_retract_max 0.000000000
@@ -17020,7 +17020,7 @@ P _wing/11/_part_tex 0
 P _wing/11/_part_the 0.000000000
 P _wing/11/_part_x 0.000000000
 P _wing/11/_part_y 8.530184000
-P _wing/11/_part_z 46.230837078
+P _wing/11/_part_z 46.255443378
 P _wing/11/_plan_ellipse_frac 0.000000000
 P _wing/11/_r_dim 14
 P _wing/11/_retract_max 0.000000000
@@ -18823,7 +18823,7 @@ P _wing/12/_part_tex 1
 P _wing/12/_part_the 0.000000000
 P _wing/12/_part_x -0.065616800
 P _wing/12/_part_y 3.475578613
-P _wing/12/_part_z 59.473347478
+P _wing/12/_part_z 60.354466956
 P _wing/12/_plan_ellipse_frac 0.000000000
 P _wing/12/_r_dim 14
 P _wing/12/_retract_max 0.000000000
@@ -20626,7 +20626,7 @@ P _wing/13/_part_tex 1
 P _wing/13/_part_the 0.000000000
 P _wing/13/_part_x 0.065616800
 P _wing/13/_part_y 3.475578613
-P _wing/13/_part_z 59.473347478
+P _wing/13/_part_z 60.354466956
 P _wing/13/_plan_ellipse_frac 0.000000000
 P _wing/13/_r_dim 14
 P _wing/13/_retract_max 0.000000000
@@ -22429,7 +22429,7 @@ P _wing/14/_part_tex 1
 P _wing/14/_part_the 0.000000000
 P _wing/14/_part_x 0.000000000
 P _wing/14/_part_y 8.530184000
-P _wing/14/_part_z 46.230837078
+P _wing/14/_part_z 46.255443378
 P _wing/14/_plan_ellipse_frac 0.000000000
 P _wing/14/_r_dim 14
 P _wing/14/_retract_max 0.000000000
@@ -24232,7 +24232,7 @@ P _wing/15/_part_tex 1
 P _wing/15/_part_the 0.000000000
 P _wing/15/_part_x 3.280840000
 P _wing/15/_part_y 3.475578613
-P _wing/15/_part_z 53.252538887
+P _wing/15/_part_z 53.277145187
 P _wing/15/_plan_ellipse_frac 0.000000000
 P _wing/15/_r_dim 14
 P _wing/15/_retract_max 0.000000000
@@ -26035,7 +26035,7 @@ P _wing/16/_part_tex 1
 P _wing/16/_part_the 0.000000000
 P _wing/16/_part_x -3.280840000
 P _wing/16/_part_y 3.475578613
-P _wing/16/_part_z 53.252538887
+P _wing/16/_part_z 53.277145187
 P _wing/16/_plan_ellipse_frac 0.000000000
 P _wing/16/_r_dim 14
 P _wing/16/_retract_max 0.000000000
@@ -27838,7 +27838,7 @@ P _wing/17/_part_tex 1
 P _wing/17/_part_the 0.000000000
 P _wing/17/_part_x -39.370080000
 P _wing/17/_part_y 1.055570056
-P _wing/17/_part_z 2.554351167
+P _wing/17/_part_z 3.259060388
 P _wing/17/_plan_ellipse_frac 0.000000000
 P _wing/17/_r_dim 14
 P _wing/17/_retract_max 0.000000000
@@ -29641,7 +29641,7 @@ P _wing/18/_part_tex 1
 P _wing/18/_part_the 0.000000000
 P _wing/18/_part_x 39.370080000
 P _wing/18/_part_y 1.055570056
-P _wing/18/_part_z 2.554351167
+P _wing/18/_part_z 3.259060388
 P _wing/18/_plan_ellipse_frac 0.000000000
 P _wing/18/_r_dim 14
 P _wing/18/_retract_max 0.000000000
@@ -31444,7 +31444,7 @@ P _wing/19/_part_tex 1
 P _wing/19/_part_the 0.000000000
 P _wing/19/_part_x 0.000000000
 P _wing/19/_part_y 8.530184000
-P _wing/19/_part_z 56.799765311
+P _wing/19/_part_z 58.357464175
 P _wing/19/_plan_ellipse_frac 0.000000000
 P _wing/19/_r_dim 14
 P _wing/19/_retract_max 0.000000000
@@ -33247,7 +33247,7 @@ P _wing/2/_part_tex 0
 P _wing/2/_part_the 0.000000000
 P _wing/2/_part_x -14.763780000
 P _wing/2/_part_y -0.233991484
-P _wing/2/_part_z -6.685522830
+P _wing/2/_part_z -2.818909015
 P _wing/2/_plan_ellipse_frac 0.000000000
 P _wing/2/_r_dim 14
 P _wing/2/_retract_max 0.000000000
@@ -35050,7 +35050,7 @@ P _wing/3/_part_tex 0
 P _wing/3/_part_the 0.000000000
 P _wing/3/_part_x 14.763780000
 P _wing/3/_part_y -0.233991484
-P _wing/3/_part_z -6.685522830
+P _wing/3/_part_z -2.818909015
 P _wing/3/_plan_ellipse_frac 0.000000000
 P _wing/3/_r_dim 14
 P _wing/3/_retract_max 0.000000000
@@ -36853,7 +36853,7 @@ P _wing/4/_part_tex 0
 P _wing/4/_part_the 0.000000000
 P _wing/4/_part_x -29.691602000
 P _wing/4/_part_y 0.548342517
-P _wing/4/_part_z -5.764676652
+P _wing/4/_part_z -2.645115612
 P _wing/4/_plan_ellipse_frac 0.000000000
 P _wing/4/_r_dim 14
 P _wing/4/_retract_max 0.000000000
@@ -38656,7 +38656,7 @@ P _wing/5/_part_tex 0
 P _wing/5/_part_the 0.000000000
 P _wing/5/_part_x 29.691602000
 P _wing/5/_part_y 0.548342517
-P _wing/5/_part_z -5.764676652
+P _wing/5/_part_z -2.645115612
 P _wing/5/_plan_ellipse_frac 0.000000000
 P _wing/5/_r_dim 14
 P _wing/5/_retract_max 0.000000000
@@ -40459,7 +40459,7 @@ P _wing/6/_part_tex 0
 P _wing/6/_part_the 0.000000000
 P _wing/6/_part_x -39.370080000
 P _wing/6/_part_y 1.055570056
-P _wing/6/_part_z -5.167644514
+P _wing/6/_part_z -3.237145594
 P _wing/6/_plan_ellipse_frac 0.000000000
 P _wing/6/_r_dim 14
 P _wing/6/_retract_max 0.000000000
@@ -42262,7 +42262,7 @@ P _wing/7/_part_tex 0
 P _wing/7/_part_the 0.000000000
 P _wing/7/_part_x 39.370080000
 P _wing/7/_part_y 1.055570056
-P _wing/7/_part_z -5.167644514
+P _wing/7/_part_z -3.237145594
 P _wing/7/_plan_ellipse_frac 0.000000000
 P _wing/7/_r_dim 14
 P _wing/7/_retract_max 0.000000000
@@ -44065,7 +44065,7 @@ P _wing/8/_part_tex 0
 P _wing/8/_part_the 0.000000000
 P _wing/8/_part_x -0.065616800
 P _wing/8/_part_y 3.475578613
-P _wing/8/_part_z 52.748820586
+P _wing/8/_part_z 54.429952309
 P _wing/8/_plan_ellipse_frac 0.000000000
 P _wing/8/_r_dim 14
 P _wing/8/_retract_max 0.000000000
@@ -45868,7 +45868,7 @@ P _wing/9/_part_tex 0
 P _wing/9/_part_the 0.000000000
 P _wing/9/_part_x 0.065616800
 P _wing/9/_part_y 3.475578613
-P _wing/9/_part_z 52.748820586
+P _wing/9/_part_z 54.429952309
 P _wing/9/_plan_ellipse_frac 0.000000000
 P _wing/9/_r_dim 14
 P _wing/9/_retract_max 0.000000000
