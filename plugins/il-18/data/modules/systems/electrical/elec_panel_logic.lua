@@ -16,7 +16,9 @@
     voltmeter           by the selector: АКК battery volts, ГС-24А APU generator, РОЗЕТ. ground power,
                         I..IV generator N (excited and turning), ШИНА ЗАПУСКА bus volts
     battery ammeter     battery_amps[0] (load, A)
-  Needles have a short lag (magneto-electric instruments, ~0.3 s).
+  Needles as on the An-24 (electric_panel_logic.lua): inertia NEEDLE_SPEED 6 /s, and while a generator turns its
+  ammeter needle trembles slightly from the commutator ripple (about 0.3 deg); the battery ammeter trembles while
+  any generator turns. Voltmeter: inertia only.
 
 --]]
 
@@ -32,7 +34,9 @@ local apu_run   = globalProperty("sim/cockpit2/electrical/APU_running")
 local apu_gen   = globalProperty("sim/cockpit2/electrical/APU_generator_on")
 
 local GEN_V = 28.5          -- ГСР regulated voltage, V
-local TAU   = 0.3           -- needle lag, s
+local NEEDLE_SPEED = 6.0    -- An-24 needle inertia: k = 6 * dt per frame
+local GEN_RIPPLE = 1.4      -- A, generator ammeter tremble span (0.44 deg/A on the 0..500 A dial -> ~0.3 deg)
+local BAT_RIPPLE = 1.0      -- A, battery ammeter (0.5 deg/A)
 
 local e = drf_elec
 local last = nil            -- switch and sim values seen on the previous frame
@@ -72,7 +76,7 @@ function onAirportLoaded() last = nil end
 function onPlaneLoaded() last = nil end
 
 local function lag(cur, target, dt)
-    return cur + (target - cur) * math.min(1, dt / TAU)
+    return cur + (target - cur) * math.min(1, NEEDLE_SPEED * dt)
 end
 
 function update()
@@ -107,10 +111,13 @@ function update()
     -- indications
     if dt <= 0 then return end
     local bus_v = get(bus_v_x)
+    local any_turning = false
     for i = 1, 4 do
         local turning = get(running[i]) ~= 0
         local feeding = get(e.gen_on[i]) == 1 and turning
+        any_turning = any_turning or turning
         needle.gen[i] = lag(needle.gen[i], feeding and math.max(0, get(gen_amp_x[i])) or 0, dt)
+        if feeding then needle.gen[i] = needle.gen[i] + (math.random() - 0.5) * GEN_RIPPLE end
         set(e.ind_gen_amp, needle.gen[i], i)
         set(e.ind_gen_lamp, (bus_v > 18 and not feeding) and 1 or 0, i)
     end
@@ -128,5 +135,6 @@ function update()
     set(e.ind_volt, needle.volt)
 
     needle.bat = lag(needle.bat, math.abs(get(bat_amp_x)), dt)
+    if any_turning and get(bat_on_x) ~= 0 then needle.bat = needle.bat + (math.random() - 0.5) * BAT_RIPPLE end
     set(e.ind_bat_amp, needle.bat)
 end
