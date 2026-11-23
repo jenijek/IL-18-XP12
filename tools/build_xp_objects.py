@@ -66,6 +66,29 @@ ANIM_DRIVE.update({
     0xB0: ("sim/cockpit2/controls/elevator_trim", 100.0, 0.0, -1.0, 1.0),  # ELEVATOR TRIM PCT * -0.5 + 50
     0xD0: ("sim/cockpit2/controls/yoke_pitch_ratio", 0.0, 100.0, -1.0, 1.0),  # frame 100 = column aft (checked)
     0x164: ("sim/cockpit2/controls/yoke_roll_ratio", 0.0, 100.0, -1.0, 1.0),  # frame 100 = wheel right (checked)
+    # --- cockpit switches of the FS9 VC (2026-11-24): the click zones already drive these datarefs; the levers
+    #     now move with them. FS9 L:var bool * N -> frame N = on (tables end at N-1 or N).
+    0x106: ("sim/cockpit2/switches/taxi_light_on", 0.0, 50.0, 0.0, 1.0),           # taxi lights
+    0x10E: ("sim/cockpit2/switches/landing_lights_on", 0.0, 50.0, 0.0, 1.0),       # landing lights
+    0x14E: ("sim/cockpit2/switches/navigation_lights_on", 0.0, 50.0, 0.0, 1.0),    # nav lights
+    0x152: ("sim/cockpit2/switches/beacon_on", 0.0, 50.0, 0.0, 1.0),               # beacon
+    0x116: ("sim/cockpit2/switches/avionics_power_on", 0.0, 10.0, 0.0, 1.0),       # radio power (bool 10 *)
+    0x11A: ("il-18/lights/fuselage_light_extend", 0.0, 1.0, 0.0, 1.0),             # fuselage lights (bool): switch + nose flaps
+    0x112: ("il-18/doors/cabin_door", 0.0, 100.0, 0.0, 1.0),                       # door handle
+    0x146: ("il-18/cockpit/wiper_switch", 0.0, 50.0, 0.0, 1.0),                    # wiper knob
+    0x132: ("sim/cockpit2/engine/actuators/fuel_pump_on[0]", 0.0, 50.0, 0.0, 1.0),  # fuel pumps 1-4
+    0x12E: ("sim/cockpit2/engine/actuators/fuel_pump_on[1]", 0.0, 50.0, 0.0, 1.0),
+    0x12A: ("sim/cockpit2/engine/actuators/fuel_pump_on[2]", 0.0, 50.0, 0.0, 1.0),
+    0x126: ("sim/cockpit2/engine/actuators/fuel_pump_on[3]", 0.0, 50.0, 0.0, 1.0),
+    0x136: ("sim/cockpit2/engine/actuators/mixture_ratio[0]", 0.0, 50.0, 0.0, 1.0),  # stop cocks 1-4
+    0x13A: ("sim/cockpit2/engine/actuators/mixture_ratio[1]", 0.0, 50.0, 0.0, 1.0),
+    0x13E: ("sim/cockpit2/engine/actuators/mixture_ratio[2]", 0.0, 50.0, 0.0, 1.0),
+    0x142: ("sim/cockpit2/engine/actuators/mixture_ratio[3]", 0.0, 50.0, 0.0, 1.0),
+    0x11E: ("sim/cockpit2/controls/aileron_trim", 0.0, 100.0, -1.0, 1.0),          # aileron trim knob
+    0x122: ("sim/cockpit2/controls/rudder_trim", 0.0, 100.0, -1.0, 1.0),           # rudder trim knob
+    0x14A: ("sim/cockpit2/controls/yoke_heading_ratio", 0.0, 100.0, -1.0, 1.0),    # rudder pedals
+    0x16C: ("sim/cockpit2/controls/left_brake_ratio", 0.0, 100.0, 0.0, 1.0),       # BRAKE LEFT POSITION percent
+    0x170: ("sim/cockpit2/controls/right_brake_ratio", 0.0, 100.0, 0.0, 1.0),      # BRAKE RIGHT POSITION percent
 })
 # FS9 POINT_VICALL variables (angles written by the sim) -> X-Plane surface deflections (acf wing indices):
 # (dataref, v_lo, v_hi, angle_lo, angle_hi, sign rule tested on the part itself)
