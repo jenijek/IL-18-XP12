@@ -165,11 +165,19 @@ def main():
     a["acf/_Vno_kts"] = 510 * KT; a["acf/_Vne_kts"] = 610 * KT; a["acf/_Mmo"] = 0.65
     a["acf/_Vmca_kts"] = 110.0                         # not in RLE ch.1 -- TODO from ch.5 / flight test
 
-    # ---- flaps (RLE: take-off 15, landing 30, >30 forbidden; travel <= 15 s with two motors)
+    # ---- flaps (RLE 1.1.2: S 27.15 m2, span 23.87 m incl. the fuselage, take-off 15, landing 30 (max);
+    #      TO book 4 ch.6: МПЗ-9А, full travel 14 s with both motors (28 s on one), retraction = extension).
+    #      Slotted flap with a deflector vane (RLE: "щель между крылом, дефлектором и закрылком").
+    #      FS9 model: x 1.15..11.9 per side, 0 -> 16 -> 31 deg (animated from flap1_deploy_ratio).
     a["acf/_flap_detents"] = 2
     for i, v in enumerate([0, 15, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]):
         a["acf/_flap1_dn/%d" % i] = float(v)
-    a["acf/_flap_ext_time"] = 15.0; a["acf/_flap_ret_time"] = 15.0      # flap chord ratio: set with the wing
+    a["acf/_flap_ext_time"] = 14.0; a["acf/_flap_ret_time"] = 14.0      # flap chord ratio: set with the wing
+    # Lift increment: RLE stall speeds at 64 t (fig. 1, idle): 248 / 228 / 208 km/h at 0 / 15 / 30
+    #   -> CLmax 1.54 / 1.83 / 2.19, airplane dCLmax(30) = 0.65; flapped area 93.2 of 140 m2 (0.666)
+    #   -> section dCL at full flap ~ 0.65 / 0.666 = 0.98. Drag/moment: typical slotted flap with vane at 30 deg.
+    #   Flight-test targets (docs/ACF_NOTES.md): stall 228 km/h at 15, 208 km/h at 30, 64 t, idle.
+    a["acf/_flap1_cl"] = 0.98; a["acf/_flap1_cd"] = 0.12; a["acf/_flap1_cm"] = -0.24
 
     # ---- control surface travel (RLE 1.1.2-1.1.3)
     a["acf/_ailn1_up"] = 20.0; a["acf/_ailn1_dn"] = 20.0
@@ -210,7 +218,9 @@ def main():
         sw = qc_sweep(LE(x0), LE(x1), cr, ct, x1 - x0)
         for side, i in ((True, 2 * seg), (False, 2 * seg + 1)):
             wing_seg(a, i, (x0, Yw(0.0) + (x0) * math.tan(math.radians(dihed)), LE(x0)), cr, ct, x1 - x0, sw, dihed, side)
-            set_elems(a, i, "_flap1", 0, 9 if seg < 3 else -1)
+            # flaps from the fuselage side (x 1.15, FS9 model / RLE span 23.87 m) to the aileron (x 12.0):
+            # centre-section elements 0-1 (x < 0.92, inside the fuselage) carry no flap
+            set_elems(a, i, "_flap1", 2 if seg == 0 else 0, 9 if seg < 3 else -1)
             seg_incid(a, i, x0, x1)
     for i, side in ((17, True), (18, False)):
         x0, x1 = AIL_IN, SEMI
@@ -219,8 +229,8 @@ def main():
         wing_seg(a, i, (x0, Yw(0.0) + x0 * math.tan(math.radians(dihed)), l0), cr, ct, x1 - x0,
                  qc_sweep(l0, l1, cr, ct, x1 - x0), dihed, side)
         seg_incid(a, i, x0, x1)
-    # flap chord ratio from the RLE flap area over the flapped span (0..12 m per side)
-    flapped = 2 * (C(0.0) + C(12.0)) / 2 * 12.0
+    # flap chord ratio from the RLE flap area over the flapped span (1.15..12 m per side)
+    flapped = 2 * (C(1.15) + C(12.0)) / 2 * (12.0 - 1.15)
     RLE["flap_crat"] = RLE["flap_area_m2"] / flapped
     a["acf/_flap1_cratR"] = RLE["flap_crat"]; a["acf/_flap1_cratT"] = RLE["flap_crat"]
     # MAC and CG limits (RLE 1.5, % MAC; X-Plane takes one forward / one aft limit -> 16 % and 26 %)
