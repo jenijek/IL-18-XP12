@@ -81,3 +81,9 @@ drf_gear = {
   handle  = cGPf(pfx.."gear/handle", 1),       -- gear control: 0 up, 1 down
   lock    = cGPfa(pfx.."gear/lock", 3),        -- 1 = leg locked in an end position
 }
+
+-- Propellers (owner: systems/powerplant/prop_logic.lua)
+drf_prop = {
+  stop    = cGPf(pfx.."prop/stop", 1),          -- промежуточный упор: 1 = props on the stop (engaged), 0 = removed
+  on_stop = cGPfa(pfx.."prop/on_stop", 4),      -- 1 = blade held by the stop (autorotation / low power in flight)
+}

@@ -100,6 +100,7 @@ components = {
   -- ---- logic (no position) --------------------------------------------------
   gear_logic {},                -- gear position, handle, ground lock (owns acf_gear_deploy)
   gear_anim {},                 -- il-18/gear/retract for the gear OBJ animation
+  prop_logic {},                -- propeller intermediate stop (АВ-68И)
   eng_instr_logic {},
 
   -- ---- 3D instruments, stage D batch 1 (FS9 STT artwork, docs/INSTRUMENTS_SOURCE.md) ----
