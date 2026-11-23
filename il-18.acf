@@ -18451,7 +18451,7 @@ P _wing/12/_incidence/7 -1.000000000
 P _wing/12/_incidence/8 -1.000000000
 P _wing/12/_incidence/9 -1.000000000
 P _wing/12/_incidence/count 10
-P _wing/12/_is_right_mult 1.000000000
+P _wing/12/_is_right_mult -1.000000000
 P _wing/12/_locked/0,0 0
 P _wing/12/_locked/0,1 0
 P _wing/12/_locked/0,10 0
@@ -20254,7 +20254,7 @@ P _wing/13/_incidence/7 -1.000000000
 P _wing/13/_incidence/8 -1.000000000
 P _wing/13/_incidence/9 -1.000000000
 P _wing/13/_incidence/count 10
-P _wing/13/_is_right_mult -1.000000000
+P _wing/13/_is_right_mult 1.000000000
 P _wing/13/_locked/0,0 0
 P _wing/13/_locked/0,1 0
 P _wing/13/_locked/0,10 0
@@ -27466,7 +27466,7 @@ P _wing/17/_incidence/7 2.117957746
 P _wing/17/_incidence/8 2.070774648
 P _wing/17/_incidence/9 2.023591549
 P _wing/17/_incidence/count 10
-P _wing/17/_is_right_mult 1.000000000
+P _wing/17/_is_right_mult -1.000000000
 P _wing/17/_locked/0,0 0
 P _wing/17/_locked/0,1 0
 P _wing/17/_locked/0,10 0
@@ -29269,7 +29269,7 @@ P _wing/18/_incidence/7 2.117957746
 P _wing/18/_incidence/8 2.070774648
 P _wing/18/_incidence/9 2.023591549
 P _wing/18/_incidence/count 10
-P _wing/18/_is_right_mult -1.000000000
+P _wing/18/_is_right_mult 1.000000000
 P _wing/18/_locked/0,0 0
 P _wing/18/_locked/0,1 0
 P _wing/18/_locked/0,10 0

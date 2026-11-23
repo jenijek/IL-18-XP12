@@ -7,9 +7,12 @@
   itself (it can no longer start a flight with the gear up and drop the aircraft on its belly).
 
     * flight start (first 5 s of X-Plane's flight timer, or after a plane / airport load):
-        AGL < 50 m           -> gear down and locked, handle down
-        approach (AGL < 1500 m, IAS < 400 km/h) -> handle down, gear extends normally
+        default (on the ground, on approach, AGL < 1500 m and IAS < 400 km/h, or not yet known)
+                             -> gear DOWN and locked at once, handle down
         higher / faster      -> gear up and locked, handle up
+      (until 2026-11-23 an approach start had the gear extending for 16 s and a ground start could
+       spend the first frames with the gear up -> the aircraft dropped and caught fire)
+    * a leg standing on the ground with the handle down is always fully down (no belly drop).
     * handle: X-Plane commands landing_gear_up / _down / _toggle (G key, joystick) are taken over and
       only set il-18/gear/handle (0 up, 1 down); X-Plane's handle datarefs follow it.
     * ground lock (TO Il-18V book 4, gear control): with the RIGHT main strut compressed, limit switch 602
@@ -30,8 +33,8 @@ local y_agl    = globalProperty("sim/flightmodel/position/y_agl")
 local ias      = globalProperty("sim/flightmodel/position/indicated_airspeed")
 
 local CYCLE = 16.0          -- s, full travel
-local pos = {1, 1, 1}
-for i = 1, 3 do pos[i] = (get(deploy[i]) < 0.5) and 0 or 1 end
+local pos = {1, 1, 1}                       -- gear down from the very first frame
+for i = 1, 3 do set(deploy[i], 1) end
 local started = false
 local t_last = 0
 
@@ -64,12 +67,12 @@ registerCommandHandler(findCommand("sim/flight_controls/landing_gear_toggle"), 0
 -- initial state for a flight start
 local function flight_start()
     local agl, v = get(y_agl), get(ias) * 1.852
-    if agl < 50 then
-        pos = {1, 1, 1}; set_handle(1)
-    elseif agl < 1500 and v < 400 then
-        pos = {0, 0, 0}; set_handle(1)          -- on final: gear coming down
+    local airborne_high = agl > 1500 or (agl > 50 and v > 400)
+    for i = 1, 3 do if get(on_gnd[i]) > 0.5 then airborne_high = false end end
+    if airborne_high then
+        pos = {0, 0, 0}; set_handle(0)          -- cruise start: gear up and locked
     else
-        pos = {0, 0, 0}; set_handle(0)
+        pos = {1, 1, 1}; set_handle(1)          -- ground / approach: gear down and locked at once
     end
 end
 
@@ -100,6 +103,7 @@ function update()
         end
     end
     for i = 1, 3 do
+        if handle() == 1 and get(on_gnd[i]) > 0.5 then pos[i] = 1 end   -- a leg carrying weight is down
         set(deploy[i], pos[i])
         set(drf_gear.lock, (pos[i] == 0 or pos[i] == 1) and 1 or 0, i)
     end

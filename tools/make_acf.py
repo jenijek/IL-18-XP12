@@ -58,6 +58,10 @@ def wing_seg(a, i, root_xyz_m, croot_m, ctip_m, semilen_m, sweep_deg, dihed_deg,
     p = "_wing/%d/" % i
     x, y, z = root_xyz_m
     a[p + "_part_x"] = (-abs(x) if left else abs(x)) * FT
+    # side flag X-Plane uses for the control sign (left -1 / right +1). The template's misc-wing slots are
+    # right-first (An-24: 12, 15, 17 right): placing a slot on the other side without this flag mirrored the
+    # aileron (stick left -> roll right, 2026-11-23).
+    a[p + "_is_right_mult"] = -1.0 if left else 1.0
     a[p + "_part_y"] = y * FT
     a[p + "_part_z"] = z * FT
     a[p + "_Croot"] = croot_m * FT; a[p + "_Ctip"] = ctip_m * FT

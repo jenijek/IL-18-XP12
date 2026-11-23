@@ -68,6 +68,12 @@ SPIN_ISLANDS = [((29, 110, 179, 482), (1236, 272)),     # spinner + hub, stopped
                 ((221, 122, 385, 479), (1544, 278)),    # spinner, turning prop (shown with the X-Plane disc)
                 ((596, 787, 664, 857), (1880, 272)),    # spinner nose caps
                 ((680, 789, 715, 840), (1880, 420))]
+# Turning spinner (shown with the X-Plane disc): its texture is replaced by the angular average of the same
+# spinner texture - a function of (distance from the axis, axial position) only, so the spinner looks like a
+# fast-turning body at any frame rate (the FS9 texture details "crawled" slowly: stroboscopic effect of a
+# 1100 rpm spinner at 30 fps). It still turns 1:1 with the blades, like the An-24 spinner.
+BLUR_PATCH = (2020, 530, 24, 490)      # px on the sheet (x, y top-down, w, h): r across, axial position down
+BLUR_R, BLUR_L = 0.43, 1.65            # m: max radius, length of the spinner
 BLACK_BLADE_LIVERIES = {"Aeroflot Polar CCCP-75449"}     # FS9 livery paints the blades black
 
 
@@ -144,6 +150,51 @@ def fs9_spinners(fs_props):
     return out
 
 
+def blur_uv(groups):
+    """Move the UVs of the turning-spinner groups onto the angular-average patch; returns a sampler spec."""
+    x0, y0, w, h = BLUR_PATCH
+    spec = []
+    for hdr, vs in groups:
+        if not any("ANIM_show 1 1" in l for l in hdr): continue
+        hx, hy = min(((h_[0], h_[1]) for h_ in HUBS), key=lambda c: abs(c[0] - vs[0][0]))
+        zmax = max(v[2] for v in vs)
+        out = []
+        for v in vs:
+            r = math.hypot(v[0] - hx, v[1] - hy); dz = v[2] - zmax
+            px = x0 + 0.5 + min(r / BLUR_R, 1) * (w - 1); py = y0 + 0.5 + min(max((dz + BLUR_L) / BLUR_L, 0), 1) * (h - 1)
+            out.append(v[:6] + (px / 2048, 1 - py / 1024))
+        if not spec: spec = [(list(vs), hx, hy, zmax)]     # one engine is enough to measure the paint (old UVs)
+        vs[:] = out
+    return spec
+
+
+def paint_blur(sheet, spec):
+    """Angular average of the turning-spinner paint into BLUR_PATCH."""
+    from scipy import ndimage
+    x0, y0, w, h = BLUR_PATCH
+    a = np.asarray(sheet).astype(float)
+    acc = np.zeros((h, w, 4)); n = np.zeros((h, w))
+    vs, hx, hy, zmax = spec[0]
+    g = [(i / 7, j / 7) for i in range(8) for j in range(8 - i)]
+    for t in range(0, len(vs), 3):
+        tri = np.array(vs[t:t + 3])
+        for b1, b2 in g:
+            q = tri[0] * (1 - b1 - b2) + tri[1] * b1 + tri[2] * b2
+            r = math.hypot(q[0] - hx, q[1] - hy); dz = q[2] - zmax
+            sx = int(q[6] * 2048); sy = int((1 - q[7]) * 1024)
+            if not (0 <= sx < 2048 and 0 <= sy < 1024): continue
+            px = int(round(min(r / BLUR_R, 1) * (w - 1))); py = int(round(min(max((dz + BLUR_L) / BLUR_L, 0), 1) * (h - 1)))
+            acc[py, px] += a[sy, sx]; n[py, px] += 1
+    have = n > 0
+    acc[have] /= n[have][:, None]
+    _, (iy, ix) = ndimage.distance_transform_edt(~have, return_indices=True)
+    acc = acc[iy, ix]
+    acc = ndimage.uniform_filter(acc, size=(3, 1, 1))     # smooth along the axis only
+    acc[..., 3] = 255
+    a[y0:y0 + h, x0:x0 + w] = acc
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
+
+
 def paste_spinners(sheet, dvig):
     src = Image.open(dvig).convert("RGBA")
     if src.size != (1024, 1024): src = src.resize((1024, 1024), Image.LANCZOS)
@@ -192,7 +243,9 @@ def main():
                       "ANIM_end"]
         lines.append("ANIM_end")
     # FS9 spinners and hubs, with their own FS9 animation (rotation, shown/hidden with the disc)
-    for hdr, vs in fs9_spinners(os.path.join(fsdir, "ext_props.obj")):
+    spin = fs9_spinners(os.path.join(fsdir, "ext_props.obj"))
+    blur_spec = blur_uv(spin)                                # turning spinner -> angular-average patch
+    for hdr, vs in spin:
         lines += hdr + ["TRIS %d %d" % (len(verts), len(vs)), "ANIM_end"]
         verts += vs
     od = os.path.join(outdir, "objects"); os.makedirs(od, exist_ok=True)
@@ -208,13 +261,13 @@ def main():
     repack_img(crop("ext_engines_nml.png"), None).save(os.path.join(od, "props_an24_nml.png"), optimize=True)
     blue = repack_img(repaint(crop("ext_engines.dds")), FREE_FILL["props_il18.png"])
     black = repack_img(crop("ext_engines.dds"), FREE_FILL["props_il18.png"])
-    paste_spinners(blue.copy(), os.path.join(fsdir, "dvigateli.png")).save(os.path.join(od, "props_il18.png"), optimize=True)
+    paint_blur(paste_spinners(blue.copy(), os.path.join(fsdir, "dvigateli.png")), blur_spec).save(os.path.join(od, "props_il18.png"), optimize=True)
     for name, ldir in sorted(liveries.items()):
         dv = os.path.join(ldir, "dvigateli.png")
         if not os.path.exists(dv): continue                  # livery without own engine texture: default sheet
         ld = os.path.join(outdir, "liveries", name, "objects"); os.makedirs(ld, exist_ok=True)
         base = black if name in BLACK_BLADE_LIVERIES else blue
-        paste_spinners(base.copy(), dv).save(os.path.join(ld, "props_il18.png"), optimize=True)
+        paint_blur(paste_spinners(base.copy(), dv), blur_spec).save(os.path.join(ld, "props_il18.png"), optimize=True)
     # prop disc (X-Plane draws it at RPM): the An-24 disc, dark parts re-tinted the same way
     disc = Image.open(os.path.join(os.path.dirname(os.path.abspath(andir)), "an-24rv_prop_disc_4.png")).convert("RGBA")
     repaint(disc, (0, 0) + disc.size, ref=41.0).save(os.path.join(outdir, "il-18_prop_disc_4.png"), optimize=True)
