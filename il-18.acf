@@ -9246,7 +9246,7 @@ P _gear/0/_leg_len 5.846456880
 P _gear/0/_lonE 1.000000000
 P _gear/0/_lonR 86.000000000
 P _gear/0/_steerdeg_hispeed 10.000000000
-P _gear/0/_steerdeg_lospeed 60.000000000
+P _gear/0/_steerdeg_lospeed 43.000000000
 P _gear/0/_strut_comp 0.000000000
 P _gear/0/_strut_max_wgt_def 0.600000024
 P _gear/0/_strut_max_wgt_frc 17500.000000000

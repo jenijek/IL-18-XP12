@@ -364,7 +364,8 @@ def main():
         a[p + "_gear_x"] = x * FT; a[p + "_gear_z"] = z * FT; a[p + "_gear_y"] = top * FT
         a[p + "_tire_radius"] = rad * FT
         a[p + "_leg_len"] = (top - (bottom + rad)) * FT
-    a["_gear/0/_steerdeg_lospeed"] = 60.0; a["_gear/0/_steerdeg_hispeed"] = 10.0
+    a["_gear/0/_steerdeg_lospeed"] = 43.0;    # TO kn. 4 gl. I: wheels +-43 deg (handwheel +-270)
+    a["_gear/0/_steerdeg_hispeed"] = 10.0
     for i in range(3): a["_gear/%d/_cyc_time" % i] = 16.0     # RLE 6.1: retraction 16-20 s, extension 12-14 s
     # Struts: the An-24 template carries 22.5 t. Static loads of the Il-18D at 64 t: mains 44-45 % each
     # (aft CG 26 % MAC) = 28.9 t = 63 800 lb, nose up to 12.4 % (forward CG 16 %) = 7.9 t = 17 500 lb.
