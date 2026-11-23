@@ -25,6 +25,7 @@
     dx,dy  shift in FS pixels (dy positive = down, as in FS)
     clip   {x, y, w, h} FS-pixel window the layer is clipped to (drums, tapes, moving cards)
     show   false hides the layer
+    frame  icon frame, 0-based (layers with n > 1: images res, res+1, ...); every layer of that res follows it
     color  tint {r, g, b, a}
 
 --]]
@@ -54,7 +55,19 @@ local function build()
         local img = sasl.gl.loadImage(l.img)
         if img then
             local d = drv[l.res .. "@" .. l.x] or drv[l.res] or {}
-            layers[#layers + 1] = {l = l, img = img, d = d}
+            local e = {l = l, img = img, d = d}
+            if d.frame ~= nil then
+                -- frame images: the icon's n (a static background of the same res uses the icon's count)
+                local n = l.n or 1
+                if n == 1 then
+                    for _, o in ipairs(spec.layers) do if o.res == l.res and (o.n or 1) > 1 then n = o.n end end
+                end
+                e.frames = {[0] = img}
+                local dir = l.img:match("^(.*/)")
+                for k = 1, n - 1 do e.frames[k] = sasl.gl.loadImage(dir .. (l.res + k) .. ".png") end
+                e.nfr = n
+            end
+            layers[#layers + 1] = e
         end
     end
 end
@@ -67,6 +80,11 @@ function draw(self)
         if d.show == nil or val(d.show) then
             local dx, dy = val(d.dx) or 0, val(d.dy) or 0
             local color = val(d.color) or WHITE
+            local img = e.img
+            if e.frames then
+                local k = math.floor((val(d.frame) or 0) + 0.5)
+                img = e.frames[math.max(0, math.min(e.nfr - 1, k))] or img
+            end
             local clip = d.clip
             if clip then
                 sasl.gl.setClipArea(clip[1] * sx, (H - clip[2] - clip[4]) * sy, clip[3] * sx, clip[4] * sy)
@@ -80,12 +98,12 @@ function draw(self)
                 local a = val(d.angle)
                 if a == nil and d.value ~= nil and l.nl then a = lut(l.nl, val(d.value)) end
                 local ang = (a or 0) - ((l.pt == "N") and 0 or 90)
-                sasl.gl.drawRotatedTextureCenter(e.img, ang, (l.x + dx) * sx, (H - l.y - dy) * sy, rx, ry, rw, rh, color)
+                sasl.gl.drawRotatedTextureCenter(img, ang, (l.x + dx) * sx, (H - l.y - dy) * sy, rx, ry, rw, rh, color)
             elseif d.rot then
                 local px, py = val(d.px) or (x0 + l.w / 2), val(d.py) or (y0 + l.h / 2)
-                sasl.gl.drawRotatedTextureCenter(e.img, val(d.rot), px * sx, (H - py) * sy, rx, ry, rw, rh, color)
+                sasl.gl.drawRotatedTextureCenter(img, val(d.rot), px * sx, (H - py) * sy, rx, ry, rw, rh, color)
             else
-                sasl.gl.drawTexture(e.img, rx, ry, rw, rh, color)
+                sasl.gl.drawTexture(img, rx, ry, rw, rh, color)
             end
             if clip then sasl.gl.resetClipArea() end
         end

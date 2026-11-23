@@ -103,6 +103,7 @@ components = {
   prop_logic {},                -- propeller intermediate stop (АВ-68И)
   prop_anim {},                 -- stopped propellers turn to the parking angle (An-24 prop_anim)
   eng_instr_logic {},
+  elec_panel_logic {},          -- electrical panel switches -> X-Plane electrics, ammeters / voltmeter / lamps
 
   -- ---- 3D instruments, stage D batch 1 (FS9 STT artwork, docs/INSTRUMENTS_SOURCE.md) ----
   -- captain's panel ($_GAU1)
@@ -141,6 +142,9 @@ components = {
   vd10_3d         { position = pp{1306, 1559, 120, 146}, side = 1, gauge = "stt_baro_2_v1_0!Altimeter_2" },
   var_30_3d       { position = pp{1550, 1585, 120, 120}, side = 1 },
   achs_1_3d       { position = pp{1669, 1586, 130, 120} },
+
+  -- ---- panels with switches (FS9 frames, clickable) -------------------------------
+  elec_panel_3d   { position = pp{0, 0, 2048, 2048} },   -- electrical power panel (rear right)
 }
 
 function update()

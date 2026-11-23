@@ -87,3 +87,21 @@ drf_prop = {
   stop    = cGPf(pfx.."prop/stop", 1),          -- промежуточный упор: 1 = props on the stop (engaged), 0 = removed
   on_stop = cGPfa(pfx.."prop/on_stop", 4),      -- 1 = blade held by the stop (autorotation / low power in flight)
 }
+
+-- Electrical power panel (rear right panel: generators, battery, БОРТ/АЭРОДРОМ, voltmeter selector).
+-- Raw inputs (set by systems/electrical/elec_panel_3d.lua clickables, cold-start sync in elec_panel_logic.lua):
+--   gen_N_on 0/1 generator switch of engine N; bat_cap 0/1 battery switch guard (1 = open); bat_on 0/1 battery switch;
+--   source_sel 0 ВЫКЛ / 1 БОРТ / 2 АЭРОДРОМ; volt_sel voltmeter selector 0 АКК, 1 ГС-24А, 2 РОЗЕТ., 3 I, 4 II,
+--   5 ВЫКЛ, 6 III, 7 IV, 8 ШИНА ЗАПУСКА.
+-- Indications (owner: systems/electrical/elec_panel_logic.lua): amps, volts, generator lamps.
+drf_elec = {
+  gen_on     = {cGPi(pfx.."power/gen_1_on"), cGPi(pfx.."power/gen_2_on"), cGPi(pfx.."power/gen_3_on"), cGPi(pfx.."power/gen_4_on")},
+  bat_cap    = cGPi(pfx.."power/bat_cap"),
+  bat_on     = cGPi(pfx.."power/bat_on"),
+  source_sel = cGPi(pfx.."power/source_sel"),
+  volt_sel   = cGPi(pfx.."power/volt_sel", 5),
+  ind_gen_amp  = cGPfa(pfx.."power/ind_gen_amp", 4),   -- A
+  ind_gen_lamp = cGPfa(pfx.."power/ind_gen_lamp", 4),  -- 1 = «генератор не работает» lamp lit
+  ind_volt     = cGPf(pfx.."power/ind_volt"),          -- V, voltmeter
+  ind_bat_amp  = cGPf(pfx.."power/ind_bat_amp"),       -- A, battery ammeter
+}

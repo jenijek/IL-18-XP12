@@ -49,17 +49,17 @@ local function find(name)
   end
 end
 -- drawing: offsets of the component being drawn
-local ox, oy = 0, 0
+local ox, oy, k = 0, 0, 1     -- k: scale of the component being drawn (parent size -> position, as SASL does)
 local out = assert(io.open(out_path, "w"))
 local function img(id) return id end
 local gl = {}
 function gl.loadImage(name) local p = find(name); if not p then out:write("MISSING ", name, "\n") end return p end
-function gl.drawTexture(id, x, y, w, h) out:write(string.format("T %s %.2f %.2f %.2f %.2f\n", id, ox + x, oy + y, w, h)) end
+function gl.drawTexture(id, x, y, w, h) out:write(string.format("T %s %.2f %.2f %.2f %.2f\n", id, ox + k * x, oy + k * y, k * w, k * h)) end
 function gl.drawRotatedTextureCenter(id, a, rx, ry, x, y, w, h)
-  out:write(string.format("R %s %.3f %.2f %.2f %.2f %.2f %.2f %.2f\n", id, a, ox + rx, oy + ry, ox + x, oy + y, w, h))
+  out:write(string.format("R %s %.3f %.2f %.2f %.2f %.2f %.2f %.2f\n", id, a, ox + k * rx, oy + k * ry, ox + k * x, oy + k * y, k * w, k * h))
 end
 function gl.drawRotatedTexture(id, a, x, y, w, h) gl.drawRotatedTextureCenter(id, a, x + w / 2, y + h / 2, x, y, w, h) end
-function gl.setClipArea(x, y, w, h) out:write(string.format("C %.2f %.2f %.2f %.2f\n", ox + x, oy + y, w, h)) end
+function gl.setClipArea(x, y, w, h) out:write(string.format("C %.2f %.2f %.2f %.2f\n", ox + k * x, oy + k * y, k * w, k * h)) end
 function gl.resetClipArea() out:write("C-\n") end
 function gl.getTextureSize() return 1, 1 end
 local anyfn = setmetatable({}, {__index = function() return function() return {} end end})
@@ -102,11 +102,13 @@ end
 local function drawAll(list)
   for _, c in ipairs(list or {}) do
     local p = c.position and get(c.position) or {0, 0}
-    local sx, sy = ox, oy
-    ox, oy = ox + p[1], oy + p[2]
+    local sx, sy, sk = ox, oy, k
+    ox, oy = ox + k * p[1], oy + k * p[2]
+    local sz = rawget(c, "size")
+    if type(sz) == "table" and p[3] and sz[1] and sz[1] > 0 then k = k * p[3] / sz[1] end
     local d = rawget(c, "draw")
     if d then d(c) else drawAll(rawget(c, "components")) end
-    ox, oy = sx, sy
+    ox, oy, k = sx, sy, sk
   end
 end
 cTag = function() return "" end

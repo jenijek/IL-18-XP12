@@ -215,8 +215,17 @@ def main():
                 p = os.path.join(imgroot, g, "%d.png" % e["res"])
                 os.makedirs(os.path.dirname(p), exist_ok=True)
                 if not os.path.exists(p): im.save(p, optimize=True)
+                # icon: the frames are the following resource ids (res, res+1, ...); exported with the same
+                # black rule as frame 0 so that a static background of the same res can follow the frame too
+                nfr = 1
+                if e["type"] == "icon":
+                    kb = any(l["res"] == e["res"] and l["type"] == "static" and j == 0 for j, l in enumerate(layers))
+                    while e["res"] + nfr in bms:
+                        pf = os.path.join(imgroot, g, "%d.png" % (e["res"] + nfr))
+                        if not os.path.exists(pf): bmp_png(bms[e["res"] + nfr], keep_black=kb).save(pf, optimize=True)
+                        nfr += 1
                 layers.append(dict(type=e["type"], res=e["res"], img="fs9/%s/%d.png" % (g, e["res"]), size=list(im.size),
-                                   pos=e["pos"], ofs=e["ofs"], var=e["var"], flags=e["flags"]))
+                                   pos=e["pos"], ofs=e["ofs"], var=e["var"], flags=e["flags"], frames=nfr))
             bg = [l for l in layers if l["pos"] == [0, 0] and l["type"] in ("static", "icon")]
             size = [max(l["size"][0] for l in bg), max(l["size"][1] for l in bg)] if bg else [256, 256]
             cat["%s!%s" % (g, n)] = dict(size=size, layers=layers)
@@ -231,6 +240,7 @@ def write_lua(cat, path):
          "-- Per gauge: native size (FS pixels) and layers in draw order. Layer fields:",
          "--   t = static|icon|needle|moving|slider|sprite, img, w/h = image size, x/y = FS position (top-down),",
          "--   ox/oy = image point placed at x/y (needle pivot), lum = luminous (night-lit) layer, var = FS variable id,",
+         "--   n = number of icon frames (images res, res+1, ... res+n-1; components/fs9_gauge.lua driver `frame`)",
          "--   XML gauges: res = layer index, pt = needle bitmap direction (E/N), nl = {value, dial deg} from <Nonlinearity>",
          "FS9G = {"]
     for k in sorted(cat):
@@ -239,6 +249,7 @@ def write_lua(cat, path):
         for l in g["layers"]:
             extra = ""
             if l.get("pt"): extra += ', pt = "%s"' % l["pt"]
+            if l.get("frames", 1) > 1: extra += ", n = %d" % l["frames"]
             if l.get("nl"): extra += ", nl = {%s}" % ", ".join("{%g, %g}" % (a, b) for a, b in l["nl"])
             L.append('    { t = "%s", res = %d, img = "%s", w = %d, h = %d, x = %d, y = %d, ox = %d, oy = %d, lum = %s, var = %d%s },'
                      % (l["type"], l["res"], l["img"], l["size"][0], l["size"][1], l["pos"][0], l["pos"][1],

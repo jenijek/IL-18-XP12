@@ -34,7 +34,7 @@ function findCommand(n) return {name = n} end
 function commandOnce(c) end
 function registerCommandHandler() end
 function contextWindow(t) return {isVisible = function() return false end, setIsVisible = function() end} end
-function updateAll(list) for _, c in ipairs(list or {}) do if c.update then c.update() end end end
+function updateAll(list) for _, c in ipairs(list or {}) do local u = rawget(c, "update"); if u then u() else updateAll(rawget(c, "components")) end end end
 -- component constructors: name {} -> load name.lua into its own env (like SASL components)
 setmetatable(_G, {__index = function(_, k)
   if type(k) == "string" and find(k .. ".lua") then
