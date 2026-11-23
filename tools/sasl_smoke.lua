@@ -30,6 +30,8 @@ function include(name)
   local p = find(name) or error("include: not found " .. name)
   dofile(p)
 end
+function findCommand(n) return {name = n} end
+function commandOnce(c) end
 function contextWindow(t) return {isVisible = function() return false end, setIsVisible = function() end} end
 function updateAll(list) for _, c in ipairs(list or {}) do if c.update then c.update() end end end
 -- component constructors: name {} -> load name.lua into its own env (like SASL components)

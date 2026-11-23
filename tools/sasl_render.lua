@@ -68,6 +68,8 @@ sasl = setmetatable({gl = gl, al = anyfn, findDataRef = function() return nil en
                     {__index = function() return function() return {} end end})
 loadImage, loadSample = gl.loadImage, function() return {} end
 function include(name) dofile(find(name) or error("include: not found " .. name)) end
+function findCommand(n) return {name = n} end
+function commandOnce(c) end
 function contextWindow() return {isVisible = function() return false end, setIsVisible = function() end} end
 
 -- components
