@@ -8,7 +8,8 @@ sim/flightmodel2/engines/prop_pitch_deg) are copied onto the four Il-18 hubs:
   * blade plane placed on the FS9 Il-18 blade plane of each hub;
   * same rotation (prop_rotation_angle_deg, axis -z) and per-blade pitch rotation as the An-24;
   * hidden while X-Plane draws the prop disc (prop_is_disc = 1), exactly like the An-24.
-The blade area of ext_engines.dds / _nml.png is cropped into objects/props_an24.png / _nml.png.
+The blade area of ext_engines.dds / _nml.png is cropped into objects/props_an24.png / _nml.png and the
+blades re-painted in the Il-18 colours (BLADE_RGB); il-18_prop_disc_4.png (for the aircraft root) likewise.
 
 usage: an24_props.py <An-24 objects dir> <Il-18 ext_props.obj (FS9 build, for the blade planes)> <out objects dir>
 """
@@ -24,7 +25,12 @@ HUBS = [(-9.085, 0.515, -4.939), (-4.532, 0.265, -5.797), (4.477, 0.265, -5.797)
 # An-24 blade groups (TRIS start, count) and their pitch axes, from ext_engines.obj (prop 0)
 BLADES = [((768, 2802), (0.0, 1.0, 0.000049)), ((3570, 2802), (1.0, 0.0, 0.0)),
           ((6372, 2802), (0.0, -1.0, -0.000049)), ((9174, 2802), (-1.0, 0.0, 0.0))]
-V_CUT = 0.545          # blade UVs live in v >= 0.55 of the 2048 texture -> crop the top 2048 x 1024
+V_CUT = 0.545
+# Blade paint of the Il-18 AV-68I: dark navy blue with yellow tips (FS9 Il-18 liveries; photo of
+# Il-18V HA-MOA, Aeropark Budapest). The An-24 blades are black: the dark unsaturated texels of the
+# blade area (crop px x 0-940, y 180-940) are re-tinted, shading kept; yellow tips and stencils stay.
+BLADE_RGB = (42, 56, 92)          # colour of a texel of the An-24 median blade brightness
+BLADE_BOX = (0, 180, 940, 940)          # blade UVs live in v >= 0.55 of the 2048 texture -> crop the top 2048 x 1024
 
 
 def load(p):
@@ -48,6 +54,22 @@ def blade_planes(fs_props):
                 k = min(range(4), key=lambda i: abs(HUBS[i][0] - P[:, 0].mean()))
                 out.setdefault(k, []).append(P[:, 2].mean())
     return {k: float(np.mean(v)) for k, v in out.items()}
+
+
+def repaint(im, box=BLADE_BOX, ref=None):
+    a = np.asarray(im).astype(float)
+    x0, y0, x1, y1 = box
+    r = a[y0:y1, x0:x1, :3]
+    lum = r.mean(2); sat = r.max(2) - r.min(2)
+    m = (lum < 90) & (sat < 25) & (a[y0:y1, x0:x1, 3] > 40)
+    if ref is None: ref = float(np.median(lum[m]))
+    k = lum / ref
+    w = np.clip((75 - lum) / 30, 0, 1)            # full tint on the dark paint, none on light texels
+    for c in range(3):
+        ch = r[:, :, c]
+        ch[m] = np.clip(ch[m] + w[m] * (k[m] * BLADE_RGB[c] - ch[m]), 0, 255)
+    a[y0:y1, x0:x1, :3] = r
+    return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 
 def main():
@@ -94,7 +116,12 @@ def main():
     open(os.path.join(outdir, "ext_props_an24.obj"), "w", newline="\n").write("\n".join(o) + "\n")
     for src, dst in (("ext_engines.dds", "props_an24.png"), ("ext_engines_nml.png", "props_an24_nml.png")):
         im = Image.open(os.path.join(andir, src)).convert("RGBA")
-        im.crop((0, 0, 2048, 1024)).save(os.path.join(outdir, dst), optimize=True)
+        im = im.crop((0, 0, 2048, 1024))
+        if dst == "props_an24.png": im = repaint(im)
+        im.save(os.path.join(outdir, dst), optimize=True)
+    # prop disc (X-Plane draws it at RPM): the An-24 disc, dark parts re-tinted the same way
+    disc = Image.open(os.path.join(os.path.dirname(os.path.abspath(andir)), "an-24rv_prop_disc_4.png")).convert("RGBA")
+    repaint(disc, (0, 0) + disc.size, ref=41.0).save(os.path.join(outdir, "il-18_prop_disc_4.png"), optimize=True)   # -> aircraft root
     print("blade planes (z):", {k_: round(v, 3) for k_, v in planes.items()}, "verts", n)
 
 
