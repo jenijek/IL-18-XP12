@@ -29,7 +29,10 @@ GEAR_VARS = {0xB4, 0xBC, 0x156}
 RAIN_VAR = 0x174
 # FS9 gear parts (DICT GUIDs c_gear / l_gear / r_gear): frame 0 = up, 100 = down (100-200 = compression, unused)
 GEAR_DREF = {0xB4: 0, 0xBC: 1, 0x156: 2}
-GEAR_DRIVE = {k: ("sim/flightmodel2/gear/deploy_ratio[%d]" % i, 0.0, 100.0, 0.0, 1.0) for k, i in GEAR_DREF.items()}
+# Gear is driven by il-18/gear/retract[i] = 1 - deploy_ratio (written by systems/hydraulics/gear_anim.lua):
+# 0 = down, so Plane Maker and any view without the plugin show the gear down (as the L-39 Lotus gear does).
+GEAR_RETRACT = "il-18/gear/retract[%d]"
+GEAR_DRIVE = {k: (GEAR_RETRACT % i, 0.0, 100.0, 1.0, 0.0) for k, i in GEAR_DREF.items()}
 # 0x182: nose-wheel steering about the strut (FS frames 100..200 = 0..360 deg); X-Plane positive steer = right
 GEAR_DRIVE[0x182] = ("custom", ["ANIM_rotate 0 1 0 60 -60 -60 60 sim/flightmodel2/gear/tire_steer_actual_deg[0]"])
 # FS9 XML part 0x102 "#200#(L:ladder_switch, bool) 100 *": frame 0 = stowed, 100 = down -> il-18/doors/ladder (0/1)
@@ -73,7 +76,7 @@ VICALL_DRIVE = {
     0x17E: ("sim/flightmodel2/gear/tire_rotation_angle_deg[2]", 0, 360, 0, 360, "roll_fwd"),
     0x186: ("sim/flightmodel2/gear/tire_rotation_angle_deg[0]", 0, 360, 0, 360, "roll_fwd"),
 }
-TEST_VALS = {"sim/flightmodel2/gear/deploy_ratio[%d]" % i: 1.0 for i in range(3)}
+TEST_VALS = {GEAR_RETRACT % i: 0.0 for i in range(3)}
 # VC textures that only duplicate exterior parts seen through the windows
 VC_EXTERIOR_DUP = {"VC_DVIGATELI.BMP", "IL-38_KRILO_T.BMP", "IL-22 KRILO.BMP", "PROP_18S.BMP",
                    "FYZZ_1.BMP", "FYZ22_1.BMP", "FYZ22_3.BMP", "IL-188_T.BMP"}
@@ -378,7 +381,7 @@ def main():
                 ghdr.append("ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[%d]" % gk[0])
             for c in gear_c:     # FS draws these only while the gear is not fully up (c[1]: c_gear/l_gear/r_gear)
                 if c[1] not in GEAR_DREF: continue
-                ghdr.append("ANIM_hide 0 0.004 sim/flightmodel2/gear/deploy_ratio[%d]" % GEAR_DREF[c[1]])
+                ghdr.append("ANIM_hide 0.996 1 " + GEAR_RETRACT % GEAR_DREF[c[1]])
             ghdr += fs_anim.chain_lines(m, dr, ANIM_DRIVE, vdrive=VICALL_DRIVE, test_vals=TEST_VALS, signs=vsigns)
             manifest["gear_anim"].append(dict(rec, obj=o.name, keys=[hex(a[2]) for a in anims], vicall=[hex(v) for v in vvars]))
             o.add_group(fs_anim.local_tris(m, dr, uvmap), header=ghdr + hdr, footer=ftr + ["ANIM_end"])

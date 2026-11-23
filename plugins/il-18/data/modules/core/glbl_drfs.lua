@@ -72,3 +72,9 @@ drf_fuel = {
   right_kg = cGPf(pfx.."fuel/right_wing_kg"),    -- right wing (tanks 2, 4, 6, 8)
   c12_kg   = cGPf(pfx.."fuel/tank12_kg"),        -- centre tank No.12 (acf tank 0)
 }
+
+-- Gear animation (owner: systems/hydraulics/gear_anim.lua). [3]: 1 nose, 2 left, 3 right main (X-Plane gear 0..2).
+-- 0 = down and locked, 1 = retracted: without the plugin (Plane Maker) the dataref reads 0 -> gear drawn down.
+drf_gear = {
+  retract = cGPfa(pfx.."gear/retract", 3),
+}

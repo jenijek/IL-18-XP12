@@ -99,6 +99,7 @@ panel_windows {}
 components = {
   -- ---- logic (no position) --------------------------------------------------
   gear_start_logic {},          -- gear down on the ground at load / new flight
+  gear_anim {},                 -- il-18/gear/retract for the gear OBJ animation
   eng_instr_logic {},
 
   -- ---- 3D instruments, stage D batch 1 (FS9 STT artwork, docs/INSTRUMENTS_SOURCE.md) ----

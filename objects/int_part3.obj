@@ -3639,47 +3639,47 @@ TRIS 0 2151
 ANIM_begin
 ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans 4.00117 -0.98990 -2.11297 4.00117 -0.98990 -2.11297 0 0 no_ref
-ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
+ANIM_rotate_begin 1 0 0 il-18/gear/retract[1]
 ANIM_rotate_key 0.0000 90.0000
 ANIM_rotate_key 1.0000 90.0000
 ANIM_rotate_end
-ANIM_rotate_begin 0 1 0 sim/flightmodel2/gear/deploy_ratio[1]
+ANIM_rotate_begin 0 1 0 il-18/gear/retract[1]
 ANIM_rotate_key 0.0000 -0.0000
-ANIM_rotate_key 0.0300 -0.2839
-ANIM_rotate_key 0.0400 -1.1078
-ANIM_rotate_key 0.0500 -2.4304
-ANIM_rotate_key 0.0600 -4.2099
-ANIM_rotate_key 0.0700 -6.4049
-ANIM_rotate_key 0.0800 -8.9738
-ANIM_rotate_key 0.1000 -15.0670
-ANIM_rotate_key 0.1200 -22.1575
-ANIM_rotate_key 0.1400 -29.9125
-ANIM_rotate_key 0.1800 -46.0874
-ANIM_rotate_key 0.2000 -53.8426
-ANIM_rotate_key 0.2200 -60.9329
-ANIM_rotate_key 0.2400 -67.0262
-ANIM_rotate_key 0.2500 -69.5952
-ANIM_rotate_key 0.2600 -71.7900
-ANIM_rotate_key 0.2700 -73.5695
-ANIM_rotate_key 0.2800 -74.8922
-ANIM_rotate_key 0.2900 -75.7161
-ANIM_rotate_key 0.3000 -75.9999
-ANIM_rotate_key 0.8100 -75.4489
-ANIM_rotate_key 0.8200 -73.8719
-ANIM_rotate_key 0.8300 -71.3830
-ANIM_rotate_key 0.8400 -68.0960
-ANIM_rotate_key 0.8500 -64.1250
-ANIM_rotate_key 0.8600 -59.5840
-ANIM_rotate_key 0.8700 -54.5870
-ANIM_rotate_key 0.8900 -43.6810
-ANIM_rotate_key 0.9100 -32.3191
-ANIM_rotate_key 0.9300 -21.4130
-ANIM_rotate_key 0.9400 -16.4161
-ANIM_rotate_key 0.9500 -11.8751
-ANIM_rotate_key 0.9600 -7.9040
-ANIM_rotate_key 0.9700 -4.6170
-ANIM_rotate_key 0.9800 -2.1279
-ANIM_rotate_key 0.9900 -0.5510
+ANIM_rotate_key 0.0100 -0.5510
+ANIM_rotate_key 0.0200 -2.1279
+ANIM_rotate_key 0.0300 -4.6170
+ANIM_rotate_key 0.0400 -7.9040
+ANIM_rotate_key 0.0500 -11.8751
+ANIM_rotate_key 0.0600 -16.4161
+ANIM_rotate_key 0.0700 -21.4130
+ANIM_rotate_key 0.0900 -32.3191
+ANIM_rotate_key 0.1100 -43.6810
+ANIM_rotate_key 0.1300 -54.5870
+ANIM_rotate_key 0.1400 -59.5840
+ANIM_rotate_key 0.1500 -64.1250
+ANIM_rotate_key 0.1600 -68.0960
+ANIM_rotate_key 0.1700 -71.3830
+ANIM_rotate_key 0.1800 -73.8719
+ANIM_rotate_key 0.1900 -75.4489
+ANIM_rotate_key 0.7000 -75.9999
+ANIM_rotate_key 0.7100 -75.7161
+ANIM_rotate_key 0.7200 -74.8922
+ANIM_rotate_key 0.7300 -73.5695
+ANIM_rotate_key 0.7400 -71.7900
+ANIM_rotate_key 0.7500 -69.5952
+ANIM_rotate_key 0.7600 -67.0262
+ANIM_rotate_key 0.7800 -60.9329
+ANIM_rotate_key 0.8000 -53.8426
+ANIM_rotate_key 0.8200 -46.0874
+ANIM_rotate_key 0.8600 -29.9125
+ANIM_rotate_key 0.8800 -22.1575
+ANIM_rotate_key 0.9000 -15.0670
+ANIM_rotate_key 0.9200 -8.9738
+ANIM_rotate_key 0.9300 -6.4049
+ANIM_rotate_key 0.9400 -4.2099
+ANIM_rotate_key 0.9500 -2.4304
+ANIM_rotate_key 0.9600 -1.1078
+ANIM_rotate_key 0.9700 -0.2839
 ANIM_rotate_key 1.0000 -0.0000
 ANIM_rotate_end
 TRIS 2151 177
@@ -3687,51 +3687,51 @@ ANIM_end
 ANIM_begin
 ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[1]
 ANIM_trans -4.01221 -0.98990 -2.11276 -4.01221 -0.98990 -2.11276 0 0 no_ref
-ANIM_rotate_begin 1 0 0 sim/flightmodel2/gear/deploy_ratio[1]
+ANIM_rotate_begin 1 0 0 il-18/gear/retract[1]
 ANIM_rotate_key 0.0000 90.0000
 ANIM_rotate_key 1.0000 90.0000
 ANIM_rotate_end
-ANIM_rotate_begin 0 1 0 sim/flightmodel2/gear/deploy_ratio[1]
+ANIM_rotate_begin 0 1 0 il-18/gear/retract[1]
 ANIM_rotate_key 0.0000 -0.0000
-ANIM_rotate_key 0.0300 0.3363
-ANIM_rotate_key 0.0400 1.3119
-ANIM_rotate_key 0.0500 2.8781
-ANIM_rotate_key 0.0600 4.9855
-ANIM_rotate_key 0.0700 7.5848
-ANIM_rotate_key 0.0800 10.6269
-ANIM_rotate_key 0.0900 14.0624
-ANIM_rotate_key 0.1100 21.9179
-ANIM_rotate_key 0.1300 30.7570
-ANIM_rotate_key 0.1500 40.1867
-ANIM_rotate_key 0.1700 49.8132
-ANIM_rotate_key 0.1900 59.2429
-ANIM_rotate_key 0.2100 68.0822
-ANIM_rotate_key 0.2300 75.9375
-ANIM_rotate_key 0.2400 79.3733
-ANIM_rotate_key 0.2500 82.4153
-ANIM_rotate_key 0.2600 85.0146
-ANIM_rotate_key 0.2700 87.1220
-ANIM_rotate_key 0.2800 88.6880
-ANIM_rotate_key 0.2900 89.6638
-ANIM_rotate_key 0.3000 90.0000
-ANIM_rotate_key 0.8100 89.3475
-ANIM_rotate_key 0.8200 87.4799
-ANIM_rotate_key 0.8300 84.5326
-ANIM_rotate_key 0.8400 80.6401
-ANIM_rotate_key 0.8500 75.9375
-ANIM_rotate_key 0.8600 70.5601
-ANIM_rotate_key 0.8700 64.6425
-ANIM_rotate_key 0.8800 58.3200
-ANIM_rotate_key 0.9000 45.0000
-ANIM_rotate_key 0.9100 38.2726
-ANIM_rotate_key 0.9200 31.6800
-ANIM_rotate_key 0.9300 25.3575
-ANIM_rotate_key 0.9400 19.4400
-ANIM_rotate_key 0.9500 14.0624
-ANIM_rotate_key 0.9600 9.3600
-ANIM_rotate_key 0.9700 5.4674
-ANIM_rotate_key 0.9800 2.5200
-ANIM_rotate_key 0.9900 0.6524
+ANIM_rotate_key 0.0100 0.6524
+ANIM_rotate_key 0.0200 2.5200
+ANIM_rotate_key 0.0300 5.4674
+ANIM_rotate_key 0.0400 9.3600
+ANIM_rotate_key 0.0500 14.0624
+ANIM_rotate_key 0.0600 19.4400
+ANIM_rotate_key 0.0700 25.3575
+ANIM_rotate_key 0.0800 31.6800
+ANIM_rotate_key 0.0900 38.2726
+ANIM_rotate_key 0.1000 45.0000
+ANIM_rotate_key 0.1200 58.3200
+ANIM_rotate_key 0.1300 64.6425
+ANIM_rotate_key 0.1400 70.5601
+ANIM_rotate_key 0.1500 75.9375
+ANIM_rotate_key 0.1600 80.6401
+ANIM_rotate_key 0.1700 84.5326
+ANIM_rotate_key 0.1800 87.4799
+ANIM_rotate_key 0.1900 89.3475
+ANIM_rotate_key 0.7000 90.0000
+ANIM_rotate_key 0.7100 89.6638
+ANIM_rotate_key 0.7200 88.6880
+ANIM_rotate_key 0.7300 87.1220
+ANIM_rotate_key 0.7400 85.0146
+ANIM_rotate_key 0.7500 82.4153
+ANIM_rotate_key 0.7600 79.3733
+ANIM_rotate_key 0.7700 75.9375
+ANIM_rotate_key 0.7900 68.0822
+ANIM_rotate_key 0.8100 59.2429
+ANIM_rotate_key 0.8300 49.8132
+ANIM_rotate_key 0.8500 40.1867
+ANIM_rotate_key 0.8700 30.7570
+ANIM_rotate_key 0.8900 21.9179
+ANIM_rotate_key 0.9100 14.0624
+ANIM_rotate_key 0.9200 10.6269
+ANIM_rotate_key 0.9300 7.5848
+ANIM_rotate_key 0.9400 4.9855
+ANIM_rotate_key 0.9500 2.8781
+ANIM_rotate_key 0.9600 1.3119
+ANIM_rotate_key 0.9700 0.3363
 ANIM_rotate_key 1.0000 -0.0000
 ANIM_rotate_end
 TRIS 2328 177

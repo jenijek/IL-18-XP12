@@ -1712,46 +1712,46 @@ ANIM_end
 TRIS 207 2409
 ANIM_begin
 ANIM_trans 0 0 0 0 1 0 0 1 sim/flightmodel2/gear/tire_vertical_deflection_mtr[0]
-ANIM_hide 0 0.004 sim/flightmodel2/gear/deploy_ratio[0]
+ANIM_hide 0.996 1 il-18/gear/retract[0]
 ANIM_trans -0.01296 -0.77849 -12.93546 -0.01296 -0.77849 -12.93546 0 0 no_ref
-ANIM_rotate_begin 1.000000 -0.000000 0.000000 sim/flightmodel2/gear/deploy_ratio[0]
-ANIM_rotate_key 0.0000 108.6617
-ANIM_rotate_key 0.3100 108.3076
-ANIM_rotate_key 0.3200 107.2773
-ANIM_rotate_key 0.3300 105.6192
-ANIM_rotate_key 0.3400 103.3816
-ANIM_rotate_key 0.3500 100.6128
-ANIM_rotate_key 0.3600 97.3611
-ANIM_rotate_key 0.3700 93.6747
-ANIM_rotate_key 0.3800 89.6019
-ANIM_rotate_key 0.3900 85.1912
-ANIM_rotate_key 0.4000 80.4905
-ANIM_rotate_key 0.4100 75.5485
-ANIM_rotate_key 0.4200 70.4134
-ANIM_rotate_key 0.4400 59.7567
-ANIM_rotate_key 0.4600 48.9068
-ANIM_rotate_key 0.4700 43.5301
-ANIM_rotate_key 0.4800 38.2500
-ANIM_rotate_key 0.4900 33.1148
+ANIM_rotate_begin 1.000000 -0.000000 0.000000 il-18/gear/retract[0]
+ANIM_rotate_key 0.0000 0.0017
+ANIM_rotate_key 0.4000 0.0017
+ANIM_rotate_key 0.4100 0.3558
+ANIM_rotate_key 0.4200 1.3861
+ANIM_rotate_key 0.4300 3.0441
+ANIM_rotate_key 0.4400 5.2818
+ANIM_rotate_key 0.4500 8.0506
+ANIM_rotate_key 0.4600 11.3024
+ANIM_rotate_key 0.4700 14.9888
+ANIM_rotate_key 0.4800 19.0615
+ANIM_rotate_key 0.4900 23.4723
 ANIM_rotate_key 0.5000 28.1728
-ANIM_rotate_key 0.5100 23.4723
-ANIM_rotate_key 0.5200 19.0615
-ANIM_rotate_key 0.5300 14.9888
-ANIM_rotate_key 0.5400 11.3024
-ANIM_rotate_key 0.5500 8.0506
-ANIM_rotate_key 0.5600 5.2818
-ANIM_rotate_key 0.5700 3.0441
-ANIM_rotate_key 0.5800 1.3861
-ANIM_rotate_key 0.5900 0.3558
-ANIM_rotate_key 0.6000 0.0017
-ANIM_rotate_key 1.0000 0.0017
+ANIM_rotate_key 0.5100 33.1148
+ANIM_rotate_key 0.5200 38.2500
+ANIM_rotate_key 0.5300 43.5301
+ANIM_rotate_key 0.5400 48.9068
+ANIM_rotate_key 0.5600 59.7567
+ANIM_rotate_key 0.5800 70.4134
+ANIM_rotate_key 0.5900 75.5485
+ANIM_rotate_key 0.6000 80.4905
+ANIM_rotate_key 0.6100 85.1912
+ANIM_rotate_key 0.6200 89.6019
+ANIM_rotate_key 0.6300 93.6747
+ANIM_rotate_key 0.6400 97.3611
+ANIM_rotate_key 0.6500 100.6128
+ANIM_rotate_key 0.6600 103.3816
+ANIM_rotate_key 0.6700 105.6192
+ANIM_rotate_key 0.6800 107.2773
+ANIM_rotate_key 0.6900 108.3076
+ANIM_rotate_key 1.0000 108.6617
 ANIM_rotate_end
 ANIM_trans 0.00071 -1.19251 -0.00075 0.00071 -1.19251 -0.00075 0 0 no_ref
 ANIM_rotate 0 1 0 60 -60 -60 60 sim/flightmodel2/gear/tire_steer_actual_deg[0]
 ANIM_trans 0.00060 -0.07550 -0.21499 0.00060 -0.07550 -0.21499 0 0 no_ref
-ANIM_rotate_begin 1.000000 -0.000000 0.000000 sim/flightmodel2/gear/deploy_ratio[0]
-ANIM_rotate_key 0.0000 131.4685
-ANIM_rotate_key 1.0000 131.3364
+ANIM_rotate_begin 1.000000 -0.000000 0.000000 il-18/gear/retract[0]
+ANIM_rotate_key 0.0000 131.3364
+ANIM_rotate_key 1.0000 131.4685
 ANIM_rotate_end
 TRIS 2616 108
 ANIM_end
