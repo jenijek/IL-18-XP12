@@ -9,15 +9,25 @@
 --]]
 
 -- Project settings
--- 3D panel texture: 2048x2048. Layout inherited from the FS9 virtual cockpit:
+-- 3D panel texture: 4096x4096 (PANEL_SCALE 2 over the 2048 layout, so the FS9 STT artwork is drawn at
+-- about its native resolution). Layout in 2048 units, inherited from the FS9 virtual cockpit:
 --   x    0..1023, y 1024..2047  <- FS $_gau1 (captain + centre panel gauges)
 --   x 1024..2047, y 1024..2047  <- FS $_gau2
 --   x    0..1023, y    0..1023  <- FS $_gau3
 --   x 1024..2047, y    0..1023  <- free (tablet / new instruments)
 -- Gauge positions converted from panel.cfg are listed in docs/gauges_panel_map.csv.
-size          = {2048, 2048}
-panelWidth3d  = 2048
-panelHeight3d = 2048
+PANEL_SCALE   = 2
+size          = {2048 * PANEL_SCALE, 2048 * PANEL_SCALE}
+panelWidth3d  = size[1]
+panelHeight3d = size[2]
+
+-- Panel rectangle given in 2048-layout units (docs/gauges_panel_map.csv) -> real panel pixels.
+-- The cockpit OBJ uses normalised UVs, so the scale changes only this one constant (and the
+-- size of cockpit_3d/-PANELS-/Panel_Airliner.png).
+function pp(r)
+  local k = PANEL_SCALE
+  return {r[1] * k, r[2] * k, r[3] * k, r[4] * k}
+end
 panel2d       = false
 project       = "il-18"
 pfx           = project.."/"
@@ -84,7 +94,7 @@ panel_windows {}
 -- ============================================================
 -- Component table == per-frame update order.
 -- Logic modules: name {}            (no position)
--- 3D instruments: name { position = {x, y, w, h} }  in 2048x2048 panel space
+-- 3D instruments: name { position = pp{x, y, w, h} }  in 2048-layout units (pp scales to the panel)
 -- ============================================================
 components = {
   -- ---- logic (no position) --------------------------------------------------
@@ -92,41 +102,41 @@ components = {
 
   -- ---- 3D instruments, stage D batch 1 (FS9 STT artwork, docs/INSTRUMENTS_SOURCE.md) ----
   -- captain's panel ($_GAU1)
-  kus_730_1100_3d { position = {434, 1606, 118, 113} },
-  vd10_3d         { position = {314, 1584, 115, 135} },
-  var_30_3d       { position = {312, 1460, 118, 118} },
-  eup_53_3d       { position = {436, 1490, 107, 109} },
-  agd_1_3d        { position = {859, 1497, 160, 160} },
-  rv_um_3d        { position = {740, 1582, 113, 113} },
-  ms_1_3d         { position = {3, 1393, 107, 103} },
-  flaps_ind_3d    { position = {6, 1277, 107, 109} },
-  gear_ind_3d     { position = {139, 1355, 109, 62} },
-  achs_1_3d       { position = {128, 1034, 94, 87} },
+  kus_730_1100_3d { position = pp{434, 1606, 118, 113} },
+  vd10_3d         { position = pp{314, 1584, 115, 135} },
+  var_30_3d       { position = pp{312, 1460, 118, 118} },
+  eup_53_3d       { position = pp{436, 1490, 107, 109} },
+  agd_1_3d        { position = pp{859, 1497, 160, 160} },
+  rv_um_3d        { position = pp{740, 1582, 113, 113} },
+  ms_1_3d         { position = pp{3, 1393, 107, 103} },
+  flaps_ind_3d    { position = pp{6, 1277, 107, 109} },
+  gear_ind_3d     { position = pp{139, 1355, 109, 62} },
+  achs_1_3d       { position = pp{128, 1034, 94, 87} },
   -- engine instruments ($_GAU1)
-  ite_2t_3d       { position = {316, 1883, 155, 155}, eng = 1, gauge = "an12!ite12" },
-  ite_2t_3d       { position = {158, 1725, 155, 155}, eng = 3, gauge = "an12!ite34" },
-  iv_41_3d        { position = {5, 1523, 99, 95}, eng = 1 },
-  iv_41_3d        { position = {2, 1618, 99, 95}, eng = 2 },
-  iv_41_3d        { position = {106, 1617, 99, 95}, eng = 3 },
-  iv_41_3d        { position = {208, 1623, 99, 95}, eng = 4 },
-  uprt_2_3d       { position = {2, 1716, 155, 155}, eng = 1, gauge = "stt_il18_v2_1!UPRT_2_12" },
-  uprt_2_3d       { position = {157, 1883, 155, 155}, eng = 3, gauge = "stt_il18_v2_1!UPRT_2_34" },
-  emi_3r_3d       { position = {130, 1241, 105, 107}, eng = 1 },
-  emi_3r_3d       { position = {9, 1167, 104, 105}, eng = 2 },
-  emi_3r_3d       { position = {130, 1128, 107, 107}, eng = 3 },
-  emi_3r_3d       { position = {8, 1054, 106, 107}, eng = 4 },
-  ikm_3d          { position = {241, 1104, 113, 126}, eng = 1, gauge = "stt_il18_v2_1!IKM_Ind_12" },
-  ikm_3d          { position = {370, 1104, 112, 125}, eng = 3, gauge = "stt_il18_v2_1!IKM_Ind_2" },
-  rtms_3d         { position = {500, 1096, 123, 134}, eng = 1 },
-  rtms_3d         { position = {628, 1096, 123, 134}, eng = 2 },
-  rtms_3d         { position = {755, 1096, 123, 134}, eng = 3 },
-  rtms_3d         { position = {882, 1096, 123, 134}, eng = 4 },
-  fuel_meter_3d   { position = {316, 1724, 155, 155}, side = 0 },
-  fuel_meter_3d   { position = {472, 1724, 155, 155}, side = 1 },
+  ite_2t_3d       { position = pp{316, 1883, 155, 155}, eng = 1, gauge = "an12!ite12" },
+  ite_2t_3d       { position = pp{158, 1725, 155, 155}, eng = 3, gauge = "an12!ite34" },
+  iv_41_3d        { position = pp{5, 1523, 99, 95}, eng = 1 },
+  iv_41_3d        { position = pp{2, 1618, 99, 95}, eng = 2 },
+  iv_41_3d        { position = pp{106, 1617, 99, 95}, eng = 3 },
+  iv_41_3d        { position = pp{208, 1623, 99, 95}, eng = 4 },
+  uprt_2_3d       { position = pp{2, 1716, 155, 155}, eng = 1, gauge = "stt_il18_v2_1!UPRT_2_12" },
+  uprt_2_3d       { position = pp{157, 1883, 155, 155}, eng = 3, gauge = "stt_il18_v2_1!UPRT_2_34" },
+  emi_3r_3d       { position = pp{130, 1241, 105, 107}, eng = 1 },
+  emi_3r_3d       { position = pp{9, 1167, 104, 105}, eng = 2 },
+  emi_3r_3d       { position = pp{130, 1128, 107, 107}, eng = 3 },
+  emi_3r_3d       { position = pp{8, 1054, 106, 107}, eng = 4 },
+  ikm_3d          { position = pp{241, 1104, 113, 126}, eng = 1, gauge = "stt_il18_v2_1!IKM_Ind_12" },
+  ikm_3d          { position = pp{370, 1104, 112, 125}, eng = 3, gauge = "stt_il18_v2_1!IKM_Ind_2" },
+  rtms_3d         { position = pp{500, 1096, 123, 134}, eng = 1 },
+  rtms_3d         { position = pp{628, 1096, 123, 134}, eng = 2 },
+  rtms_3d         { position = pp{755, 1096, 123, 134}, eng = 3 },
+  rtms_3d         { position = pp{882, 1096, 123, 134}, eng = 4 },
+  fuel_meter_3d   { position = pp{316, 1724, 155, 155}, side = 0 },
+  fuel_meter_3d   { position = pp{472, 1724, 155, 155}, side = 1 },
   -- first officer's panel ($_GAU2)
-  vd10_3d         { position = {1306, 1559, 120, 146}, side = 1, gauge = "stt_baro_2_v1_0!Altimeter_2" },
-  var_30_3d       { position = {1550, 1585, 120, 120}, side = 1 },
-  achs_1_3d       { position = {1669, 1586, 130, 120} },
+  vd10_3d         { position = pp{1306, 1559, 120, 146}, side = 1, gauge = "stt_baro_2_v1_0!Altimeter_2" },
+  var_30_3d       { position = pp{1550, 1585, 120, 120}, side = 1 },
+  achs_1_3d       { position = pp{1669, 1586, 130, 120} },
 }
 
 function update()

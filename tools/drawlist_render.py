@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Rasterise a draw list from tools/sasl_render.lua into a 2048x2048 panel PNG (SASL origin bottom-left).
+"""Rasterise a draw list from tools/sasl_render.lua into a PANEL_N x PANEL_N (default 4096) panel PNG (SASL origin bottom-left).
 
 usage: drawlist_render.py drawlist.txt out.png [crop x,y,w,h in SASL coords] [scale]
 """
 import sys, math
 from PIL import Image
 
-N = 2048
+N = int(__import__("os").environ.get("PANEL_N", "4096"))
 
 
 def main():

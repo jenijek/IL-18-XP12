@@ -35,8 +35,8 @@ Project-specific additions:
 ## Coordinates and panel
 
 - Aircraft reference point = FS model origin. OBJ units metres, x right, y up, z aft.
-- Panel texture 2048×2048: FS `$_gau1` → top-left quadrant, `$_gau2` → top-right, `$_gau3` → bottom-left,
-  bottom-right is free. SASL positions are `{x, y_from_bottom, w, h}`; every FS gauge is listed in
+- Panel texture 4096×4096 (`PANEL_SCALE = 2` in `main.lua`; positions are written in 2048-layout units and wrapped in `pp{…}`): FS `$_gau1` → top-left quadrant, `$_gau2` → top-right, `$_gau3` → bottom-left,
+  bottom-right is free. SASL positions are `pp{x, y_from_bottom, w, h}` in 2048 units; every FS gauge is listed in
   `docs/gauges_panel_map.csv`.
 
 ## Module types

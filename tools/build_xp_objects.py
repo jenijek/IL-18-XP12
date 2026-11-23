@@ -7,7 +7,7 @@ Writes into out_dir:
   objects/ext_*.obj, objects/int_*.obj, objects/vcx_*.obj   (static rest pose)
   objects/ext_props.obj      (3D blades/spinners, rotate with prop angle, hidden when disc)
   objects/*.png              (textures: opaque copies have alpha removed; *_a.png keep alpha)
-  il-18_cockpit.obj          (VC gauge faces mapped into the 2048x2048 SASL3 panel texture)
+  il-18_cockpit.obj          (VC gauge faces mapped into the SASL3 panel texture, normalised UVs of the 2048 layout)
   build_manifest.json        (what went where, gauge -> panel positions, animations to do)
 
 Coordinates: FS model origin == X-Plane aircraft reference point; metres; x right, y up, z aft.

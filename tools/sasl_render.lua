@@ -1,5 +1,5 @@
 -- Offline SASL3 mock that runs main.lua, updates N frames with given dataref values and records
--- every panel draw call (texture, rotation, clip) in 2048-panel coordinates.
+-- every panel draw call (texture, rotation, clip) in real panel pixels (4096 panel).
 -- usage: lua sasl_render.lua <modules dir> <scenario.lua> <out drawlist.txt> [frames]
 -- scenario.lua returns { ["sim/..."] = value, ["sim/...[2]"] = value, ... }
 local root, scen_path, out_path, frames = arg[1], arg[2], arg[3], tonumber(arg[4] or "30")
