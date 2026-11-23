@@ -8,7 +8,7 @@ sim/flightmodel2/engines/prop_pitch_deg) are copied onto the four Il-18 hubs:
   * blade plane placed on the FS9 Il-18 blade plane of each hub;
   * same rotation (prop_rotation_angle_deg, axis -z) and per-blade pitch rotation as the An-24;
   * hidden while X-Plane draws the prop disc (prop_is_disc = 1), exactly like the An-24.
-The blade area of ext_engines.dds / _nml.png is cropped into objects/props_an24.png / _nml.png and the
+The blade area of ext_engines.dds / _nml.png is cropped into objects/props_il18.png / props_an24_nml.png and the
 blades re-painted in the Il-18 colours (BLADE_RGB); il-18_prop_disc_4.png (for the aircraft root) likewise.
 
 usage: an24_props.py <An-24 objects dir> <Il-18 ext_props.obj (FS9 build, for the blade planes)> <out objects dir>
@@ -106,7 +106,7 @@ def main():
                       "ANIM_end"]
         lines.append("ANIM_end")
     os.makedirs(outdir, exist_ok=True)
-    o = ["I", "800", "OBJ", "", "TEXTURE props_an24.png", "TEXTURE_NORMAL props_an24_nml.png", "NORMAL_METALNESS",
+    o = ["I", "800", "OBJ", "", "TEXTURE props_il18.png", "TEXTURE_NORMAL props_an24_nml.png", "NORMAL_METALNESS",
          "GLOBAL_specular 1.0", "", "POINT_COUNTS %d 0 0 %d" % (len(verts), len(verts))]
     o += ["VT %.5f %.5f %.5f %.4f %.4f %.4f %.5f %.5f" % t for t in verts]
     n = len(verts)
@@ -114,10 +114,10 @@ def main():
     for i in range(n - n % 10, n): o.append("IDX %d" % i)
     o += [""] + lines
     open(os.path.join(outdir, "ext_props_an24.obj"), "w", newline="\n").write("\n".join(o) + "\n")
-    for src, dst in (("ext_engines.dds", "props_an24.png"), ("ext_engines_nml.png", "props_an24_nml.png")):
+    for src, dst in (("ext_engines.dds", "props_il18.png"), ("ext_engines_nml.png", "props_an24_nml.png")):
         im = Image.open(os.path.join(andir, src)).convert("RGBA")
         im = im.crop((0, 0, 2048, 1024))
-        if dst == "props_an24.png": im = repaint(im)
+        if dst == "props_il18.png": im = repaint(im)
         im.save(os.path.join(outdir, dst), optimize=True)
     # prop disc (X-Plane draws it at RPM): the An-24 disc, dark parts re-tinted the same way
     disc = Image.open(os.path.join(os.path.dirname(os.path.abspath(andir)), "an-24rv_prop_disc_4.png")).convert("RGBA")

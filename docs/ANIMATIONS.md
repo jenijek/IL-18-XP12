@@ -47,7 +47,7 @@ LOCAL_BASE (0x89) со своим смещением (dw +14 записи 0xAD) 
 
 - Лопасти — модель, текстура и нормал-карта винта АВ-72 из An-24RV-CE (LincolnCFCruz, GPLv3),
   масштаб 2.25 / 1.951 = 1.153 под АВ-68И (R 2.25 м), на 4 втулках Ил-18, в плоскости лопастей FS9.
-  Генерирует `tools/an24_props.py` → `objects/ext_props_an24.obj`, `props_an24.png`, `props_an24_nml.png`.
+  Генерирует `tools/an24_props.py` → `objects/ext_props_an24.obj`, `props_il18.png`, `props_an24_nml.png`.
 - Анимация как у Ан-24: вращение `sim/flightmodel2/engines/prop_rotation_angle_deg[i]`, каждая лопасть
   поворачивается по своей оси на `prop_pitch_deg[i]` (1°/1°, шаблон лопасти тот же, что у Ан-24),
   скрыта при `prop_is_disc[i] = 1` — тогда X-Plane рисует диск `il-18_prop_disc_4.png` (диск Ан-24).
