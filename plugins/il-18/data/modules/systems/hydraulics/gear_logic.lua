@@ -9,7 +9,7 @@
     * flight start (first 5 s of X-Plane's flight timer, or after a plane / airport load):
         default (on the ground, on approach, AGL < 1500 m and IAS < 400 km/h, or not yet known)
                              -> gear DOWN and locked at once, handle down
-        higher / faster      -> gear up and locked, handle up
+        flying (IAS > 150 km/h) and high / fast -> gear up and locked, handle up
       (until 2026-11-23 an approach start had the gear extending for 16 s and a ground start could
        spend the first frames with the gear up -> the aircraft dropped and caught fire)
     * a leg standing on the ground with the handle down is always fully down (no belly drop).
@@ -67,7 +67,10 @@ registerCommandHandler(findCommand("sim/flight_controls/landing_gear_toggle"), 0
 -- initial state for a flight start
 local function flight_start()
     local agl, v = get(y_agl), get(ias) * 1.852
-    local airborne_high = agl > 1500 or (agl > 50 and v > 400)
+    -- gear up only for a start that is really flying: while X-Plane loads the scenery y_agl can read
+    -- thousands of metres for the first seconds of a runway start (IAS 0) -> that put the gear up and the
+    -- aircraft fell on its belly (2026-11-23). IAS > 150 km/h is never true on a ramp / runway start.
+    local airborne_high = v > 150 and (agl > 1500 or (agl > 50 and v > 400))
     for i = 1, 3 do if get(on_gnd[i]) > 0.5 then airborne_high = false end end
     if airborne_high then
         pos = {0, 0, 0}; set_handle(0)          -- cruise start: gear up and locked
