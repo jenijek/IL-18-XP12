@@ -426,7 +426,7 @@ def main():
     for n in names:
         if n.startswith("extglass"): objs.append((n, 8222))
         elif n.startswith("intglass"): objs.append((n, 8223))
-        elif n == "ext_lights.obj": objs.append((n, 0))
+        elif n in ("ext_lights.obj", "ext_props_an24.obj"): objs.append((n, 0))   # seen outside and from the cockpit
         elif n.startswith("ext_"): objs.append((n, 24))
         elif n.startswith("int_"): objs.append((n, 141))
     objs.append(("../il-18_cockpit.obj", 2061))

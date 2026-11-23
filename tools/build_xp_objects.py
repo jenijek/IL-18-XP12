@@ -320,6 +320,8 @@ def main():
             if c[4] or tex == "PROP_18S.BMP":       # 'else' variants and the FS blur disc: X-Plane draws its own disc
                 manifest["skipped"].append(dict(rec, why="fs prop blur/else variant")); continue
             slow = (c[2] == 0 and c[3] == 0x1000)
+            if slow and len(dr["idx"]) // 3 < 300:       # FS9 blades: replaced by the An-24 blades (tools/an24_props.py)
+                manifest["skipped"].append(dict(rec, why="fs blade -> ext_props_an24.obj")); continue
             # pivot = translation of the VICALL in the draw's matrix chain = matrix origin
             vo, vz = vicalls[-1][2], vicalls[-1][3]          # hub origin and hub forward axis (FS z)
             piv = (vo[0]*UNIT, vo[1]*UNIT, -vo[2]*UNIT)
