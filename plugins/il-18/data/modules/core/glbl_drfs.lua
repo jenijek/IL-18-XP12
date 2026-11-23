@@ -77,4 +77,7 @@ drf_fuel = {
 -- 0 = down and locked, 1 = retracted: without the plugin (Plane Maker) the dataref reads 0 -> gear drawn down.
 drf_gear = {
   retract = cGPfa(pfx.."gear/retract", 3),
+  -- owner: systems/hydraulics/gear_logic.lua
+  handle  = cGPf(pfx.."gear/handle", 1),       -- gear control: 0 up, 1 down
+  lock    = cGPfa(pfx.."gear/lock", 3),        -- 1 = leg locked in an end position
 }

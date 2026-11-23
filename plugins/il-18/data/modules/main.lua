@@ -98,7 +98,7 @@ panel_windows {}
 -- ============================================================
 components = {
   -- ---- logic (no position) --------------------------------------------------
-  gear_start_logic {},          -- gear down on the ground at load / new flight
+  gear_logic {},                -- gear position, handle, ground lock (owns acf_gear_deploy)
   gear_anim {},                 -- il-18/gear/retract for the gear OBJ animation
   eng_instr_logic {},
 
