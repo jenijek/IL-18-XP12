@@ -54,3 +54,21 @@ drf_click = {
   fuselage_light_ext = cGPi(pfx.."lights/fuselage_light_extend"),
   wing_light_ext     = cGPi(pfx.."lights/wing_light_extend"),
 }
+
+-- Engine instruments (owner: systems/powerplant/eng_instr_logic.lua). Arrays [4], engine 1 = left outer.
+drf_eng = {
+  uprt       = cGPfa(pfx.."eng/uprt_deg", 4),          -- УПРТ-2 fuel-control lever angle, deg (0 ground idle .. 105)
+  fuel_press = cGPfa(pfx.."eng/fuel_press", 4),        -- ЭМИ-3Р fuel pressure before injectors, kgf/cm2
+  oil_press  = cGPfa(pfx.."eng/oil_press", 4),         -- ЭМИ-3Р oil pressure, kgf/cm2
+  oil_temp   = cGPfa(pfx.."eng/oil_temp", 4),      -- ЭМИ-3Р oil inlet temperature, deg C
+  ikm        = cGPfa(pfx.."eng/ikm", 4),               -- ИКМ torque-meter pressure, kgf/cm2
+  fuel_flow  = cGPfa(pfx.."eng/fuel_flow_kgh", 4),     -- РТМС fuel flow, kg/h
+  fuel_left  = cGPfa(pfx.."eng/rtms_counter_kg", 4),   -- РТМС summing counter: fuel remaining for the engine, kg
+}
+
+-- Fuel quantity (owner: systems/powerplant/eng_instr_logic.lua until systems/fuel is ported)
+drf_fuel = {
+  left_kg  = cGPf(pfx.."fuel/left_wing_kg"),     -- СЭТС left wing (tanks 1, 3, 5, 7 of the acf)
+  right_kg = cGPf(pfx.."fuel/right_wing_kg"),    -- right wing (tanks 2, 4, 6, 8)
+  c12_kg   = cGPf(pfx.."fuel/tank12_kg"),        -- centre tank No.12 (acf tank 0)
+}

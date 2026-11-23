@@ -36,7 +36,9 @@ function updateAll(list) for _, c in ipairs(list or {}) do if c.update then c.up
 setmetatable(_G, {__index = function(_, k)
   if type(k) == "string" and find(k .. ".lua") then
     return function(args)
-      local env = setmetatable({defineProperty = function(n, d) end}, {__index = _G})
+      local env = setmetatable({}, {__index = _G})
+      env.defineProperty = function(n, d) if rawget(env, n) == nil then env[n] = d end end
+      env.components = {}
       for kk, vv in pairs(args or {}) do env[kk] = vv end
       local chunk = assert(loadfile(find(k .. ".lua"), "t", env)); chunk()
       return env

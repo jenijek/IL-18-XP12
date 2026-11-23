@@ -27,6 +27,12 @@ function gPf(drf)
     return globalPropertyf(drf)
 end
 
+-- sim array datarefs are bound per element ("name[i]", 0-based), as in the An-24; returns {1..n} handles
+function _G.simArray(name, n)
+    local t = {}
+    for i = 1, n do t[i] = globalProperty(name .. "[" .. (i - 1) .. "]") end
+    return t
+end
 -- Boolean function
 function setbool(prop, cond)
     set(prop, cond and 1 or 0)
@@ -47,6 +53,22 @@ end
 -- Clamp val to the [minv, maxv] range.
 function math.clamp(minv, val, maxv)
     return (math.max(minv, math.min(maxv, val)))
+end
+
+-- Clamped piecewise-linear lookup over a sorted {{x1,y1},{x2,y2},...} table (dial scales):
+-- below the first / above the last point the end values are held (needle on its stop).
+function _G.lut(tbl, x)
+    local n = #tbl
+    if x <= tbl[1][1] then return tbl[1][2] end
+    if x >= tbl[n][1] then return tbl[n][2] end
+    for i = 2, n do
+        local b = tbl[i]
+        if x <= b[1] then
+            local a = tbl[i - 1]
+            return a[2] + (b[2] - a[2]) * (x - a[1]) / (b[1] - a[1])
+        end
+    end
+    return tbl[n][2]
 end
 
 -- Piecewise-linear interpolation over a sorted {{x1,y1},{x2,y2},...} table.
