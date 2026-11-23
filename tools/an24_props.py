@@ -30,7 +30,15 @@ V_CUT = 0.545
 # Il-18V HA-MOA, Aeropark Budapest). The An-24 blades are black: the dark unsaturated texels of the
 # blade area (crop px x 0-940, y 180-940) are re-tinted, shading kept; yellow tips and stencils stay.
 BLADE_RGB = (42, 56, 92)          # colour of a texel of the An-24 median blade brightness
-BLADE_BOX = (0, 180, 940, 940)          # blade UVs live in v >= 0.55 of the 2048 texture -> crop the top 2048 x 1024
+BLADE_BOX = (0, 180, 940, 940)
+# Texture sheet: only two areas of the An-24 sheet are used by the blades - the blades themselves and
+# the ribbed blade-root strip. They are repacked 1.36x larger into a clean 2048 x 1024 sheet; the rest
+# (An-24 nacelle parts) is dropped. Free for later work: x 1230-2048, y 270-1024 (px, top-down).
+# island: (source box in the crop, destination top-left), px top-down
+PACK_SCALE = 1.36
+ISLANDS = {"blades": ((12, 186, 900, 929), (4, 4)),
+           "root":   ((778, 4, 1377, 184), (1226, 4))}
+FREE_FILL = {"props_il18.png": (128, 128, 128, 255), "props_an24_nml.png": None}          # blade UVs live in v >= 0.55 of the 2048 texture -> crop the top 2048 x 1024
 
 
 def load(p):
@@ -72,6 +80,37 @@ def repaint(im, box=BLADE_BOX, ref=None):
     return Image.fromarray(a.round().astype(np.uint8), "RGBA")
 
 
+def island_of(cx, cy):
+    return "root" if cy < 180 and cx > 700 else "blades"
+
+
+def repack_uv(verts):
+    """Move the UVs of each triangle into its island on the new sheet."""
+    out = []
+    for t in range(0, len(verts), 3):
+        tri = verts[t:t + 3]
+        cx = sum(v[6] for v in tri) / 3 * 2048; cy = sum(1 - v[7] for v in tri) / 3 * 1024
+        (x0, y0, _, _), (dx, dy) = ISLANDS[island_of(cx, cy)]
+        for v in tri:
+            x = (v[6] * 2048 - x0) * PACK_SCALE + dx
+            y = ((1 - v[7]) * 1024 - y0) * PACK_SCALE + dy
+            out.append(v[:6] + (x / 2048, 1 - y / 1024))
+    return out
+
+
+def repack_img(im, fill):
+    a = np.asarray(im)
+    if fill is None:                                   # normal map: neutral value of the blade paint
+        x0, y0, x1, y1 = ISLANDS["blades"][0]
+        fill = tuple(int(c) for c in np.median(a[y0:y1, x0:x1].reshape(-1, 4), axis=0))
+    out = Image.new("RGBA", (2048, 1024), fill)
+    for (x0, y0, x1, y1), (dx, dy) in ISLANDS.values():
+        part = im.crop((x0, y0, x1, y1))
+        part = part.resize((round((x1 - x0) * PACK_SCALE), round((y1 - y0) * PACK_SCALE)), Image.LANCZOS)
+        out.paste(part, (dx, dy))
+    return out
+
+
 def main():
     andir, fs_props, outdir = sys.argv[1:4]
     L, V, I = load(os.path.join(andir, "ext_engines.obj"))
@@ -106,6 +145,7 @@ def main():
                       "ANIM_end"]
         lines.append("ANIM_end")
     os.makedirs(outdir, exist_ok=True)
+    verts = repack_uv(verts)
     o = ["I", "800", "OBJ", "", "TEXTURE props_il18.png", "TEXTURE_NORMAL props_an24_nml.png", "NORMAL_METALNESS",
          "GLOBAL_specular 1.0", "", "POINT_COUNTS %d 0 0 %d" % (len(verts), len(verts))]
     o += ["VT %.5f %.5f %.5f %.4f %.4f %.4f %.5f %.5f" % t for t in verts]
@@ -118,6 +158,7 @@ def main():
         im = Image.open(os.path.join(andir, src)).convert("RGBA")
         im = im.crop((0, 0, 2048, 1024))
         if dst == "props_il18.png": im = repaint(im)
+        im = repack_img(im, FREE_FILL[dst])
         im.save(os.path.join(outdir, dst), optimize=True)
     # prop disc (X-Plane draws it at RPM): the An-24 disc, dark parts re-tinted the same way
     disc = Image.open(os.path.join(os.path.dirname(os.path.abspath(andir)), "an-24rv_prop_disc_4.png")).convert("RGBA")
