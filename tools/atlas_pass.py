@@ -265,6 +265,10 @@ def main():
         f = family(name)
         pname, (cx, cy) = page_of[(f, t)]
         animated = name == "ext_props"
+        if name in ("ext_props", "vcx_props"):
+            # FS9 spinners/hubs: drawn by objects/ext_props_an24.obj (tools/an24_props.py) on the props sheet.
+            # Skipped only here, after the page assignment, so the atlas pages stay as they were.
+            continue
         for g in groups:
             header, (a, n), footer = g
             if any(h.startswith("ATTR_manip_") and not h.startswith("ATTR_manip_none") for h in header):
