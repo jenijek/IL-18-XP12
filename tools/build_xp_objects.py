@@ -42,6 +42,10 @@ ANIM_DRIVE[0x102] = ("il-18/doors/ladder", 0.0, 100.0, 0.0, 1.0)
 ANIM_DRIVE.update({
     0xE4: ("il-18/doors/rear_door", 0.0, 100.0, 0.0, 1.0),                 # (L:reardoor_switch) 100 *
     0xFE: ("il-18/doors/cargo_hatch", 0.0, 100.0, 0.0, 1.0),               # (L:cargohatch_switch) 100 * (right side)
+    # front entrance door (left side, FS z 7.26 m): frame 0 = closed, 99 = slid in and aft by 0.87 m. DICT code of
+    # this entry is garbled (listed as a standard part); its neighbours are the door L: vars -> (L:cabbinedoor_switch).
+    # Undriven it stayed at the rest pose (offset only) inside the fuselage: the door opening was always open.
+    0xE8: ("il-18/doors/cabin_door", 0.0, 100.0, 0.0, 1.0),
     0xA4: ("il-18/engine/oil_radiator_1", 0.0, 100.0, 0.0, 1.0),           # radiator0 = engine 1 (x -9.3)
     0xA0: ("il-18/engine/oil_radiator_2", 0.0, 100.0, 0.0, 1.0),           # radiator1 = engine 2 (x -4.8)
     0xA8: ("il-18/engine/oil_radiator_3", 0.0, 100.0, 0.0, 1.0),           # radiator2 = engine 3 (x +4.2)

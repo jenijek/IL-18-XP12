@@ -16,6 +16,7 @@
 | Руль направления | VICALL 0x78 | `wing/rudder1_deg[19]` | + = кромка вправо |
 | Триммер РН | VICALL 0x18A, вложен в РН | `controls/rudder_trim`, ±9° (РЛЭ) | |
 | Трап | L:ladder_switch (0x102) | `il-18/doors/ladder` | 0 — в фюзеляже, 1 — до земли |
+| Передняя входная дверь (левый борт) | 0xE8 (L:cabbinedoor_switch) | `il-18/doors/cabin_door` | 0 — закрыта; 1 — уходит внутрь и назад на 0,87 м (до 2026-11-23 не была привязана и стояла внутри фюзеляжа — проём всегда был открыт) |
 | Задняя дверь | L:reardoor_switch (0xE4) | `il-18/doors/rear_door` | сдвигается вперёд на 0,85 м |
 | Багажные люки (правый борт) | L:cargohatch_switch (0xFE) | `il-18/doors/cargo_hatch` | открываются вверх |
 | Створки маслорадиаторов 1–4 | L:radiator0..3_switch | `il-18/engine/oil_radiator_1..4` | |
