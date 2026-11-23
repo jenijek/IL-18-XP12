@@ -133,7 +133,7 @@ def collapse_wing(a, i, at_xyz_m):
 RLE = dict(span_m=37.4, wing_area_m2=140.0, taper=3.0, dihedral_deg=3.0, aileron_area_m2=9.11, flap_area_m2=27.15,
            ht_area_m2=27.8, ht_span_m=11.8, elev_area_m2=9.56, stab_incidence_deg=-1.0, vt_area_m2=17.93,
            rudder_area_m2=6.65, gear_track_m=9.0, gear_base_m=12.75, mtow_kg=64000.0,
-           cg_fwd_pct=16.0, cg_aft_pct=26.0, gear_ratio=11.452, empty_cg_pct=11.0,
+           cg_fwd_pct=16.0, cg_aft_pct=26.0, gear_ratio=11.452, empty_cg_pct=13.0,
            m_empty_equipped_kg=33760.0 + 907.5)
 
 # ------------------------------------------------------------------ main
@@ -247,8 +247,10 @@ def main():
     zpct = lambda pc: le_mac + pc / 100 * mac
     a["acf/_cgZ_fwd"] = zpct(RLE["cg_fwd_pct"]) * FT; a["acf/_cgZ_aft"] = zpct(RLE["cg_aft_pct"]) * FT
     # Empty-weight CG: not in the RLE (it refers to the RCZ loading manual). Derived from the RLE Il-18D layout
-    # (table 3, 100 seats) with the payload stations in docs/WEIGHT_BALANCE.md: ferry (crew + full fuel) at the
-    # 16 % forward limit -> empty CG 11 % MAC; standard 100-pax take-off at 64 t then ~23 %, zero-fuel ~21 %.
+    # (table 3, 100 seats) with the payload stations in docs/WEIGHT_BALANCE.md (tools/wb_check.py): 13 % MAC
+    # keeps every 100-pax phase inside the RLE limits (zero fuel 22 %, take-off 64 t 24.5 % <= 26 gear down,
+    # cruise 23.8 % <= 24 gear up, landing 23.4 %); ferry with full fuel 17.3 % (RLE 18 gear down: +ballast per
+    # RCZ). Until 2026-11-23: 11 % (ferry 16.1 %, below the gear-down forward limit).
     a["acf/_cgZ"] = zpct(RLE["empty_cg_pct"]) * FT; a["acf/_cgY"] = 0.049 * FT
     tank_z = lambda x: LE(x) + 0.30 * C(x)            # fuel between the spars (~12-50 % chord): centroid ~30 %
 
@@ -319,6 +321,7 @@ def main():
         a[p + "_type"] = "TRB_FIX"
         a[p + "_part_x"] = x * FT; a[p + "_part_y"] = y * FT; a[p + "_part_z"] = z * FT
         a[p + "_power_max_limit"] = 4250.0
+        a["acf/_power_max_limit"] = 4250.0           # aircraft-level copy (was the An-24 AI-24's 2810 hp)
         a[p + "_thrust_max_limit"] = 2975.0
         a[p + "_RSC_redline_ENGN"] = 1.23E4; a[p + "_RSC_max_pwr_ENGN"] = 1.23E4
         q = "_prop/%d/" % i
@@ -369,13 +372,15 @@ def main():
     # ---- landing gear (FS9 contact points; wheel bottom y -2.789 m)
     TPL_GEAR = {i: {k: a["_gear/%d/%s" % (i, k)] for k in ("_strut_max_wgt_frc", "_strut_preload_frc", "_damp")}
                 for i in range(3)}
-    # FS9 contact points (they sit under the model's wheels). RLE 1.1.1: track 9.0 m (FS9 8.998, OK),
-    # parking base 12.75 m vs FS9 13.37 m -- re-check against the wheels when the gear animation is ported (stage C).
-    # Tyre bottoms from the animated gear at deploy_ratio = 1 (stage C): nose -2.732 m, main bogies -2.886 m
-    # (FS9 had one plane at -2.789 for all three). Contacts at the tyre bottoms: the OBJ lifts the gear by
+    # RLE 1.1.1: track 9.0 m, parking base 12.75 m. FS9 contact points had a 13.37 m base with the mains at
+    # z +0.472 (behind the rear axle of the bogie). Checked on the animated gear (2026-11-23, deploy 1): nose
+    # tyre centre z -12.77, main bogies z -1.35..+0.49 (centre -0.43). Nose contact under the model's nose
+    # wheel, mains at the RLE base (z -0.02, inside the bogie footprint): base 12.75 m.
+    # Tyre bottoms: nose -2.732 m, main bogies -2.886 m. Contacts at the tyre bottoms: the OBJ lifts the gear by
     # tire_vertical_deflection_mtr, so the tyres stay on the ground under any strut compression.
-    G3 = [(0.0, -12.895, 0.350, -0.60, 0, -2.732), (-4.499, 0.472, 0.450, -0.50, 1, -2.886),
-          (4.499, 0.472, 0.450, -0.50, 2, -2.886)]
+    NOSE_Z = -12.77; MAIN_Z = NOSE_Z + 12.75
+    G3 = [(0.0, NOSE_Z, 0.350, -0.60, 0, -2.732), (-4.499, MAIN_Z, 0.450, -0.50, 1, -2.886),
+          (4.499, MAIN_Z, 0.450, -0.50, 2, -2.886)]
     for x, z, rad, top, i, bottom in G3:
         p = "_gear/%d/" % i
         a[p + "_gear_x"] = x * FT; a[p + "_gear_z"] = z * FT; a[p + "_gear_y"] = top * FT
@@ -384,11 +389,11 @@ def main():
     a["_gear/0/_steerdeg_lospeed"] = 43.0;    # TO kn. 4 gl. I: wheels +-43 deg (handwheel +-270)
     a["_gear/0/_steerdeg_hispeed"] = 10.0
     for i in range(3): a["_gear/%d/_cyc_time" % i] = 16.0     # RLE 6.1: retraction 16-20 s, extension 12-14 s
-    # Struts: the An-24 template carries 22.5 t. Static loads of the Il-18D at 64 t: mains 44-45 % each
-    # (aft CG 26 % MAC) = 28.9 t = 63 800 lb, nose up to 12.4 % (forward CG 16 %) = 7.9 t = 17 500 lb.
+    # Struts: the An-24 template carries 22.5 t. Static loads of the Il-18D at 64 t (base 12.75 m): mains up
+    # to 47 % each (aft CG 26 % MAC) = 30.1 t = 66 300 lb, nose up to 9.1 % (forward CG 16 %) = 5.8 t = 12 900 lb.
     # Template shape kept: max-weight force = static load at MTOW, preload and damping scaled with it.
     # (With the template values the Il-18 sat on bottomed struts: gear "under the asphalt", props in the ground.)
-    for i, load in ((0, 17500.0), (1, 63800.0), (2, 63800.0)):
+    for i, load in ((0, 12900.0), (1, 66300.0), (2, 66300.0)):
         p = "_gear/%d/" % i
         k = load / float(TPL_GEAR[i]["_strut_max_wgt_frc"])
         a[p + "_strut_max_wgt_frc"] = load
@@ -407,16 +412,18 @@ def main():
         a["acf/_fixed_ref/%d,0" % i] = 0.0; a["acf/_fixed_ref/%d,1" % i] = 0.0; a["acf/_fixed_ref/%d,2" % i] = z * FT
 
     # ---- fuel tanks (FS9 groups), positions m -> ft
-    # spanwise/vertical positions from FS9, chordwise position from the wing (tank_z)
-    tanks = [("No.12 centre", fuel_kg["c12"], (0.0, 0.0, tank_z(0.0))),
-             ("L consumable No.1", fuel_kg["cons"], (-5.850, 0.899, tank_z(5.85))),
-             ("R consumable No.3", fuel_kg["cons"], (5.850, 0.899, tank_z(5.85))),
-             ("L group I", fuel_kg["g1"], (-7.500, 0.899, tank_z(7.5))),
-             ("R group I", fuel_kg["g1"], (7.500, 0.899, tank_z(7.5))),
-             ("L group 0 (No.8)", fuel_kg["g0"], (-15.301, 0.945, tank_z(15.301))),
-             ("R group 0 (No.8)", fuel_kg["g0"], (15.301, 0.945, tank_z(15.301))),
-             ("L group II", fuel_kg["g2"], (-3.167, 0.597, tank_z(3.167))),
-             ("R group II", fuel_kg["g2"], (3.167, 0.597, tank_z(3.167)))]
+    # spanwise positions from FS9; chordwise from the wing (tank_z); height = the wing at that span
+    # (FS9 had them 0.6-0.9 m above the wing, 2026-11-23)
+    tank_y = lambda x: Yw(0.0) + abs(x) * math.tan(math.radians(dihed))
+    tanks = [("No.12 centre", fuel_kg["c12"], (0.0, tank_y(0.0), tank_z(0.0))),
+             ("L consumable No.1", fuel_kg["cons"], (-5.850, tank_y(5.85), tank_z(5.85))),
+             ("R consumable No.3", fuel_kg["cons"], (5.850, tank_y(5.85), tank_z(5.85))),
+             ("L group I", fuel_kg["g1"], (-7.500, tank_y(7.5), tank_z(7.5))),
+             ("R group I", fuel_kg["g1"], (7.500, tank_y(7.5), tank_z(7.5))),
+             ("L group 0 (No.8)", fuel_kg["g0"], (-15.301, tank_y(15.301), tank_z(15.301))),
+             ("R group 0 (No.8)", fuel_kg["g0"], (15.301, tank_y(15.301), tank_z(15.301))),
+             ("L group II", fuel_kg["g2"], (-3.167, tank_y(3.167), tank_z(3.167))),
+             ("R group II", fuel_kg["g2"], (3.167, tank_y(3.167), tank_z(3.167)))]
     fuel_z = sum(kg * xyz[2] for _, kg, xyz in tanks) / total_kg
     m_e = RLE["m_empty_equipped_kg"]
     cg_full = (m_e * zpct(RLE["empty_cg_pct"]) + total_kg * fuel_z) / (m_e + total_kg)
